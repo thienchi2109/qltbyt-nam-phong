@@ -19,6 +19,7 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { useToast } from "@/hooks/use-toast"
 
 export interface EquipmentDetailFilesTabProps {
@@ -104,57 +105,59 @@ export function EquipmentDetailFilesTab({
   const canOpenGoogleDriveFolder = isAllowedDocumentUrl(parsedGoogleDriveFolderUrl)
 
   return (
-    <div className="h-full flex flex-col gap-4 py-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">Thêm file đính kèm mới</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <UrlDocumentForm
-            name={newFileName}
-            url={newFileUrl}
-            onNameChange={setNewFileName}
-            onUrlChange={setNewFileUrl}
-            onSubmit={handleAddAttachment}
-            isPending={isAdding}
-            submitLabel="Lưu liên kết"
+    <ScrollArea className="h-full pr-4">
+      <div className="space-y-4 py-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Thêm file đính kèm mới</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <UrlDocumentForm
+              name={newFileName}
+              url={newFileUrl}
+              onNameChange={setNewFileName}
+              onUrlChange={setNewFileUrl}
+              onSubmit={handleAddAttachment}
+              isPending={isAdding}
+              submitLabel="Lưu liên kết"
+            />
+            <Alert>
+              <AlertCircle className="size-4" />
+              <AlertTitle>Làm thế nào để lấy URL?</AlertTitle>
+              <AlertDescription className="space-y-2">
+                <div>
+                  Tải file của bạn lên thư mục Drive chia sẻ của đơn vị, sau đó lấy link chia sẻ
+                  công khai và dán vào đây.
+                </div>
+                {canOpenGoogleDriveFolder ? (
+                  <Button type="button" variant="outline" size="sm" asChild className="mt-2">
+                    <a
+                      href={parsedGoogleDriveFolderUrl.raw}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2"
+                    >
+                      <ExternalLink className="size-4" />
+                      Mở thư mục chung
+                    </a>
+                  </Button>
+                ) : null}
+              </AlertDescription>
+            </Alert>
+          </CardContent>
+        </Card>
+        <div>
+          <p className="font-medium mb-2">Danh sách file đã đính kèm</p>
+          <UrlDocumentList
+            items={documentItems}
+            isLoading={isLoading}
+            onDelete={handleDeleteAttachment}
+            deletingId={deletingAttachmentId}
+            disabled={isDeleting}
+            emptyMessage="Chưa có file nào được đính kèm."
           />
-          <Alert>
-            <AlertCircle className="size-4" />
-            <AlertTitle>Làm thế nào để lấy URL?</AlertTitle>
-            <AlertDescription className="space-y-2">
-              <div>
-                Tải file của bạn lên thư mục Drive chia sẻ của đơn vị, sau đó lấy link chia sẻ công
-                khai và dán vào đây.
-              </div>
-              {canOpenGoogleDriveFolder ? (
-                <Button type="button" variant="outline" size="sm" asChild className="mt-2">
-                  <a
-                    href={parsedGoogleDriveFolderUrl.raw}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2"
-                  >
-                    <ExternalLink className="size-4" />
-                    Mở thư mục chung
-                  </a>
-                </Button>
-              ) : null}
-            </AlertDescription>
-          </Alert>
-        </CardContent>
-      </Card>
-      <div className="flex-grow overflow-hidden">
-        <p className="font-medium mb-2">Danh sách file đã đính kèm</p>
-        <UrlDocumentList
-          items={documentItems}
-          isLoading={isLoading}
-          onDelete={handleDeleteAttachment}
-          deletingId={deletingAttachmentId}
-          disabled={isDeleting}
-          emptyMessage="Chưa có file nào được đính kèm."
-        />
+        </div>
       </div>
-    </div>
+    </ScrollArea>
   )
 }

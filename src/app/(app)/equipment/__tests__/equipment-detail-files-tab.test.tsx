@@ -106,6 +106,20 @@ afterEach(() => {
 })
 
 describe("EquipmentDetailFilesTab", () => {
+  it("keeps the attachment form and list inside the same scroll viewport", () => {
+    renderFilesTab({ attachments: [attachment] })
+
+    const viewport = screen
+      .getByRole("button", { name: "Lưu liên kết" })
+      .closest("[data-radix-scroll-area-viewport]")
+
+    expect(viewport).not.toBeNull()
+    expect(viewport).toContainElement(screen.getByText("Danh sách file đã đính kèm"))
+    expect(viewport).toContainElement(
+      screen.getByRole("link", { name: new RegExp(attachment.ten_file) })
+    )
+  })
+
   it("shows loading skeletons instead of empty or listed content", () => {
     const { container } = renderFilesTab({
       attachments: [attachment],
