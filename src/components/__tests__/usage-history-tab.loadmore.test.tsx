@@ -3,7 +3,9 @@
 import * as React from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { createReactQueryWrapper, createTestQueryClient } from "@/test-utils/react-query"
+import { EquipmentDetailUsageTab } from "@/app/(app)/equipment/_components/EquipmentDetailDialog/EquipmentDetailUsageTab"
 
 const mocks = vi.hoisted(() => ({
   useSession: vi.fn(),
@@ -109,6 +111,39 @@ describe("UsageHistoryTab load more", () => {
     const lastOffset = mocks.useEquipmentUsageLogsMore.mock.calls.at(-1)?.[1]
     expect(lastOffset).toBe(150)
   })
+
+  it.each([false, true])(
+    "keeps load-more controls and loaded history in one tab scroll viewport (mobile=%s)",
+    async (isMobile) => {
+      mocks.useIsMobile.mockReturnValue(isMobile)
+      const historicalPage = [
+        createUsageLog(51, { nguoi_su_dung: { full_name: "Historical User 51" } }),
+      ]
+      mocks.useEquipmentUsageLogsMore.mockImplementation(
+        (_equipmentId: string, offset: number) => ({
+          data: offset > 0 ? historicalPage : EMPTY_MORE_USAGE_LOGS,
+          isLoading: false,
+          isFetching: false,
+        })
+      )
+      const user = userEvent.setup()
+      render(
+        <EquipmentDetailUsageTab
+          equipment={{ id: 42, ten_thiet_bi: "Test Equipment", ma_thiet_bi: "TB-001" }}
+          equipmentDataset="regular"
+        />
+      )
+      const button = await screen.findByRole("button", { name: "Tải thêm lịch sử" })
+      const viewport = button.closest("[data-radix-scroll-area-viewport]")
+
+      await user.click(button)
+      const historicalRow = await screen.findByText("Historical User 51")
+
+      expect(viewport).not.toBeNull()
+      expect(viewport).toContainElement(screen.getByText("Lịch sử sử dụng"))
+      expect(viewport).toContainElement(historicalRow)
+    }
+  )
 
   it("removes deleted historical logs from accumulated pages", async () => {
     const deleteUsageLog = vi.fn().mockResolvedValue(undefined)

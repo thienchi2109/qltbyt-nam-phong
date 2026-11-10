@@ -1,5 +1,6 @@
 import { Equipment } from "@/types/database"
 import { UsageHistoryTab } from "@/components/usage-history-tab"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import type { EquipmentDataset } from "../../_hooks/equipmentDataset"
 
 interface EquipmentDetailUsageTabProps {
@@ -13,8 +14,10 @@ export function EquipmentDetailUsageTab({
   equipmentDataset,
 }: EquipmentDetailUsageTabProps) {
   return (
-    <div className="h-full py-4">
-      <UsageHistoryTab equipment={equipment} equipmentDataset={equipmentDataset} />
-    </div>
+    <ScrollArea className="h-full pr-4">
+      <div className="py-4">
+        <UsageHistoryTab equipment={equipment} equipmentDataset={equipmentDataset} />
+      </div>
+    </ScrollArea>
   )
 }
