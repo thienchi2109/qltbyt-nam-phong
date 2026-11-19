@@ -17,15 +17,13 @@ import {
 import { SearchInput } from "@/components/shared/SearchInput"
 import { FacetedMultiSelectFilter } from "@/components/shared/table-filters/FacetedMultiSelectFilter"
 
-import type {
-  AddTasksTableAction,
-  AddTasksTableState,
-} from "./add-tasks-dialog.table-state"
+import type { AddTasksTableAction, AddTasksTableState } from "./add-tasks-dialog.table-state"
 
 interface AddTasksDialogToolbarProps {
   table: Table<Equipment>
   tableState: AddTasksTableState
   filterOptions: AddTasksFilterOptions
+  filterPortalContainer?: HTMLDivElement | null
   isFiltered: boolean
   dispatchTable: Dispatch<AddTasksTableAction>
 }
@@ -43,6 +41,7 @@ export function AddTasksDialogToolbar({
   table,
   tableState,
   filterOptions,
+  filterPortalContainer,
   isFiltered,
   dispatchTable,
 }: AddTasksDialogToolbarProps) {
@@ -57,18 +56,21 @@ export function AddTasksDialogToolbar({
       />
       <FacetedMultiSelectFilter
         title="Khoa/Phòng"
+        portalContainer={filterPortalContainer}
         options={filterOptions.departments}
         value={tableState.filters.departments}
         onChange={(values) => dispatchTable({ type: "set-filter", key: "departments", values })}
       />
       <FacetedMultiSelectFilter
         title="Người quản lý"
+        portalContainer={filterPortalContainer}
         options={filterOptions.users}
         value={tableState.filters.users}
         onChange={(values) => dispatchTable({ type: "set-filter", key: "users", values })}
       />
       <FacetedMultiSelectFilter
         title="Vị trí"
+        portalContainer={filterPortalContainer}
         options={filterOptions.locations}
         value={tableState.filters.locations}
         onChange={(values) => dispatchTable({ type: "set-filter", key: "locations", values })}
@@ -97,23 +99,21 @@ export function AddTasksDialogToolbar({
           <DropdownMenuContent align="end" className="w-[180px]">
             <DropdownMenuLabel>Hiện/Ẩn cột</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            {table
-              .getAllColumns()
-              .flatMap((column) => {
-                if (!column.getCanHide()) return []
-                const header = getColumnVisibilityLabel(column)
-                return [(
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) => column.toggleVisibility(!!value)}
-                    onSelect={(event) => event.preventDefault()}
-                  >
-                    {header}
-                  </DropdownMenuCheckboxItem>
-                )]
-              })}
+            {table.getAllColumns().flatMap((column) => {
+              if (!column.getCanHide()) return []
+              const header = getColumnVisibilityLabel(column)
+              return [
+                <DropdownMenuCheckboxItem
+                  key={column.id}
+                  className="capitalize"
+                  checked={column.getIsVisible()}
+                  onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                  onSelect={(event) => event.preventDefault()}
+                >
+                  {header}
+                </DropdownMenuCheckboxItem>,
+              ]
+            })}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

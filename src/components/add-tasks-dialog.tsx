@@ -9,10 +9,7 @@
 
 import * as React from "react"
 import type { ColumnDef } from "@tanstack/react-table"
-import {
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table"
+import { getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -54,30 +51,30 @@ export function AddTasksDialog({
   existingEquipmentIds,
   onSuccess,
 }: AddTasksDialogProps) {
+  // Radix blocks pointer events on popovers portaled outside the dialog.
+  const [filterPortalContainer, setFilterPortalContainer] = React.useState<HTMLDivElement | null>(
+    null
+  )
   const [tableState, dispatchTable] = React.useReducer(
     addTasksTableReducer,
-    initialAddTasksTableState,
+    initialAddTasksTableState
   )
   const [selectedEquipmentById, setSelectedEquipmentById] = React.useState<Map<number, Equipment>>(
-    () => new Map(),
+    () => new Map()
   )
 
   const debouncedSearch = useSearchDebounce(tableState.searchTerm)
-  const sortParam = React.useMemo(() => getAddTasksSortParam(tableState.sorting), [tableState.sorting])
+  const sortParam = React.useMemo(
+    () => getAddTasksSortParam(tableState.sorting),
+    [tableState.sorting]
+  )
   const planDonVi = plan?.don_vi ?? null
   const missingPlanTenant = open && plan !== null && planDonVi === null
   const existingEquipmentIdSet = React.useMemo(
     () => new Set(existingEquipmentIds),
-    [existingEquipmentIds],
+    [existingEquipmentIds]
   )
-  const {
-    equipment,
-    total,
-    isLoading,
-    isFetching,
-    error,
-    filterOptions,
-  } = useAddTasksEquipment({
+  const { equipment, total, isLoading, isFetching, error, filterOptions } = useAddTasksEquipment({
     open,
     planDonVi,
     search: debouncedSearch,
@@ -87,13 +84,16 @@ export function AddTasksDialog({
   })
   const selectedEquipment = React.useMemo(
     () => Array.from(selectedEquipmentById.values()),
-    [selectedEquipmentById],
+    [selectedEquipmentById]
   )
   const rowSelection = React.useMemo(
-    () => Object.fromEntries(
-      equipment.flatMap((item) => selectedEquipmentById.has(item.id) ? [[String(item.id), true]] : []),
-    ),
-    [equipment, selectedEquipmentById],
+    () =>
+      Object.fromEntries(
+        equipment.flatMap((item) =>
+          selectedEquipmentById.has(item.id) ? [[String(item.id), true]] : []
+        )
+      ),
+    [equipment, selectedEquipmentById]
   )
   const totalPages = Math.max(0, Math.ceil(total / tableState.pagination.pageSize))
 
@@ -103,10 +103,13 @@ export function AddTasksDialog({
         id: "select",
         header: ({ table }) => (
           <Checkbox
-            checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
+            checked={
+              table.getIsAllPageRowsSelected() ||
+              (table.getIsSomePageRowsSelected() && "indeterminate")
+            }
             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
             aria-label="Select all"
-            disabled={!table.getRowModel().rows.some(row => row.getCanSelect())}
+            disabled={!table.getRowModel().rows.some((row) => row.getCanSelect())}
           />
         ),
         cell: ({ row }) => (
@@ -126,7 +129,9 @@ export function AddTasksDialog({
       { accessorKey: "khoa_phong_quan_ly", header: "Khoa/Phòng" },
       { accessorKey: "nguoi_dang_truc_tiep_quan_ly", header: "Người quản lý" },
       { accessorKey: "vi_tri_lap_dat", header: "Vị trí lắp đặt" },
-    ], [])
+    ],
+    []
+  )
 
   const table = useReactTable({
     data: equipment,
@@ -159,7 +164,8 @@ export function AddTasksDialog({
       })
     },
     onSortingChange: (updater) => dispatchTable({ type: "set-sorting", updater }),
-    onColumnVisibilityChange: (updater) => dispatchTable({ type: "set-column-visibility", updater }),
+    onColumnVisibilityChange: (updater) =>
+      dispatchTable({ type: "set-column-visibility", updater }),
     onPaginationChange: (updater) => dispatchTable({ type: "set-pagination", updater }),
     getCoreRowModel: getCoreRowModel(),
   })
@@ -174,10 +180,10 @@ export function AddTasksDialog({
 
   const handleAdd = () => {
     if (selectedEquipment.length === 0) {
-      return;
+      return
     }
-    onSuccess(selectedEquipment);
-    handleOpenChange(false);
+    onSuccess(selectedEquipment)
+    handleOpenChange(false)
   }
 
   const hasActiveFilters =
@@ -188,11 +194,22 @@ export function AddTasksDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-7xl h-[90vh] flex flex-col">
+      <DialogContent
+        className="max-w-7xl h-[90vh] flex flex-col"
+        onEscapeKeyDown={(event) => {
+          if (
+            event.target instanceof Element &&
+            event.target.closest("[data-maintenance-filter-portal]")
+          ) {
+            event.preventDefault()
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>Thêm thiết bị vào kế hoạch: {plan?.ten_ke_hoach}</DialogTitle>
           <DialogDescription>
-            Chọn các thiết bị từ danh sách bên dưới để thêm vào kế hoạch. Các thiết bị đã có trong kế hoạch sẽ bị vô hiệu hóa.
+            Chọn các thiết bị từ danh sách bên dưới để thêm vào kế hoạch. Các thiết bị đã có trong
+            kế hoạch sẽ bị vô hiệu hóa.
           </DialogDescription>
         </DialogHeader>
         <div className="flex-grow flex flex-col overflow-hidden gap-4">
@@ -200,6 +217,7 @@ export function AddTasksDialog({
             table={table}
             tableState={tableState}
             filterOptions={filterOptions}
+            filterPortalContainer={filterPortalContainer}
             isFiltered={isFiltered}
             dispatchTable={dispatchTable}
           />
@@ -247,9 +265,10 @@ export function AddTasksDialog({
             Hủy
           </Button>
           <Button onClick={handleAdd} disabled={selectedEquipment.length === 0}>
-            Thêm {selectedEquipment.length > 0 ? `${selectedEquipment.length} thiết bị` : ''}
+            Thêm {selectedEquipment.length > 0 ? `${selectedEquipment.length} thiết bị` : ""}
           </Button>
         </DialogFooter>
+        <div ref={setFilterPortalContainer} className="contents" data-maintenance-filter-portal />
       </DialogContent>
     </Dialog>
   )

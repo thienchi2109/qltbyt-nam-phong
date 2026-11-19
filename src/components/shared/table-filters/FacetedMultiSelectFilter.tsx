@@ -55,6 +55,7 @@ export interface FacetedMultiSelectFilterProps<TData, TValue> {
   searchDebounceMs?: number
   emptySearchMessage?: string
   contentClassName?: string
+  portalContainer?: HTMLElement | null
   triggerVariant?: "outline" | "command"
   triggerIcon?: React.ReactNode
 }
@@ -71,6 +72,7 @@ export function FacetedMultiSelectFilter<TData, TValue>({
   searchDebounceMs = DEFAULT_SEARCH_DEBOUNCE_MS,
   emptySearchMessage = DEFAULT_EMPTY_SEARCH_MESSAGE,
   contentClassName,
+  portalContainer,
   triggerVariant = "outline",
   triggerIcon,
 }: FacetedMultiSelectFilterProps<TData, TValue>) {
@@ -201,6 +203,7 @@ export function FacetedMultiSelectFilter<TData, TValue>({
         </div>
       </HeroButton>
       <HeroPopover.Content
+        {...(portalContainer ? { UNSTABLE_portalContainer: portalContainer } : {})}
         className={cn(
           "w-[min(420px,calc(100vw-2rem))] max-h-[440px] overflow-hidden rounded-xl border border-slate-200 p-0 shadow-lg",
           contentClassName
