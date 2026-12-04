@@ -9,6 +9,8 @@ labels:
   - deployment
   - cloudflare
 dependencies: []
+references:
+  - docs/plans/2026-12-04-cvmems-cloudflare-workers-cutover.md
 type: task
 ordinal: 20
 ---
@@ -26,12 +28,12 @@ Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để p
 <!-- AC:BEGIN -->
 
 - [ ] #1 Tạo Worker staging cô lập và pipeline GitHub → Cloudflare Workers. Chứng minh OpenNext build thành công, `/sw.js` có trong artifact và các luồng đăng nhập, chuyển tenant, RPC, PWA/Web Push, AI streaming, ZBS và xuất XLSX nhiệt độ đạt trên staging với dữ liệu thử.
-- [ ] #2 Đối soát và chuyển toàn bộ 67 tên biến từ 83 bản ghi Vercel đã kiểm kê, gồm 10 biến tích hợp. Xác nhận lại phạm vi Production, Preview và Development lúc thực hiện. Ghi đích build/runtime, nguồn cấp và bằng chứng kiểm tra cho từng biến. Cấp lại Secret/Sensitive từ vault hoặc nhà cung cấp và giữ khả năng rollback với các khóa phiên, HMAC và khóa tích hợp. Bằng chứng chỉ chứa metadata.
-- [ ] #3 Xác minh CDN phục vụ đúng tài nguyên JS/CSS/font có hash và áp dụng cache policy dự kiến. `/sw.js` và `/manifest.json` revalidate. HTML theo phiên, auth/RPC và dữ liệu theo tenant được phục vụ với `private` hoặc `no-store` theo hợp đồng hiện hành. Chứng minh cách ly cache bằng hai tài khoản thử khác scope.
-- [ ] #4 Diễn tập rollback A → B → A trên staging với tab và PWA đang mở. Lưu cấu hình DNS/TLS cũ, deployment Vercel để khôi phục và người phụ trách từng bước. Chốt điều kiện rollback trước cutover dựa trên lỗi TLS, đăng nhập, cách ly tenant, chức năng trọng yếu và tỷ lệ lỗi HTTP 5xx.
-- [ ] #5 Chuyển `www.cvmems.vn` vào Workers Custom Domain trong cửa sổ được duyệt. Xác minh DNS, TLS, đăng nhập và smoke production. Xác nhận đích mail độc lập rồi chuyển redirect `307` của `cvmems.vn` sang Cloudflare, giữ nguyên phương thức, path và query. Kiểm tra record mail và luồng gửi/nhận nếu mail đang hoạt động.
-- [ ] #6 Xác nhận một scheduler duy nhất cho auth audit cleanup theo lịch `0 3 * * 0` UTC, gồm bằng chứng lần chạy đầu và đường trả lịch về Vercel. Kiểm tra scheduler VM của ZBS gọi thành công URL hiện hành sau cutover.
-- [ ] #7 Sau cutover, xác minh push `main` lên GitHub tự build và deploy đúng commit lên Worker production khi các kiểm tra bắt buộc PASS. PR hoặc nhánh khác dùng môi trường Preview cô lập. Tắt auto-deploy Vercel và giữ deployment Vercel đã xác minh trong cửa sổ rollback.
+- [ ] #2 Đối soát tất cả 83 bản ghi Vercel của 67 tên, gồm 10 tên tích hợp, theo nguồn, scope và đích build/runtime. Cấp lại Secret/Sensitive từ vault hoặc nhà cung cấp. Kiểm staging/preview dùng tài nguyên test và server secret không lọt vào bundle/log. Ghi bằng chứng đã lọc và giữ khóa phiên, HMAC và khóa tích hợp tương thích khi rollback.
+- [ ] #3 Xác minh tài nguyên có hash và cache policy dự kiến, gồm `/sw.js` và `/manifest.json` revalidate. Tenant A làm nóng cache, tenant B và khách ẩn danh gọi cùng URL. Kiểm nội dung HTML/RSC/API/RPC theo đúng scope, kể cả sau khi đổi tenant trong tab/PWA cũ. Đối chiếu cache rule hiệu lực trên production trước cutover.
+- [ ] #4 Diễn tập A → B → A với tab/PWA và DNS/TLS trên hostname thử. Xác minh trực tiếp TLS và đúng deployment Vercel đã ghim cho `www`. Chốt snapshot, thời hạn phục hồi, ngưỡng 5xx và người có quyền từng thao tác thuận/nghịch trước cutover.
+- [ ] #5 Chuyển `www.cvmems.vn` vào Workers Custom Domain trong cửa sổ được duyệt và xác minh DNS/TLS cùng smoke production. Duyệt apex riêng. Với mail đang dùng, xác nhận đích SMTP DNS-only độc lập và thử gửi/nhận trước lẫn sau khi chuyển redirect `307` của `cvmems.vn`. Redirect giữ phương thức, path và query. Giữ apex ở Vercel cho tới khi có bằng chứng mail hoặc xác nhận của người quản lý về MX đã ngừng dùng.
+- [ ] #6 Với cleanup, xác nhận scheduler cũ đã tắt và hết lượt đang chạy trước khi bật scheduler mới ở cả chiều chuyển và rollback. Chứng minh kỳ đầu có đúng một lần chạy thành công theo `0 3 * * 0` UTC. Xác nhận lần ZBS thực chạy theo lịch từ VM qua `www`.
+- [ ] #7 Freeze `main`, ghim bản Vercel, drain job production và tắt auto-deploy Vercel trước khi mở workflow Workers production. Sau cutover, push `main` đã duyệt tự deploy đúng SHA qua gates. Preview dùng quyền và tài nguyên riêng. Workflow deploy code không đổi domain hoặc cron.
 
 <!-- AC:END -->
 
@@ -48,9 +50,7 @@ Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để p
 
 <!-- SECTION:PLAN:BEGIN -->
 
-1. Ghi nhận deployment Vercel để rollback, cấu hình môi trường, DNS/TLS và chủ sở hữu mail.
-2. Dựng staging, kiểm tương thích Worker, cache và quy trình rollback. Đo lại export XLSX ở giới hạn hỗ trợ của ứng dụng.
-3. Trình bằng chứng staging để duyệt cutover. Chuyển `www` trước, chuyển redirect apex sau khi đã xác nhận đường mail và bàn giao lịch cleanup.
+Thực hiện theo các điểm dừng C0–C4 trong [plan sau review Devin](../../docs/plans/2026-12-04-cvmems-cloudflare-workers-cutover.md). Mỗi checkpoint có phạm vi, điều kiện PASS/FAIL, quyền cần cấp và người thao tác. C3 chỉ áp dụng cho `www`, lịch cleanup và bàn giao auto-deploy. C4 duyệt riêng cho apex và mail.
 
 <!-- SECTION:PLAN:END -->
 
