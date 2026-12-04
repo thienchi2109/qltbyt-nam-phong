@@ -17,7 +17,7 @@ ordinal: 20
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 
-Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để phân phối tài nguyên tĩnh qua CDN Cloudflare và đo hiệu quả tại Việt Nam. Giữ `www.cvmems.vn` là hostname chính và `cvmems.vn` chuyển hướng về `www`. Phương án thử trước là OpenNext trên Workers Paid với Next.js hiện tại. Phạm vi là triển khai web, cấu hình môi trường và domain.
+Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để phân phối tài nguyên tĩnh qua CDN Cloudflare. Giữ `www.cvmems.vn` là hostname chính và `cvmems.vn` chuyển hướng về `www`. Phương án thử trước là OpenNext trên Workers Paid với Next.js hiện tại. Phạm vi là triển khai web, cấu hình môi trường và domain.
 
 <!-- SECTION:DESCRIPTION:END -->
 
@@ -27,8 +27,8 @@ Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để p
 
 - [ ] #1 Tạo Worker staging cô lập và pipeline GitHub → Cloudflare Workers. Chứng minh OpenNext build thành công, `/sw.js` có trong artifact và các luồng đăng nhập, chuyển tenant, RPC, PWA/Web Push, AI streaming, ZBS và xuất XLSX nhiệt độ đạt trên staging với dữ liệu thử.
 - [ ] #2 Đối soát và chuyển toàn bộ 67 tên biến từ 83 bản ghi Vercel đã kiểm kê, gồm 10 biến tích hợp. Xác nhận lại phạm vi Production, Preview và Development lúc thực hiện. Ghi đích build/runtime, nguồn cấp và bằng chứng kiểm tra cho từng biến. Cấp lại Secret/Sensitive từ vault hoặc nhà cung cấp và giữ khả năng rollback với các khóa phiên, HMAC và khóa tích hợp. Bằng chứng chỉ chứa metadata.
-- [ ] #3 Đo CDN trước và sau từ Việt Nam với cùng nhóm URL. Xác minh tài nguyên JS/CSS/font có hash được phục vụ từ cache edge sau khi làm nóng. `/sw.js` và `/manifest.json` revalidate. HTML theo phiên, auth/RPC và dữ liệu theo tenant được phục vụ với `private` hoặc `no-store` theo hợp đồng hiện hành. Chứng minh cách ly cache bằng hai tài khoản thử khác scope. Ghi cache hit và TTFB p50/p95 cho các luồng đại diện.
-- [ ] #4 Diễn tập rollback A → B → A trên staging với tab và PWA đang mở. Lưu cấu hình DNS/TLS cũ, deployment Vercel để khôi phục và người phụ trách từng bước. Chốt ngưỡng rollback theo baseline trước cutover.
+- [ ] #3 Xác minh CDN phục vụ đúng tài nguyên JS/CSS/font có hash và áp dụng cache policy dự kiến. `/sw.js` và `/manifest.json` revalidate. HTML theo phiên, auth/RPC và dữ liệu theo tenant được phục vụ với `private` hoặc `no-store` theo hợp đồng hiện hành. Chứng minh cách ly cache bằng hai tài khoản thử khác scope.
+- [ ] #4 Diễn tập rollback A → B → A trên staging với tab và PWA đang mở. Lưu cấu hình DNS/TLS cũ, deployment Vercel để khôi phục và người phụ trách từng bước. Chốt điều kiện rollback trước cutover dựa trên lỗi TLS, đăng nhập, cách ly tenant, chức năng trọng yếu và tỷ lệ lỗi HTTP 5xx.
 - [ ] #5 Chuyển `www.cvmems.vn` vào Workers Custom Domain trong cửa sổ được duyệt. Xác minh DNS, TLS, đăng nhập và smoke production. Xác nhận đích mail độc lập rồi chuyển redirect `307` của `cvmems.vn` sang Cloudflare, giữ nguyên phương thức, path và query. Kiểm tra record mail và luồng gửi/nhận nếu mail đang hoạt động.
 - [ ] #6 Xác nhận một scheduler duy nhất cho auth audit cleanup theo lịch `0 3 * * 0` UTC, gồm bằng chứng lần chạy đầu và đường trả lịch về Vercel. Kiểm tra scheduler VM của ZBS gọi thành công URL hiện hành sau cutover.
 - [ ] #7 Sau cutover, xác minh push `main` lên GitHub tự build và deploy đúng commit lên Worker production khi các kiểm tra bắt buộc PASS. PR hoặc nhánh khác dùng môi trường Preview cô lập. Tắt auto-deploy Vercel và giữ deployment Vercel đã xác minh trong cửa sổ rollback.
@@ -39,7 +39,7 @@ Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để p
 
 <!-- DOD:BEGIN -->
 
-- [ ] #1 Ghi commit, Worker version, kết quả quality gates, số đo CDN và bằng chứng smoke vào task.
+- [ ] #1 Ghi commit, Worker version, kết quả quality gates, bằng chứng kiểm cache và kết quả smoke vào task.
 - [ ] #2 Hoàn thành cửa sổ quan sát đã thống nhất và ghi quyết định kết thúc hoặc kéo dài thời gian giữ Vercel để rollback.
 
 <!-- DOD:END -->
@@ -48,7 +48,7 @@ Chuyển ứng dụng Next.js CVMEMS từ Vercel sang Cloudflare Workers để p
 
 <!-- SECTION:PLAN:BEGIN -->
 
-1. Chốt baseline Vercel, môi trường, cấu hình DNS/TLS và chủ sở hữu mail.
+1. Ghi nhận deployment Vercel để rollback, cấu hình môi trường, DNS/TLS và chủ sở hữu mail.
 2. Dựng staging, kiểm tương thích Worker, cache và quy trình rollback. Đo lại export XLSX ở giới hạn hỗ trợ của ứng dụng.
 3. Trình bằng chứng staging để duyệt cutover. Chuyển `www` trước, chuyển redirect apex sau khi đã xác nhận đường mail và bàn giao lịch cleanup.
 
