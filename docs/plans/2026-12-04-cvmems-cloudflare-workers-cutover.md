@@ -1,6 +1,6 @@
 # TASK-1 · Chuyển CVMEMS sang Cloudflare Workers
 
-Bản sửa sau review của Devin trên commit `7fba39aa`. Tài liệu này quy định các điểm dừng của [TASK-1](../../backlog/tasks/task-1%20-%20Chuyen-CVMEMS-tu-Vercel-sang-Cloudflare-Workers.md). Mỗi lần duyệt chỉ mở phạm vi của checkpoint kế tiếp. Việc duyệt tài liệu chưa cho phép thay đổi hạ tầng.
+Bản sửa sau review của Devin trên `7fba39aa` và re-review trên `d2a8ff5e`. Tài liệu này quy định các điểm dừng của [TASK-1](../../backlog/tasks/task-1%20-%20Chuyen-CVMEMS-tu-Vercel-sang-Cloudflare-Workers.md). Mỗi lần duyệt chỉ mở phạm vi của checkpoint kế tiếp. Việc duyệt tài liệu chưa cho phép thay đổi hạ tầng.
 
 ## Ranh giới thay đổi
 
@@ -36,15 +36,15 @@ Token và giá trị secret vào Dashboard, GitHub Environments hoặc vault. T�
 ### C1 · Staging và diễn tập đường lui thật
 
 - Xác minh tài nguyên đích của staging và preview là non-prod bằng ID project/endpoint, account và tài khoản thử. Kiểm output build, client assets và log bằng marker giả để bắt nhầm server secret, kiểm workflow preview/fork không nhận token production và token preview không có quyền ghi Worker production. Sai một đích hoặc sai một quyền là FAIL.
-- Kiểm app bằng tài khoản tổng hợp. Tenant A làm nóng đúng URL, tenant B và khách chưa đăng nhập gọi lại cùng URL. Kiểm **nội dung** HTML/RSC/API/RPC và lặp lại sau khi đổi tenant trong tab/PWA cũ. So cả Cache-Control và chính sách cache hiệu lực, service worker/manifest phải revalidate. Kiểm login, session, Web Push, AI streaming, ZBS và XLSX nhiệt độ 100.000 dòng/25 MiB với tình huống hủy. Phát hiện dữ liệu tenant cũ hoặc sai scope là FAIL. Phần CDN chỉ kiểm hành vi.
+- Kiểm app bằng tài khoản tổng hợp. Tenant A làm nóng đúng URL, tenant B và khách chưa đăng nhập gọi lại cùng URL. Kiểm **nội dung** HTML/RSC/API/RPC và lặp lại sau khi đổi tenant trong tab/PWA cũ. HTML theo phiên, auth/RPC và response chứa dữ liệu tenant phải có `Cache-Control: private` hoặc `no-store` theo hợp đồng hiện hành và không được cache dùng chung. Kiểm cả cache rule hiệu lực. FAIL nếu thiếu chỉ thị tương ứng, response riêng tư vào cache dùng chung, hoặc tab/PWA nhận dữ liệu tenant cũ hay sai scope. Service worker/manifest phải revalidate. Kiểm login, session, Web Push, AI streaming, ZBS và XLSX nhiệt độ 100.000 dòng/25 MiB với tình huống hủy. Phần CDN chỉ kiểm hành vi.
 - Diễn tập A → B → A với app/PWA **và** với DNS/TLS: hostname thử trỏ Vercel preview ở dữ liệu test → Workers Custom Domain → CNAME/proxy Vercel ban đầu. Dùng token vận hành riêng cho diễn tập, không dùng token CI hay token cutover production. Dùng HTTPS xác thực cert, kiểm DNS authoritative và hai resolver công cộng, nhận diện đúng deployment Vercel test sau khi hoàn nguyên, rồi dọn hostname theo snapshot được duyệt và thu hồi token diễn tập. Nếu test hostname không tái hiện được cơ chế CNAME/Custom Domain/TLS, FAIL cổng rollback. Chỉ diễn tập ở hostname thử.
-- Gửi bằng chứng và thời gian phục hồi trên hostname thử. **Dừng trước deploy Worker production.** Anh duyệt C2 riêng. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+- Trong diễn tập DNS/TLS, giữ một job Workers thử nghiệm chưa kết thúc để chứng minh thao tác phục hồi DNS và HTTPS vẫn hoàn tất khi queue còn pending. Ghi mốc lệnh rollback, đổi DNS và probe nhận đúng bản Vercel thử. Gửi bằng chứng và thời gian phục hồi. **Dừng trước deploy Worker production.** Anh duyệt C2 riêng. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
 
 ### C2 · Ứng viên production và go/no-go
 
 - Qua phiên vận hành đã duyệt, deploy đúng SHA ứng viên đã qua C1, dùng cấu hình build/runtime production. URL test ứng viên được bảo vệ. Smoke production chỉ đọc. Kiểm cache rule, Worker Route/Custom Domain và redirect đang hiệu lực trước khi chuyển; xác nhận quy tắc riêng tư thắng quy tắc cache dùng chung.
 - Chụp record DNS/proxy/TTL, chứng chỉ, domain assignment của Vercel, deployment ID và SHA đang phục vụ, queue GitHub/Vercel, cron project và lịch VM. Qua kết nối trực tiếp tới Vercel với Host/SNI `www.cvmems.vn`, xác minh đúng bản fallback và cert còn hạn suốt cửa sổ rollback đã duyệt. Diễn tập hostname thử là chứng cứ cơ chế. Xác minh `www` trực tiếp là chứng cứ đích thật. C2 FAIL nếu thiếu một trong hai.
-- Chốt cửa sổ ngoài giờ cleanup và RTO. Mặc định đề xuất RTO 15 phút từ lệnh rollback tới khi HTTPS xác thực và trả đúng bản Vercel trên các probe đã chốt. Duyệt ngưỡng 5xx theo số liệu sức khỏe trước cutover. Lỗi TLS, đăng nhập, phân quyền tenant hoặc luồng thiết yếu kích hoạt rollback ngay. Chốt người chính, người thay thế và quyền khôi phục cho Cloudflare, GitHub, Vercel, mail. **Dừng trước đổi DNS, lịch hoặc auto-deploy.** Anh duyệt C3 và quyền rollback trong cửa sổ.
+- Chốt cửa sổ ngoài giờ cleanup và RTO. Mặc định đề xuất RTO 15 phút từ lệnh rollback tới khi HTTPS xác thực và trả đúng bản Vercel trên các probe đã chốt. C2 FAIL nếu diễn tập khi queue còn pending vượt RTO đã duyệt hoặc nếu job deploy phiên bản có thể ghi DNS/Custom Domain. Duyệt ngưỡng 5xx theo số liệu sức khỏe trước cutover. Lỗi TLS, đăng nhập, phân quyền tenant hoặc luồng thiết yếu kích hoạt rollback ngay. Chốt người chính, người thay thế và quyền khôi phục cho Cloudflare, GitHub, Vercel, mail. **Dừng trước đổi DNS, lịch hoặc auto-deploy.** Anh duyệt C3 và quyền rollback trong cửa sổ.
 
 ### C3 · Cutover `www`, cron và Git
 
@@ -61,7 +61,7 @@ Token và giá trị secret vào Dashboard, GitHub Environments hoặc vault. T�
 ## Rollback theo loại sự cố
 
 - **Lỗi phiên bản Worker:** Khóa cổng auto-deploy Workers, đưa version tốt đã xác minh lên 100% và chạy smoke. Giữ domain và cron hiện tại nếu vẫn khỏe.
-- **Lỗi nhận traffic ở `www`:** Freeze `main`, tắt cổng deploy Workers và đợi queue kết thúc. Gỡ Custom Domain `www`, phục hồi đúng CNAME/proxy/TTL theo snapshot. Xác minh DNS, TLS, SHA Vercel và session. Trả cleanup về Vercel theo trình tự tắt và xác minh scheduler cũ đã drain trước khi bật đích. Kiểm ZBS từ VM. Giữ Git automation Vercel tắt trong lúc ổn định và chỉ kết nối lại khi anh duyệt.
+- **Lỗi nhận traffic ở `www`:** Ngay khi ra lệnh rollback, người phụ trách GitHub freeze `main`, chặn deploy Workers mới và hủy job đang chờ/chạy nếu có. Song song, người phụ trách DNS gỡ Custom Domain `www` và phục hồi đúng CNAME/proxy/TTL theo snapshot. DNS rollback đi tiếp dù GitHub chưa xác nhận hủy hoặc queue chưa rỗng. Xác minh DNS, TLS, SHA Vercel và session trong RTO. Trả cleanup về Vercel theo trình tự tắt và xác minh scheduler cũ đã drain trước khi bật đích. Kiểm ZBS từ VM. Giữ Git automation Vercel tắt trong lúc ổn định và chỉ kết nối lại khi anh duyệt.
 - **Lỗi apex/mail:** Hoàn nguyên rule và record web của apex đã đổi rồi xác minh lại gửi/nhận. Giữ `www` ổn định nếu probe còn PASS. Mọi thay đổi SMTP ngoài snapshot web cần người quản lý mail quyết định.
 
 Đóng từng checkpoint bằng commit SHA/Worker version, nhật ký thao tác đã lọc, DNS/TLS evidence, trạng thái queue/cron và smoke tương ứng. Ghi PASS/FAIL theo từng điều kiện trên để review trước khi qua cổng tiếp theo.
