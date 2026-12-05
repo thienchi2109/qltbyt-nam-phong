@@ -441,7 +441,7 @@ describe("database quality gate JWT delegation adversarial cases", () => {
   })
 
   it("rejects an unreachable rethrow after a handler return", async () => {
-    const module = internalModule(
+    const moduleSource = internalModule(
       [
         "  BEGIN",
         "    PERFORM public._require_authorized_user();",
@@ -452,7 +452,7 @@ describe("database quality gate JWT delegation adversarial cases", () => {
         "  PERFORM public.persist_module_change();",
       ].join("\n")
     )
-    const result = await runCandidate(candidateSql(CANONICAL_GUARD, module))
+    const result = await runCandidate(candidateSql(CANONICAL_GUARD, moduleSource))
 
     expect(result.findings).toContainEqual(
       expect.objectContaining({

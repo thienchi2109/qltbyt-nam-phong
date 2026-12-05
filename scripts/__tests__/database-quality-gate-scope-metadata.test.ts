@@ -16,8 +16,8 @@ type ScopeModule = {
 const migrationPath = "supabase/migrations/20260908000000_scope.sql"
 
 async function validate(sqlTests: unknown, canonicalMigrationPaths = [migrationPath]) {
-  const module = await loadDatabaseQualityGateModule<ScopeModule>("expected-state-registry")
-  return module.validateSqlTestGateScope({ sqlTests, canonicalMigrationPaths })
+  const registryModule = await loadDatabaseQualityGateModule<ScopeModule>("expected-state-registry")
+  return registryModule.validateSqlTestGateScope({ sqlTests, canonicalMigrationPaths })
 }
 
 describe("Chunk 3 compatible SQL test scope metadata", () => {
