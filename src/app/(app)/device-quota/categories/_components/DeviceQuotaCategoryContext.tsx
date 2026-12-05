@@ -289,6 +289,7 @@ export function DeviceQuotaCategoryProvider({ children }: DeviceQuotaCategoryPro
       allCategories,
       isLoading,
       searchTerm,
+      setSearchTerm,
       dialogState,
       mutatingCategoryId,
       categoryToDelete,

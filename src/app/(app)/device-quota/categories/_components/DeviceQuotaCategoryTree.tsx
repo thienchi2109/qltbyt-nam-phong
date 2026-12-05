@@ -73,7 +73,12 @@ export function DeviceQuotaCategoryTree({
     aggregatedCounts,
     leafIds,
   })
-  const selectedCategory = workspace.selectedCategory
+  const {
+    selectedCategory,
+    startAssignment: enterAssignment,
+    cancelAssignment: exitAssignment,
+    completeAssignment: finishAssignment,
+  } = workspace
   const { mutateAsync: unassignEquipment } = useDeviceQuotaCategoryUnassignment()
 
   const rootCount = roots.length
@@ -82,19 +87,19 @@ export function DeviceQuotaCategoryTree({
     : 0
   const selectedQuota = selectedCategory ? aggregatedQuotas.get(selectedCategory.id) : undefined
   const startAssignment = React.useCallback(() => {
-    workspace.startAssignment()
+    enterAssignment()
     onAssignmentActiveChange?.(true)
-  }, [onAssignmentActiveChange, workspace.startAssignment])
+  }, [onAssignmentActiveChange, enterAssignment])
   const cancelAssignment = React.useCallback(() => {
-    workspace.cancelAssignment()
+    exitAssignment()
     onAssignmentActiveChange?.(false)
-  }, [onAssignmentActiveChange, workspace.cancelAssignment])
+  }, [onAssignmentActiveChange, exitAssignment])
   const completeAssignment = React.useCallback(
     (confirmedIds: number[]) => {
-      workspace.completeAssignment(confirmedIds)
+      finishAssignment(confirmedIds)
       onAssignmentActiveChange?.(false)
     },
-    [onAssignmentActiveChange, workspace.completeAssignment]
+    [onAssignmentActiveChange, finishAssignment]
   )
   const handleUnassign = React.useCallback(
     async (request: DeviceQuotaCategoryUnassignmentRequest) => {

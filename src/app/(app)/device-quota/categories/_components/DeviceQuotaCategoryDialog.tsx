@@ -24,7 +24,13 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 
 import { useDeviceQuotaCategoryContext } from "../_hooks/useDeviceQuotaCategoryContext"
@@ -56,13 +62,15 @@ function buildPayload(values: CategoryFormValues): CategoryFormInput {
     ma_nhom: values.ma_nhom.trim(),
     ten_nhom: values.ten_nhom.trim(),
     parent_id: normalizeParentId(values.parent_id),
-    phan_loai: values.phan_loai && values.phan_loai !== NONE_VALUE ? (values.phan_loai as "A" | "B") : null,
+    phan_loai:
+      values.phan_loai && values.phan_loai !== NONE_VALUE ? (values.phan_loai as "A" | "B") : null,
     don_vi_tinh: values.don_vi_tinh?.trim() || null,
     thu_tu_hien_thi: values.thu_tu_hien_thi ?? 0,
     mo_ta: values.mo_ta?.trim() || null,
   }
 }
 
+/** Renders the form for creating or editing a device quota category. */
 export function DeviceQuotaCategoryDialog() {
   const {
     dialogState,
@@ -96,7 +104,10 @@ export function DeviceQuotaCategoryDialog() {
         ma_nhom: editingCategory.ma_nhom,
         ten_nhom: editingCategory.ten_nhom,
         parent_id: editingCategory.parent_id ? String(editingCategory.parent_id) : NONE_VALUE,
-        phan_loai: editingCategory.phan_loai === "A" || editingCategory.phan_loai === "B" ? editingCategory.phan_loai : NONE_VALUE,
+        phan_loai:
+          editingCategory.phan_loai === "A" || editingCategory.phan_loai === "B"
+            ? editingCategory.phan_loai
+            : NONE_VALUE,
         don_vi_tinh: editingCategory.don_vi_tinh || "",
         thu_tu_hien_thi: editingCategory.thu_tu_hien_thi ?? 0,
         mo_ta: editingCategory.mo_ta || "",
@@ -124,15 +135,14 @@ export function DeviceQuotaCategoryDialog() {
     }
   }
 
-  const categoryOptions = allCategories ?? []
-
   const availableParents = React.useMemo(() => {
+    const categoryOptions = allCategories ?? []
     if (!editingCategory) return categoryOptions
     const descendantIds = getDescendantIds(editingCategory.id)
     return categoryOptions.filter(
       (cat) => cat.id !== editingCategory.id && !descendantIds.has(cat.id)
     )
-  }, [categoryOptions, editingCategory, getDescendantIds])
+  }, [allCategories, editingCategory, getDescendantIds])
 
   const onSubmit = (values: CategoryFormValues) => {
     const payload = buildPayload(values)
@@ -151,9 +161,7 @@ export function DeviceQuotaCategoryDialog() {
         <DialogHeader>
           <DialogTitle>{isEditMode ? "Chỉnh sửa danh mục" : "Tạo danh mục mới"}</DialogTitle>
           <DialogDescription>
-            {isEditMode
-              ? "Cập nhật thông tin danh mục thiết bị"
-              : "Tạo danh mục thiết bị mới"}
+            {isEditMode ? "Cập nhật thông tin danh mục thiết bị" : "Tạo danh mục thiết bị mới"}
           </DialogDescription>
         </DialogHeader>
 
