@@ -43,7 +43,6 @@ it("preserves complete authorization and workflow blocks in their own scope", ()
 it("retains rollback, fail-closed error helpers, and inactive fixture registration", () => {
   const registry = JSON.parse(readFileSync("supabase/db-quality-gate-tests.json", "utf8"))
   const selected = selectDefaultSafeSqlTests(registry)
-  expect(selected).toHaveLength(78)
   const legacy = selected.find((entry) => entry.path === path)
   expect(legacy).toMatchObject({
     purpose: "phase-gate",

@@ -102,15 +102,21 @@ describe("P12A1 evaluation core composition", () => {
       />
     )
 
+    const accessories = screen.getByRole("button", { name: /^Phụ kiện/ })
+    expect(accessories).toHaveAttribute("aria-expanded", "false")
+    await user.click(accessories)
+    expect(accessories).toHaveAttribute("aria-expanded", "true")
+
     const criterionButtons = screen.getAllByTestId("evaluation-criterion")
     expect(criterionButtons.map((button) => button.getAttribute("data-criterion-id"))).toEqual([
       "criterion-1",
       "criterion-2",
       "criterion-3",
     ])
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
-    ).toEqual(["Thông số chính", "Phụ kiện"])
+    const headings = screen.getAllByRole("heading", { level: 3 })
+    expect(headings).toHaveLength(2)
+    expect(headings[0]).toHaveAccessibleName(/^Thông số chính/)
+    expect(headings[1]).toHaveAccessibleName(/^Phụ kiện/)
     expect(within(criterionButtons[0]).getByText("Chưa đánh giá")).toBeInTheDocument()
     expect(within(criterionButtons[1]).getByText("Đạt")).toBeInTheDocument()
     expect(within(criterionButtons[2]).getByText("Không đạt")).toBeInTheDocument()
@@ -245,6 +251,7 @@ describe("P12A1 evaluation core composition", () => {
         "src/app/(app)/technical-configurations/_components/evaluation/TechnicalConfigurationEvaluationNavigatorPane.tsx",
         "src/app/(app)/technical-configurations/_hooks/useTechnicalConfigurationEvaluationHierarchyPresentation.ts",
         "src/app/(app)/technical-configurations/_hooks/useTechnicalConfigurationEvaluationNavigator.ts",
+        "src/app/(app)/technical-configurations/_hooks/useTechnicalConfigurationEvaluationNavigatorDerivedState.ts",
         "src/app/(app)/technical-configurations/_hooks/useTechnicalConfigurationEvaluationWorkspaceActions.ts",
       ].sort()
     )

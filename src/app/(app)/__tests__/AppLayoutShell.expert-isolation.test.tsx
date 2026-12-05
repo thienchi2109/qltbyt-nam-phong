@@ -47,6 +47,7 @@ describe("AppLayoutShell expert isolation", () => {
     expect(mocks.useAppNotificationCounts).toHaveBeenCalledWith({
       enabled: false,
       facilityId: null,
+      identityScope: "u1|chuyen_gia|19|",
     })
     expect(mocks.useTenantBranding).toHaveBeenCalled()
     expect(screen.getAllByText("CDC")).not.toHaveLength(0)
@@ -78,6 +79,7 @@ describe("AppLayoutShell expert isolation", () => {
     expect(mocks.useAppNotificationCounts).toHaveBeenCalledWith({
       enabled: true,
       facilityId: null,
+      identityScope: `u1|${role}|19|`,
     })
     expect(screen.getByRole("searchbox", { name: /tìm kiếm thiết bị/i })).toBeInTheDocument()
     expect(screen.getByTestId("realtime-status")).toBeInTheDocument()

@@ -74,6 +74,7 @@ describe("AppLayoutShell", () => {
     expect(mocks.useAppNotificationCounts).toHaveBeenCalledWith({
       enabled: true,
       facilityId: 21,
+      identityScope: "u1|global|1|",
     })
   })
 
@@ -100,6 +101,7 @@ describe("AppLayoutShell", () => {
     expect(mocks.useAppNotificationCounts).toHaveBeenCalledWith({
       enabled: false,
       facilityId: null,
+      identityScope: "u1|||",
     })
   })
 

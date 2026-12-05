@@ -15,6 +15,30 @@ type ScopeModule = {
 
 const migrationPath = "supabase/migrations/20260908000000_scope.sql"
 
+const addedDefaultSafeTests = {
+  "core-security": [
+    "ai_equipment_status_catalog_smoke.sql",
+    "equipment_status_catalog_consumers_smoke.sql",
+    "equipment_status_catalog_smoke.sql",
+  ],
+  "migration-specific": [
+    "equipment_dataset_scope_smoke.sql",
+    "facility_options_dataset_behavior.sql",
+    "temperature_monitoring_deviations_behavior.sql",
+    "temperature_monitoring_export_behavior.sql",
+    "temperature_monitoring_manager_scope_behavior.sql",
+    "temperature_monitoring_measurements_behavior.sql",
+    "temperature_monitoring_review_behavior.sql",
+    "temperature_monitoring_schedules_slots_behavior.sql",
+    "temperature_monitoring_schedules_slots_smoke.sql",
+    "web_push_new_unit_allowlist.sql",
+    "web_push_phase2.sql",
+    "web_push_phase3.sql",
+    "web_push_phase4.sql",
+    "web_push_phase45.sql",
+  ],
+}
+
 async function validate(sqlTests: unknown, canonicalMigrationPaths = [migrationPath]) {
   const registryModule = await loadDatabaseQualityGateModule<ScopeModule>("expected-state-registry")
   return registryModule.validateSqlTestGateScope({ sqlTests, canonicalMigrationPaths })
@@ -74,7 +98,7 @@ describe("Chunk 3 compatible SQL test scope metadata", () => {
     )
   })
 
-  it("matches historical classifications plus the recorded specialty scope debt without narrowing selection", async () => {
+  it("keeps the full default-safe inventory selected with its recorded scopes", async () => {
     const registry = JSON.parse(readFileSync("supabase/db-quality-gate-tests.json", "utf8"))
     const document = readFileSync(
       "openspec/changes/narrow-db-quality-gate/test-classification.md",
@@ -92,6 +116,9 @@ describe("Chunk 3 compatible SQL test scope metadata", () => {
     // #995: historical inventory stays pinned; specialty is mixed scope debt before Chunk 6.
     const specialtyPath = "supabase/tests/technical_configuration_dossier_specialty_phase_gate.sql"
     scopes.set(specialtyPath, "core-security")
+    for (const [scope, paths] of Object.entries(addedDefaultSafeTests)) {
+      for (const path of paths) scopes.set(`supabase/tests/${path}`, scope)
+    }
     const parsed = parseSqlTestRegistry(registry)!
     expect(parsed).toBeDefined()
     const selected = selectDefaultSafeSqlTests(registry)

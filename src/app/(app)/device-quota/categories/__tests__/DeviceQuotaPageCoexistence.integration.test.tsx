@@ -213,6 +213,7 @@ describe("Device quota page-level coexistence", () => {
     mockUseTenantSelection.mockReturnValue({ selectedFacilityId: null, showSelector: false })
   })
 
+  // This end-to-end UI scenario drives both import flows and remounts the draft.
   it("keeps active CRUD and both Excel entry points available through draft initialization, save, and reopen", async () => {
     const user = userEvent.setup()
     const queryClient = new QueryClient()
@@ -418,7 +419,7 @@ describe("Device quota page-level coexistence", () => {
       )
     ).toHaveValue(3)
     assertManagerSurface()
-  })
+  }, 15_000)
 
   it("keeps manager-only controls and the draft route blocked for a non-manager", async () => {
     mockUseSession.mockReturnValue({

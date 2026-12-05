@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { chmodSync, existsSync, readFileSync } from "node:fs"
 
 import { afterEach, describe, expect, it } from "vitest"
 
@@ -119,6 +119,7 @@ describe("Oracle immutable evidence store", () => {
   it("preserves the first immutable artifact when a duplicate publication is attempted", () => {
     const repository = createFixtureRepository({})
     const evidenceDirectory = repository.path("evidence")
+    const runDirectory = repository.path("evidence", STATIC_RUN_ID)
     const store = createOracleEvidenceStore({
       client: localShellClient(),
       config: {
@@ -131,19 +132,24 @@ describe("Oracle immutable evidence store", () => {
       runId: STATIC_RUN_ID,
     }
 
-    const first = store.persistArtifact({
-      ...artifact,
-      content: "first\n",
-    })
-    const second = store.persistArtifact({
-      ...artifact,
-      content: "second\n",
-    })
+    try {
+      const first = store.persistArtifact({
+        ...artifact,
+        content: "first\n",
+      })
+      const second = store.persistArtifact({
+        ...artifact,
+        content: "second\n",
+      })
 
-    expect(first.status).toBe("ok")
-    expect(second.status).toBe("error")
-    expect(
-      readFileSync(repository.path("evidence", STATIC_RUN_ID, ORACLE_REPORT_ARTIFACT), "utf8")
-    ).toBe("first\n")
+      expect(first.status).toBe("ok")
+      expect(second.status).toBe("error")
+      expect(
+        readFileSync(repository.path("evidence", STATIC_RUN_ID, ORACLE_REPORT_ARTIFACT), "utf8")
+      ).toBe("first\n")
+    } finally {
+      // The real store seals the run directory; restore write access only for fixture cleanup.
+      if (existsSync(runDirectory)) chmodSync(runDirectory, 0o700)
+    }
   })
 })

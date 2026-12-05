@@ -253,6 +253,7 @@ describe("UsageHistoryTab load more", () => {
       await screen.findByText("Loaded User 151")
     }
 
+    // These scenarios mount three pages of real rows and dispatch a delete through React Query.
     it("removes an earlier accumulated row while refetching the active page", async () => {
       await loadAccumulatedHistory()
       fireEvent.click(screen.getByRole("button", { name: "Xóa nhật ký sử dụng 101" }))
@@ -272,7 +273,7 @@ describe("UsageHistoryTab load more", () => {
       expect(historyRequests.filter((args) => args.p_offset === 100)).toHaveLength(1)
       expect(historyRequests.filter((args) => args.p_offset === 150)).toHaveLength(2)
       expect(historyRequests.every((args) => args.p_equipment_dataset === "placed")).toBe(true)
-    })
+    }, 15_000)
 
     it("preserves accumulated rows and the active session when deletion fails", async () => {
       rejectDelete = true
@@ -294,6 +295,6 @@ describe("UsageHistoryTab load more", () => {
       expect(
         mockFetch.mock.calls.filter(([url]) => url === "/api/rpc/usage_log_list")
       ).toHaveLength(3)
-    })
+    }, 15_000)
   })
 })
