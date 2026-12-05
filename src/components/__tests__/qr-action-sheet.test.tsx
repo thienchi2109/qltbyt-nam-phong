@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { act, render, screen, waitFor, fireEvent } from "@testing-library/react"
+import { act, screen, waitFor, fireEvent } from "@testing-library/react"
 import * as React from "react"
 
 import {

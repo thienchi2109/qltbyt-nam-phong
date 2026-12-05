@@ -28,7 +28,6 @@ import type {
   DeviceQuotaDraftEditorMode,
   DeviceQuotaDraftItemPatch,
   DeviceQuotaMergedItemRow,
-  DeviceQuotaMergedRow,
 } from "../draft-catalog/device-quota-draft-catalog-types"
 import {
   DEVICE_QUOTA_CATALOG_IDENTITY_ERROR,

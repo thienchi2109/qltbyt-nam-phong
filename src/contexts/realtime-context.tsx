@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 import { useQueryClient } from "@tanstack/react-query"
 import { supabase } from "@/lib/supabase"
 import { toast } from "@/hooks/use-toast"
-import { equipmentKeys } from "@/hooks/use-cached-equipment"
+
 import { repairKeys } from "@/hooks/use-cached-repair"
 import { maintenanceKeys } from "@/hooks/use-cached-maintenance"
 import { dashboardStatsKeys } from "@/hooks/use-dashboard-stats"

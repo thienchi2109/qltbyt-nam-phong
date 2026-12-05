@@ -6,14 +6,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Skeleton } from "@/components/ui/skeleton"
 import { InventoryItem } from "../hooks/use-inventory-data"
 import { format, parseISO, startOfMonth, endOfMonth, eachMonthOfInterval } from "date-fns"
-import { vi } from "date-fns/locale"
+
 import {
   DynamicLineChart,
   DynamicBarChart,
   DynamicPieChart,
   DynamicAreaChart,
 } from "@/components/dynamic-chart"
-import { STATUS_COLORS } from "@/lib/chart-utils"
 
 interface InventoryChartsProps {
   data: InventoryItem[]

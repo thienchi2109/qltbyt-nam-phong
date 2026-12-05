@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import { baselineStateHash } from "../db-quality-gate/baseline-state"
 import { finalizeReport } from "../db-quality-gate/contract"
-import { migrationContentSha256 } from "../db-quality-gate/migration-source"
+
 import { ORACLE_REPORT_ARTIFACT } from "../db-quality-gate/oracle-evidence-store"
 import { stableJsonStringify } from "../db-quality-gate/serialization"
 import type { BaselineState } from "../db-quality-gate/baseline-state"

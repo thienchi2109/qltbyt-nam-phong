@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import { renderHook } from "@testing-library/react"
-import type { MaintenanceTask } from "@/lib/data"
+
 import type { MaintenancePlan } from "@/hooks/use-cached-maintenance"
 import { useTaskColumns, type TaskColumnOptions } from "../_components/maintenance-columns"
 

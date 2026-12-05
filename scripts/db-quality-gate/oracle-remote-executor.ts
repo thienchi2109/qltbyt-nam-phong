@@ -25,11 +25,7 @@ import {
   parseBaselineState,
   parseDatabaseObservation,
 } from "./baseline-state"
-import type {
-  DynamicFailureKind,
-  OracleDynamicExecutor,
-  OracleExecutorResult,
-} from "./dynamic-lane-types"
+import type { OracleDynamicExecutor } from "./dynamic-lane-types"
 import type { OracleRemoteExecutorInput } from "./oracle-remote-contract"
 
 export type {

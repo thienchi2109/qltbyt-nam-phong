@@ -23,7 +23,6 @@ import type { EquipmentDataset } from "./_hooks/equipmentDataset"
 // Re-export hook return type
 export type { UseEquipmentPageReturn } from "./types"
 
-import type { Equipment } from "./types"
 import type { UseEquipmentPageReturn } from "./types"
 
 /** Composes Equipment page auth, filters, data, table state, and actions. */

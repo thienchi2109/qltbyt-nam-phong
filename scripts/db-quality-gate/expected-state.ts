@@ -5,11 +5,7 @@ import {
   environmentCatalogSchema,
   type AccessCatalog,
 } from "./expected-state-catalog"
-import {
-  collectAccessFingerprint,
-  collectApplicationFingerprint,
-  collectEnvironmentFingerprint,
-} from "./expected-state-fingerprints"
+
 import {
   parseInvariantRegistry,
   parseSqlTestRegistry,

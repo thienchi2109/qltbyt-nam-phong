@@ -24,7 +24,7 @@ import {
 import { format, parseISO } from "date-fns"
 import { vi } from "date-fns/locale"
 import type { RepairRequestWithEquipment, AuthUser } from "../types"
-import { calculateDaysRemaining, getStatusVariant } from "../utils"
+import { calculateDaysRemaining } from "../utils"
 import { cn } from "@/lib/utils"
 import { isEquipmentManagerRole } from "@/lib/rbac"
 

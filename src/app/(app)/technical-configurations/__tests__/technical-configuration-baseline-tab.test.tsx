@@ -3,10 +3,7 @@ import { act, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import type {
-  TechnicalConfigurationBaselineDraftWire,
-  TechnicalConfigurationBaselineGroupMutationWire,
-} from "@/app/(app)/technical-configurations/baseline-types"
+import type { TechnicalConfigurationBaselineGroupMutationWire } from "@/app/(app)/technical-configurations/baseline-types"
 import type { TechnicalConfigurationBaselineVersionPages } from "@/app/(app)/technical-configurations/technical-configuration-baseline-version-state"
 import { technicalConfigurationBaselineVersionsQueryKey } from "@/app/(app)/technical-configurations/technical-configuration-query-keys"
 import { TechnicalConfigurationRpcError } from "@/app/(app)/technical-configurations/technical-configuration-rpc"

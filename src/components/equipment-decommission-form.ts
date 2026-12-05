@@ -11,11 +11,6 @@ import {
 } from "react-hook-form"
 import { z } from "zod"
 import { getEquipmentStatusMetadata, type EquipmentStatusRow } from "@/lib/equipment-status"
-import {
-  FULL_DATE_ERROR_MESSAGE,
-  isValidFullDate,
-  normalizeFullDateForForm,
-} from "@/lib/date-utils"
 
 export {
   FULL_DATE_ERROR_MESSAGE,

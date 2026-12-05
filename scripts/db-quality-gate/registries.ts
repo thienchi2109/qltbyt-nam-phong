@@ -5,7 +5,6 @@ import { validConfirmation } from "./baseline-state"
 import { validateExpectedStateRegistries } from "./expected-state-registry"
 import { compareStrings, stableJsonStringify } from "./serialization"
 import type { RegistryValidation, ValidationFinding } from "./types"
-import type { InvariantRegistry, SqlTestRegistry } from "./expected-state-registry"
 
 export {
   parseInvariantRegistry,

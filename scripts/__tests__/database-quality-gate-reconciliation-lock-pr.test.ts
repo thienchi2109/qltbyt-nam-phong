@@ -4,7 +4,7 @@ import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
 
 import { migrationContentSha256 } from "../db-quality-gate/migration-source"
-import { stableJsonStringify } from "../db-quality-gate/serialization"
+
 import { FakeEvidenceStore, git } from "./database-quality-gate-pre-live-test-support"
 import {
   CAPTURED_AT,

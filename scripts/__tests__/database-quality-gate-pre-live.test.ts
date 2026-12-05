@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs"
 
 import { afterEach, describe, expect, it } from "vitest"
 
-import { createFindingFingerprint, finalizeReport, reportDigest } from "../db-quality-gate/contract"
+import { createFindingFingerprint, finalizeReport } from "../db-quality-gate/contract"
 import { ORACLE_REPORT_ARTIFACT } from "../db-quality-gate/oracle-evidence-store"
 import {
   runPreLiveEvidenceCheck,

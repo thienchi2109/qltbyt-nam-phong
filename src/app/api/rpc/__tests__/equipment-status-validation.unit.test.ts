@@ -10,7 +10,7 @@
  * instance would be required.
  */
 
-import { describe, it, expect, beforeAll, afterAll } from "vitest"
+import { describe, it, expect } from "vitest"
 
 // Valid status values that should be accepted by the RPC
 const VALID_STATUSES = [

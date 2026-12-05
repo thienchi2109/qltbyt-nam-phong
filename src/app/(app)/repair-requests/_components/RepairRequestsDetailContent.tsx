@@ -8,7 +8,7 @@ import { format, parseISO } from "date-fns"
 import { vi } from "date-fns/locale"
 import { formatRepairCostDisplay } from "../repairRequestCost"
 import type { RepairRequestWithEquipment } from "../types"
-import { getStatusVariant } from "../utils"
+
 import { RepairRequestsProcessStepper } from "./RepairRequestsProcessStepper"
 import { cn } from "@/lib/utils"
 

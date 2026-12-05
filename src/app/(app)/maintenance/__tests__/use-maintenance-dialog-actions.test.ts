@@ -3,7 +3,7 @@ import { act, renderHook } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { MaintenanceTask } from "@/lib/data"
 import type { Equipment } from "@/lib/data"
-import type { MaintenancePlan, MaintenancePlanListResponse } from "@/hooks/use-cached-maintenance"
+import type { MaintenancePlan } from "@/hooks/use-cached-maintenance"
 import { useMaintenanceDialogActions } from "../_hooks/use-maintenance-dialog-actions"
 
 // ---------------------------------------------------------------------------

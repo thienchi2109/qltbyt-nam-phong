@@ -8,7 +8,7 @@ import { getSessionClaims, getSessionUser } from "@/app/api/rpc/[fn]/rpc-session
 import { mintSupabaseJwt, type SupabaseRpcUser } from "@/lib/ai/server-rpc"
 import { SameOriginRequestError, assertSameOriginRequest } from "@/lib/same-origin-request"
 
-import { isValidWebPushSignature, parseStrictJson, WebPushWireError } from "./wire"
+import { parseStrictJson, WebPushWireError } from "./wire"
 
 /** Represents a safe HTTP error exposed by a Web Push API route. */
 export class WebPushApiError extends Error {

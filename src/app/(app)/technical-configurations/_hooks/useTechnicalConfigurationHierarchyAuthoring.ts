@@ -22,11 +22,7 @@ import {
   setTechnicalConfigurationBaselineEditorCriterionTextInOwner,
   setTechnicalConfigurationBaselineEditorSubgroupName,
 } from "@/app/(app)/technical-configurations/technical-configuration-baseline-editor"
-import type {
-  TechnicalConfigurationBaselineEditorCriterionOwner,
-  TechnicalConfigurationBaselineEditorDraft,
-  TechnicalConfigurationBaselineEditorValidation,
-} from "@/app/(app)/technical-configurations/technical-configuration-baseline-editor"
+import type { TechnicalConfigurationBaselineEditorCriterionOwner } from "@/app/(app)/technical-configurations/technical-configuration-baseline-editor"
 import { parseTechnicalConfigurationBulkEntry } from "@/app/(app)/technical-configurations/bulk-entry-utils"
 import type { TechnicalConfigurationBaselineDndCommand } from "@/app/(app)/technical-configurations/technical-configuration-baseline-dnd"
 

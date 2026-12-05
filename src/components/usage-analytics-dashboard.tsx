@@ -1,16 +1,7 @@
 "use client"
 
 import React from "react"
-import {
-  Clock,
-  Users,
-  Activity,
-  TrendingUp,
-  Calendar,
-  BarChart3,
-  PieChart,
-  Download,
-} from "lucide-react"
+import { Clock, Users, Activity, TrendingUp, BarChart3, Download } from "lucide-react"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"

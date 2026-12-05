@@ -11,7 +11,7 @@
  * function logic is documented here for defense-in-depth validation.
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
+import { describe, it, expect } from "vitest"
 
 // ============================================================================
 // SECURITY MODEL DOCUMENTATION

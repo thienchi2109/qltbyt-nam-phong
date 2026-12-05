@@ -7,7 +7,6 @@ import { useTechnicalConfigurationDossierActions } from "../_hooks/useTechnicalC
 import { technicalConfigurationDossierListQueryKey } from "../technical-configuration-query-keys"
 import type {
   TechnicalConfigurationDossierListWireResponse,
-  TechnicalConfigurationDossierUpdateRpcArgs,
   TechnicalConfigurationDossierWire,
 } from "../types"
 import {

@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from "vitest"
-import { validateEquipmentData, REQUIRED_FIELDS } from "@/components/import-equipment-dialog"
+import { validateEquipmentData } from "@/components/import-equipment-dialog"
 
 const equipmentStatusOptions = [
   "Hoạt động",

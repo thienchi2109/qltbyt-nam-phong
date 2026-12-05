@@ -2,10 +2,7 @@
 
 import * as React from "react"
 
-import type {
-  TechnicalConfigurationEvaluationCriterionWire,
-  TechnicalConfigurationEvaluationStatusFilter,
-} from "../assessment-types"
+import type { TechnicalConfigurationEvaluationStatusFilter } from "../assessment-types"
 import {
   buildTechnicalConfigurationEvaluationProjection,
   findNextTechnicalConfigurationEvaluationCriterion,

@@ -4,7 +4,7 @@ import * as React from "react"
 import { FormBrandingHeader } from "@/components/form-branding-header"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { CheckCircle, Info, Target, FileText, Lightbulb } from "lucide-react"
 
 interface HandoverDemoData {

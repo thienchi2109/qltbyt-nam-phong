@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 
 import { useTechnicalConfigurationBeforeUnloadGuard } from "./useTechnicalConfigurationBeforeUnloadGuard"
 import { useTechnicalConfigurationOptionResponsesQuery } from "./useTechnicalConfigurationOptionResponsesQuery"
-import type { TechnicalConfigurationBaselineDraftWire } from "../baseline-types"
+
 import { isTechnicalConfigurationBaselineConflict } from "../technical-configuration-baseline-version-state"
 import {
   fetchTechnicalConfigurationDossierRevision,

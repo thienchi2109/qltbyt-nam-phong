@@ -1,4 +1,4 @@
-import { compareFindingBaseline, parseIdentityBaseline } from "./baseline"
+import { compareFindingBaseline } from "./baseline"
 import {
   inspectCanonicalMigrationSource,
   inspectCanonicalMigrationSourceAtCommit,

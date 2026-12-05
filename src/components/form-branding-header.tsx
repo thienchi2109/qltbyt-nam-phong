@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useSession } from "next-auth/react"
-import { TenantLogo, TenantLogoProps } from "@/components/tenant-logo"
-import { TenantName, TenantNameProps } from "@/components/tenant-name"
+import { TenantLogo } from "@/components/tenant-logo"
+import { TenantName } from "@/components/tenant-name"
 import { useTenantBranding } from "@/hooks/use-tenant-branding"
 import { Skeleton } from "@/components/ui/skeleton"
 import { isGlobalRole } from "@/lib/rbac"
