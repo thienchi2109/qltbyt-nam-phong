@@ -43,7 +43,6 @@ export default ENABLED
         }
 
         // If no valid user id (unauthenticated), redirect to custom sign-in page '/'
-        // @ts-ignore - token added by withAuth
         if (!req.nextauth?.token?.id) {
           const url = req.nextUrl.clone()
           url.pathname = "/"
