@@ -20,8 +20,10 @@ export interface CalendarWidgetImplProps extends CalendarWidgetProps {
   onToday: () => void
 }
 
+/** Short Vietnamese weekday labels, starting on Monday. */
 export const DAY_LABELS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"] as const
 
+/** Zero totals for a calendar with no matching events. */
 export const EMPTY_CALENDAR_STATS: CalendarStats = {
   total: 0,
   completed: 0,
@@ -78,6 +80,7 @@ function getEventTypeIcon(type: TaskType) {
   }
 }
 
+/** Returns the calendar marker color for an event's status and type. */
 export function getEventIndicatorClassName(event: CalendarEvent) {
   if (event.isCompleted) {
     return "bg-green-400"
@@ -109,6 +112,7 @@ function getEventCardClassName(event: CalendarEvent, compact: boolean) {
   return `p-4 rounded-xl border-l-4 backdrop-blur-sm transition-all duration-200 hover:scale-[1.01] hover:shadow-md ${stateClassName}`
 }
 
+/** Renders a placeholder for the six-week calendar grid. */
 export function CalendarGridSkeleton() {
   return (
     <div className="space-y-2">
@@ -123,6 +127,7 @@ export function CalendarGridSkeleton() {
   )
 }
 
+/** Displays an inline alert when calendar data cannot be loaded. */
 export function CalendarWidgetErrorState(): React.JSX.Element {
   return (
     <div
@@ -136,6 +141,7 @@ export function CalendarWidgetErrorState(): React.JSX.Element {
   )
 }
 
+/** Renders the calendar card while its data is loading. */
 export function CalendarSkeleton({ className }: CalendarWidgetProps) {
   return (
     <Card className={className}>
@@ -152,24 +158,27 @@ export function CalendarSkeleton({ className }: CalendarWidgetProps) {
   )
 }
 
-export function CalendarEventCard({
-  compact,
-  event,
-}: {
-  compact: boolean
-  event: CalendarEvent
-}) {
+/** Renders the details and completion status of a calendar event. */
+export function CalendarEventCard({ compact, event }: { compact: boolean; event: CalendarEvent }) {
   return (
     <div className={getEventCardClassName(event, compact)}>
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <div className={compact ? "flex items-center gap-2 mb-2" : "flex items-center gap-2 mb-2"}>
+          <div className="flex items-center gap-2 mb-2">
             <span className={compact ? "text-lg" : "text-xl"}>{getEventTypeIcon(event.type)}</span>
-            <Badge className={`text-xs font-medium ${getEventTypeColor(event.type, event.isCompleted)}`}>
+            <Badge
+              className={`text-xs font-medium ${getEventTypeColor(event.type, event.isCompleted)}`}
+            >
               {event.type}
             </Badge>
           </div>
-          <h4 className={compact ? "font-semibold text-gray-900 mb-1" : "font-semibold text-gray-900 mb-1 text-base"}>
+          <h4
+            className={
+              compact
+                ? "font-semibold text-gray-900 mb-1"
+                : "font-semibold text-gray-900 mb-1 text-base"
+            }
+          >
             {event.title}
           </h4>
           <p className="text-sm text-gray-600 mb-2">{event.department}</p>
@@ -178,10 +187,7 @@ export function CalendarEventCard({
           ) : null}
         </div>
         {event.isCompleted ? (
-          <Badge
-            variant="secondary"
-            className={compact ? "bg-green-100 text-green-800 text-xs ml-2" : "bg-green-100 text-green-800 text-xs ml-2"}
-          >
+          <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs ml-2">
             ✓ Hoàn thành
           </Badge>
         ) : null}
@@ -190,6 +196,7 @@ export function CalendarEventCard({
   )
 }
 
+/** Shows an empty state for a day without events. */
 export function CalendarEmptyDayState({ compact }: { compact: boolean }) {
   return compact ? (
     <div className="text-center py-8">

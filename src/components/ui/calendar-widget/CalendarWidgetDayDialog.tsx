@@ -16,11 +16,8 @@ interface CalendarWidgetDayDialogProps {
   dayEvents: CalendarEvent[]
 }
 
-export function CalendarWidgetDayDialog({
-  compact,
-  day,
-  dayEvents,
-}: CalendarWidgetDayDialogProps) {
+/** Shows the selected day's events in the calendar dialog. */
+export function CalendarWidgetDayDialog({ compact, day, dayEvents }: CalendarWidgetDayDialogProps) {
   return (
     <DialogContent
       className={
@@ -29,8 +26,12 @@ export function CalendarWidgetDayDialog({
           : "hidden xl:block max-w-lg bg-white/95 backdrop-blur-xl border-0 shadow-2xl rounded-2xl"
       }
     >
-      <DialogHeader className={compact ? "pb-4 border-b border-gray-200/50" : "pb-4 border-b border-gray-200/50"}>
-        <DialogTitle className={compact ? "text-lg font-bold text-gray-900" : "text-xl font-bold text-gray-900"}>
+      <DialogHeader className="pb-4 border-b border-gray-200/50">
+        <DialogTitle
+          className={
+            compact ? "text-lg font-bold text-gray-900" : "text-xl font-bold text-gray-900"
+          }
+        >
           {format(day, "EEEE, dd MMMM yyyy", { locale: vi })}
         </DialogTitle>
       </DialogHeader>
