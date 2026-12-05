@@ -15,13 +15,11 @@ const phaseOneIntentionalFiles = [
 
 describe("React Doctor P4 knip/files config", () => {
   it("ignores intentional Phase 1 typecheck guards and active Edge Function files", () => {
-    const config = JSON.parse(
-      readFileSync(join(process.cwd(), "react-doctor.config.json"), "utf8"),
-    ) as { ignore?: { files?: string[] } }
+    const config = JSON.parse(readFileSync(join(process.cwd(), "doctor.config.json"), "utf8")) as {
+      ignore?: { files?: string[] }
+    }
     const ignoredFiles = config.ignore?.files ?? []
 
-    expect(ignoredFiles).toEqual(
-      expect.arrayContaining(phaseOneIntentionalFiles),
-    )
+    expect(ignoredFiles).toEqual(expect.arrayContaining(phaseOneIntentionalFiles))
   })
 })

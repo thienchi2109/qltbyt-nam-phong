@@ -9,7 +9,6 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet"
@@ -98,11 +97,9 @@ function RepairRequestEditWorkflowHarness() {
             <SheetTitle>Sửa yêu cầu sửa chữa</SheetTitle>
             <SheetDescription>{editingRequest?.mo_ta_su_co}</SheetDescription>
           </SheetHeader>
-          <SheetFooter>
-            <Button type="button" onClick={() => setEditingRequest(null)}>
-              Áp dụng
-            </Button>
-          </SheetFooter>
+          <Button type="button" onClick={() => setEditingRequest(null)}>
+            Áp dụng
+          </Button>
         </SheetContent>
       </Sheet>
       <button type="button" onClick={() => setPageClicks((count) => count + 1)}>
