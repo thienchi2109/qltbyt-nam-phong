@@ -316,7 +316,7 @@ describe("per-device persistence", () => {
   })
   it("keeps review operation, proposed value and reason after validation, RPC failure and conflict", async () => {
     let revision = 0
-    let pending: { id: string; author_user_id: number } | undefined
+    let pending: { id: string; author_user_id: number } | undefined = undefined
     mock.role = "global"
     mock.rows = [{ ...slot, reading_id: "reading-42" }]
     mock.query.mockImplementation((fn: string) =>

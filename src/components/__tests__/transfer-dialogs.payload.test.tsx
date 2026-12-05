@@ -86,9 +86,7 @@ function createWrapper() {
   }
 }
 
-function createTransfer(
-  overrides: Partial<TransferRequest> = {},
-): TransferRequest {
+function createTransfer(overrides: Partial<TransferRequest> = {}): TransferRequest {
   return {
     id: overrides.id ?? 7,
     ma_yeu_cau: overrides.ma_yeu_cau ?? "LC-0007",
@@ -161,10 +159,9 @@ describe("AddTransferDialog payload shaping", () => {
     const onOpenChange = vi.fn()
     const onSuccess = vi.fn()
 
-    render(
-      <AddTransferDialog open onOpenChange={onOpenChange} onSuccess={onSuccess} />,
-      { wrapper: createWrapper() },
-    )
+    render(<AddTransferDialog open onOpenChange={onOpenChange} onSuccess={onSuccess} />, {
+      wrapper: createWrapper(),
+    })
 
     await user.type(screen.getByLabelText(/Thiết bị/), "Máy")
     await user.click(await screen.findByText("Máy siêu âm (TB-11)"))
@@ -267,10 +264,10 @@ describe("EditTransferDialog payload shaping", () => {
         onSuccess={onSuccess}
         transfer={createTransfer()}
       />,
-      { wrapper: createWrapper() },
+      { wrapper: createWrapper() }
     )
 
-    let selects = screen.getAllByRole("combobox")
+    const selects = screen.getAllByRole("combobox")
     await user.selectOptions(selects[0], "noi_bo")
 
     await user.clear(screen.getByLabelText("Khoa/Phòng hiện tại *"))
@@ -342,10 +339,10 @@ describe("EditTransferDialog payload shaping", () => {
         onSuccess={onSuccess}
         transfer={createTransfer()}
       />,
-      { wrapper: createWrapper() },
+      { wrapper: createWrapper() }
     )
 
-    let selects = screen.getAllByRole("combobox")
+    const selects = screen.getAllByRole("combobox")
     await user.selectOptions(selects[0], "noi_bo")
 
     const currentDepartmentInput = screen.getByLabelText("Khoa/Phòng hiện tại *")
