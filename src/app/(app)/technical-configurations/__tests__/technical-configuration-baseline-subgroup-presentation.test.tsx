@@ -217,6 +217,10 @@ describe("technical configuration baseline subgroup presentation", () => {
     const subgroupDisclosure = screen.getByRole("button", {
       name: "Thu gọn nhóm con 1 của nhóm I: Hạ tầng",
     })
+    const subgroupHeading = screen.getByRole("heading", {
+      level: 3,
+      name: "Tên nhóm con 1 của nhóm I",
+    })
     const subgroupRequirement = screen.getByLabelText(
       "Nội dung yêu cầu tiêu chí 1 của nhóm con 1, nhóm I"
     )
@@ -224,6 +228,9 @@ describe("technical configuration baseline subgroup presentation", () => {
     const criterionGrid = screen.getByTestId("criterion-row-criterion-subgroup")
 
     expect(subgroupDisclosure).toHaveAccessibleDescription("Tên nhóm con là bắt buộc.")
+    expect(subgroupHeading).toHaveTextContent("Hạ tầng")
+    expect(subgroupHeading).toHaveAccessibleDescription("Tên nhóm con là bắt buộc.")
+    expect(subgroupHeading).not.toHaveAttribute("aria-invalid")
     expect(subgroupRequirement).toHaveAccessibleDescription("Nội dung nhóm con là bắt buộc.")
     expect(subgroupRequirement).toHaveTextContent("Có hệ thống tiếp địa riêng")
     expect(subgroupRequirement).not.toBeInstanceOf(HTMLTextAreaElement)

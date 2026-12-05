@@ -289,8 +289,12 @@ describe("TechnicalConfigurationBaselineGroupSection", () => {
     userEvent.setup()
     renderGroupSection({ disabled: true })
 
+    const heading = screen.getByRole("heading", { level: 2, name: "Tên nhóm II" })
+
     expect(screen.queryByRole("textbox", { name: "Tên nhóm II" })).not.toBeInTheDocument()
-    expect(screen.getByLabelText("Tên nhóm II")).toHaveTextContent("Yêu cầu kỹ thuật")
+    expect(heading).toHaveTextContent("Yêu cầu kỹ thuật")
+    expect(heading).toHaveAccessibleDescription("Tên nhóm là bắt buộc.")
+    expect(heading).not.toHaveAttribute("aria-invalid")
     expect(screen.getByLabelText("Tiêu đề tiêu chí trực tiếp 1 của nhóm II")).toHaveTextContent(
       "Nguồn điện"
     )

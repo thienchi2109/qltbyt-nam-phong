@@ -39,21 +39,11 @@ export function TechnicalConfigurationBaselineHierarchyNameField({
     const className = "min-h-10 break-words px-2 py-2 text-sm font-semibold"
 
     return level === "group" ? (
-      <h2
-        aria-label={ariaLabel}
-        aria-invalid={invalid}
-        aria-describedby={describedBy}
-        className={className}
-      >
+      <h2 aria-label={ariaLabel} aria-describedby={describedBy} className={className}>
         {displayValue}
       </h2>
     ) : (
-      <h3
-        aria-label={ariaLabel}
-        aria-invalid={invalid}
-        aria-describedby={describedBy}
-        className={className}
-      >
+      <h3 aria-label={ariaLabel} aria-describedby={describedBy} className={className}>
         {displayValue}
       </h3>
     )
