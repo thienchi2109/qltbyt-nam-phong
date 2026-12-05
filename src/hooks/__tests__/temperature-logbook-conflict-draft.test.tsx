@@ -25,6 +25,7 @@ vi.mock("@/components/shared/SideSheetShell", () => ({
 }))
 
 const mock = vi.hoisted(() => ({
+  actor: 7,
   mutate: vi.fn(),
   query: vi.fn(),
   rows: [] as Record<string, unknown>[],
@@ -34,7 +35,7 @@ const mock = vi.hoisted(() => ({
 }))
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams("equipment=42") }))
 vi.mock("next-auth/react", () => ({
-  useSession: () => ({ data: { user: { id: 7, role: "user" } } }),
+  useSession: () => ({ data: { user: { id: mock.actor, role: "user" } } }),
 }))
 vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => true }))
 vi.mock("@/hooks/use-toast", () => ({
@@ -76,6 +77,7 @@ const slot = {
 describe("temperature measurement conflict drafts", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mock.actor = 7
     mock.toast.mockReturnValue({ id: "prompt-1", dismiss: mock.dismiss })
     mock.rows = [slot]
     mock.query.mockReturnValue({})
@@ -268,5 +270,30 @@ describe("temperature measurement conflict drafts", () => {
     act(() => result.current.closeSheet())
     expect(mock.toast).toHaveBeenCalledTimes(2)
     expect(result.current.slot?.shift_id).toBe("day")
+  })
+
+  it("keeps a dirty slot on rerender but clears it and invalidates its prompt when the actor changes", () => {
+    mock.rows = []
+    const { result, rerender } = renderHook(() => useTemperatureLogbook())
+    act(() => result.current.openSlot(slot as never))
+    act(() => {
+      result.current.markDirty()
+      result.current.closeSheet()
+    })
+    const prompt = mock.toast.mock.calls[0][0]
+    const action = prompt.action as React.ReactElement<{ onClick: () => void }>
+
+    rerender()
+    expect(result.current.slot?.shift_id).toBe(slot.shift_id)
+    expect(mock.dismiss).not.toHaveBeenCalled()
+
+    mock.actor = 8
+    rerender()
+    expect(result.current.slot).toBeNull()
+    expect(mock.dismiss).toHaveBeenCalledTimes(1)
+
+    act(() => result.current.openSlot(slot as never))
+    act(() => action.props.onClick())
+    expect(result.current.slot?.shift_id).toBe(slot.shift_id)
   })
 })

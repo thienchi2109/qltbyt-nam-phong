@@ -81,14 +81,7 @@ export function TechnicalConfigurationDossierForm(
             specialty: editDossier.specialty ?? "",
           }
         : EMPTY_FORM,
-    [
-      editDossier?.description,
-      editDossier?.device_type_name,
-      editDossier?.id,
-      editDossier?.name,
-      editDossier?.revision,
-      editDossier?.specialty,
-    ]
+    [editDossier]
   )
   const form = useForm<DossierFormValues>({
     resolver: zodResolver(dossierFormSchema),

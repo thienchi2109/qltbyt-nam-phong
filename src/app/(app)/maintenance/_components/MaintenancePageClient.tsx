@@ -27,6 +27,7 @@ import { MaintenancePageDesktopContent } from "./maintenance-page-desktop-conten
 import { MaintenancePageLegacyMobileCards } from "./maintenance-page-legacy-mobile-cards"
 import { toMaintenanceTaskRowId } from "./maintenance-task-row-id"
 
+/** Coordinates facility-scoped maintenance plans, tasks, and responsive layouts. */
 export function MaintenancePageClient() {
   const ctx = useMaintenanceContext()
   const isMobile = useIsMobile()
@@ -58,26 +59,32 @@ export function MaintenancePageClient() {
   })
 
   const { taskRowSelection, setTaskRowSelection } = ctx
-  const { setIsAddPlanDialogOpen, setSelectedPlan, setActiveTab } = ctx
+  const { setIsAddPlanDialogOpen, setSelectedPlan, setActiveTab, setDraftTasks } = ctx
 
-  const { data: paginatedResponse, isLoading: isLoadingPlans } = useMaintenancePlans({
-    search: debouncedPlanSearch || undefined,
+  const { data: paginatedResponse, isLoading: isLoadingPlans } = useMaintenancePlans(
+    {
+      search: debouncedPlanSearch || undefined,
+      facilityId: selectedFacilityId,
+      page: currentPage,
+      pageSize,
+    },
+    {
+      enabled: shouldFetchData,
+    }
+  )
+  const {
+    counts: statusCounts,
+    isLoading: isCountsLoading,
+    isError: isCountsError,
+  } = useMaintenancePlanCounts({
     facilityId: selectedFacilityId,
-    page: currentPage,
-    pageSize,
-  }, {
+    search: debouncedPlanSearch || undefined,
     enabled: shouldFetchData,
   })
-  const { counts: statusCounts, isLoading: isCountsLoading, isError: isCountsError } =
-    useMaintenancePlanCounts({
-      facilityId: selectedFacilityId,
-      search: debouncedPlanSearch || undefined,
-      enabled: shouldFetchData,
-    })
 
   const plans = React.useMemo(() => paginatedResponse?.data ?? [], [paginatedResponse?.data])
-  const visiblePlans = React.useMemo(() => shouldFetchData ? plans : [], [plans, shouldFetchData])
-  const totalCount = shouldFetchData ? paginatedResponse?.total ?? 0 : 0
+  const visiblePlans = React.useMemo(() => (shouldFetchData ? plans : []), [plans, shouldFetchData])
+  const totalCount = shouldFetchData ? (paginatedResponse?.total ?? 0) : 0
   const totalPages = Math.ceil(totalCount / pageSize)
   const visibleStatusCounts = shouldFetchData ? statusCounts : undefined
 
@@ -96,13 +103,13 @@ export function MaintenancePageClient() {
     previousTenantSelection.current = tenantSelectedFacilityId
     setSelectedPlan(null)
     setActiveTab("plans")
-    ctx.setDraftTasks([])
+    setDraftTasks([])
     clearTaskRowSelection()
   }, [
     tenantSelectedFacilityId,
     setSelectedPlan,
     setActiveTab,
-    ctx.setDraftTasks,
+    setDraftTasks,
     clearTaskRowSelection,
   ])
 

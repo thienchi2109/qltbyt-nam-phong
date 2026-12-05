@@ -238,7 +238,7 @@ export function useTechnicalConfigurationOptionImport({
     } finally {
       setIsDownloading(false)
     }
-  }, [baselineVersion, canUseActions, currentRevision, dossier.id, option.id, responseQuery.data])
+  }, [baselineVersion, canUseActions, currentRevision, dossier, option, responseQuery.data])
   const applyPreview = React.useCallback(async () => {
     const previewedPayload = previewedPayloadRef.current
     if (

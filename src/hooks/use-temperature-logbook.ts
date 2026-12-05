@@ -1,7 +1,7 @@
 "use client"
 
 import * as temperatureSelectors from "@/lib/temperature-logbook-selectors"
-import { createElement, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { createElement, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
@@ -26,7 +26,6 @@ import type {
   TemperatureDeviation,
   TemperatureStaff,
 } from "@/types/temperature-monitoring"
-
 /** Manage scoped logbook persistence and accessible interaction state. */
 export function useTemperatureLogbook() {
   const params = useSearchParams()
@@ -146,23 +145,26 @@ export function useTemperatureLogbook() {
     actor,
     reading
   )
-  const clearClosePrompt = () => {
+  const clearClosePrompt = useCallback(() => {
     const prompt = closePromptRef.current
     closePromptRef.current = null
     closePromptGenerationRef.current += 1
     prompt?.dismiss()
-  }
-  const resetSheetDraft = () => {
+  }, [])
+  const resetSheetDraft = useCallback(() => {
     clearClosePrompt()
     dirtyRef.current = false
     setConflictReadingId(null)
     setConflictViewed(false)
-  }
-  const closeSheetNow = (wasDismissed: boolean) => {
-    resetSheetDraft()
-    setSelected(null)
-    setDismissed(wasDismissed)
-  }
+  }, [clearClosePrompt])
+  const closeSheetNow = useCallback(
+    (wasDismissed: boolean) => {
+      resetSheetDraft()
+      setSelected(null)
+      setDismissed(wasDismissed)
+    },
+    [resetSheetDraft]
+  )
   useEffect(() => {
     if (!Object.is(actorRef.current, actor)) {
       actorRef.current = actor
@@ -172,7 +174,7 @@ export function useTemperatureLogbook() {
     }
     const prompt = closePromptRef.current
     if (prompt && (prompt.slotKey !== slotKey || prompt.actor !== actor)) clearClosePrompt()
-  }, [slotKey, actor])
+  }, [actor, clearClosePrompt, closeSheetNow, slotKey])
   useEffect(
     () => () => {
       closePromptRef.current?.dismiss()

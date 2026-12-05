@@ -15,10 +15,7 @@ import { useIsMobile } from "@/hooks/use-mobile"
 import { useServerPagination } from "@/hooks/useServerPagination"
 import { useToast } from "@/hooks/use-toast"
 import { useTransferActions } from "@/hooks/useTransferActions"
-import {
-  transferDataGridKeys,
-  useTransferPageData,
-} from "@/hooks/useTransferDataGrid"
+import { transferDataGridKeys, useTransferPageData } from "@/hooks/useTransferDataGrid"
 import { useTransferTypeTab } from "@/components/transfers/TransferTypeTabs"
 import { useTransfersViewMode } from "@/components/transfers/TransfersViewToggle"
 import { getColumnsForType } from "@/components/transfers/columnDefinitions"
@@ -75,6 +72,7 @@ export interface TransfersPageControllerResult {
   transferPagination: ReturnType<typeof useServerPagination>
 }
 
+/** Formats a transfer filter date in the user's local calendar. */
 export function toDateFilterValue(value: Date | null | undefined): string | undefined {
   if (!value) return undefined
 
@@ -85,8 +83,9 @@ export function toDateFilterValue(value: Date | null | undefined): string | unde
   return `${year}-${month}-${day}`
 }
 
+/** Maps supported session roles to transfer roles, including the global alias. */
 export function normalizeTransferUserRole(
-  role: string | null | undefined,
+  role: string | null | undefined
 ): TransferUserRole | undefined {
   if (isGlobalRole(role)) return "global"
 
@@ -101,9 +100,8 @@ export function normalizeTransferUserRole(
   }
 }
 
-export function useTransfersPageController(
-  user: TransfersPageUser,
-): TransfersPageControllerResult {
+/** Coordinates facility-scoped transfer queries, filters, and page actions. */
+export function useTransfersPageController(user: TransfersPageUser): TransfersPageControllerResult {
   const queryClient = useQueryClient()
   const { toast } = useToast()
   const isMobile = useIsMobile()
@@ -145,7 +143,7 @@ export function useTransfersPageController(
       filtersState.debouncedSearch,
       filtersState.statusFilter,
       selectedFacilityId,
-    ],
+    ]
   )
 
   const transferPagination = useServerPagination({
@@ -180,7 +178,7 @@ export function useTransfersPageController(
       transferPagination.pageSize,
       user?.dia_ban_id,
       user?.role,
-    ],
+    ]
   )
 
   const countsFilterKey = React.useMemo(
@@ -206,7 +204,7 @@ export function useTransfersPageController(
       filters.facilityId,
       filters.q,
       filters.types,
-    ],
+    ]
   )
   const lastCountsFilterKeyRef = React.useRef<string | null>(null)
   const [cachedTransferCounts, setCachedTransferCounts] =
@@ -274,6 +272,7 @@ export function useTransfersPageController(
     mapToTransferRequest,
     toast,
   })
+  const { handleViewDetail } = rowActions
 
   const referenceDate = React.useMemo(() => new Date(), [])
   const tableData = transferList?.data ?? []
@@ -284,7 +283,7 @@ export function useTransfersPageController(
         renderActions: rowActions.renderRowActions,
         referenceDate,
       }),
-    [activeTab, referenceDate, rowActions.renderRowActions],
+    [activeTab, referenceDate, rowActions.renderRowActions]
   )
 
   const table = useReactTable({
@@ -308,7 +307,7 @@ export function useTransfersPageController(
           }
         : null,
     }),
-    [filtersState.dateRange, filtersState.statusFilter],
+    [filtersState.dateRange, filtersState.statusFilter]
   )
 
   const filterModalValue = React.useMemo<FilterModalValue>(
@@ -316,7 +315,7 @@ export function useTransfersPageController(
       statuses: filtersState.statusFilter,
       dateRange: filtersState.dateRange,
     }),
-    [filtersState.dateRange, filtersState.statusFilter],
+    [filtersState.dateRange, filtersState.statusFilter]
   )
 
   const setFilterModalValue = React.useCallback(
@@ -324,14 +323,14 @@ export function useTransfersPageController(
       filtersState.setStatusFilter(value.statuses)
       filtersState.setDateRange(value.dateRange ?? null)
     },
-    [filtersState],
+    [filtersState]
   )
 
   const openTransferFromAlert = React.useCallback(
     (transfer: TransferOverdueSummaryItem) => {
-      rowActions.handleViewDetail(transfer)
+      handleViewDetail(transfer)
     },
-    [rowActions.handleViewDetail],
+    [handleViewDetail]
   )
 
   return {

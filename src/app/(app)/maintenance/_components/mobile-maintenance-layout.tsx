@@ -66,6 +66,7 @@ export function MobileMaintenanceLayout({
   toggleTaskExpansion,
 }: MobileMaintenanceLayoutProps) {
   const ctx = useMaintenanceContext()
+  const { canCreatePlans, setIsAddPlanDialogOpen } = ctx
   const { statusCounts, isCountsLoading, isCountsError } = countsState
   const { plans, isLoadingPlans, planSearchTerm, setPlanSearchTerm, onClearSearch } = plansState
   const { totalPages, totalCount, currentPage, setCurrentPage } = paginationState
@@ -79,15 +80,15 @@ export function MobileMaintenanceLayout({
   )
   const mobileCreatePlanAction = React.useMemo(
     () =>
-      ctx.canCreatePlans
+      canCreatePlans
         ? {
             id: "create-maintenance-plan",
             label: "Tạo kế hoạch mới",
             icon: <PlusCircle />,
-            onSelect: () => ctx.setIsAddPlanDialogOpen(true),
+            onSelect: () => setIsAddPlanDialogOpen(true),
           }
         : null,
-    [ctx.canCreatePlans, ctx.setIsAddPlanDialogOpen]
+    [canCreatePlans, setIsAddPlanDialogOpen]
   )
 
   usePageFloatingAction(mobileCreatePlanAction)

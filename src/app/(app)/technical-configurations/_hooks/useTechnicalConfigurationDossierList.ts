@@ -134,6 +134,7 @@ export function useTechnicalConfigurationDossierList(specialtyFilter?: string | 
     initialPageSize: DOSSIER_PAGE_SIZE,
     resetKey: JSON.stringify([normalizedSearch, specialtyFilter === undefined, specialtyFilter]),
   })
+  const { setPagination } = pagination
 
   React.useEffect(() => {
     if (isDebouncePending) return
@@ -168,12 +169,12 @@ export function useTechnicalConfigurationDossierList(specialtyFilter?: string | 
 
   const handlePageChange = React.useCallback(
     (nextPage: number) => {
-      pagination.setPagination((current) => ({
+      setPagination((current) => ({
         ...current,
         pageIndex: Math.max(0, nextPage - 1),
       }))
     },
-    [pagination.setPagination]
+    [setPagination]
   )
 
   return {

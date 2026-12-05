@@ -41,6 +41,7 @@ export function useDeviceQuotaManualMappingEquipment({
     pageSizeStorageKey: "datatable:device-quota-unassigned:page-size",
     resetKey: paginationResetKey,
   })
+  const { page, resetToFirstPage } = pagination
 
   const { data: filterOptionsData } = useQuery({
     queryKey: ["dinh_muc_thiet_bi_unassigned_filter_options", { donViId }],
@@ -115,11 +116,11 @@ export function useDeviceQuotaManualMappingEquipment({
   }, [nextPaginationTotalCount])
 
   React.useEffect(() => {
-    if (!donViId || !equipmentRawData || equipmentRawData.length > 0 || pagination.page === 1) {
+    if (!donViId || !equipmentRawData || equipmentRawData.length > 0 || page === 1) {
       return
     }
-    pagination.resetToFirstPage()
-  }, [donViId, equipmentRawData, pagination.page, pagination.resetToFirstPage])
+    resetToFirstPage()
+  }, [donViId, equipmentRawData, page, resetToFirstPage])
 
   const unassignedEquipment: UnassignedEquipment[] = React.useMemo(
     () => (equipmentRawData || []).map(({ total_count: _, ...rest }) => rest),

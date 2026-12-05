@@ -41,6 +41,7 @@ export function TechnicalConfigurationSuppliers({
     onRevisionChange,
     onNavigationBlockedChange: setIsIdentityNavigationBlocked,
   })
+  const { deleteOption, deleteSupplier } = state
   const { discardConfirmationDialog, requestDiscardConfirmation } =
     useTechnicalConfigurationDiscardConfirmation()
   const [pendingDelete, setPendingDelete] = React.useState<PendingDelete | null>(null)
@@ -112,10 +113,10 @@ export function TechnicalConfigurationSuppliers({
     if (!pendingDelete || isResponseNavigationBlocked) return
     const action =
       pendingDelete.kind === "option"
-        ? () => state.deleteOption(pendingDelete.id)
-        : () => state.deleteSupplier(pendingDelete.id)
+        ? () => deleteOption(pendingDelete.id)
+        : () => deleteSupplier(pendingDelete.id)
     void action().finally(() => setPendingDelete(null))
-  }, [isResponseNavigationBlocked, pendingDelete, state.deleteOption, state.deleteSupplier])
+  }, [deleteOption, deleteSupplier, isResponseNavigationBlocked, pendingDelete])
 
   if (isInitialLoading) {
     return (

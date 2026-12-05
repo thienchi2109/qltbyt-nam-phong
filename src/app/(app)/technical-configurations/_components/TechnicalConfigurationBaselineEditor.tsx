@@ -128,6 +128,7 @@ export function TechnicalConfigurationBaselineEditor({
     [draft]
   )
   const disclosure = useTechnicalConfigurationGroupDisclosure(groupKeys)
+  const { expand } = disclosure
   const addGroupRef = React.useRef<HTMLButtonElement>(null)
   const bodyRef = React.useRef<HTMLDivElement>(null)
   const sectionRefs = React.useRef(new Map<string, React.RefObject<HTMLElement | null>>())
@@ -180,8 +181,8 @@ export function TechnicalConfigurationBaselineEditor({
       activeValue
     )
 
-    if (targetGroupKey) disclosure.expand(targetGroupKey)
-  }, [activeValue, disclosure.expand, draft.groups, focusTarget])
+    if (targetGroupKey) expand(targetGroupKey)
+  }, [activeValue, draft.groups, expand, focusTarget])
 
   return (
     <TechnicalConfigurationBaselineDndProvider

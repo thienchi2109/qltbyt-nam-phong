@@ -54,6 +54,7 @@ export function useTechnicalConfigurationInlineEditor({
   const previousOwnerKeysRef = React.useRef<readonly string[]>([])
   const focusTokenRef = React.useRef(0)
   const { activeValue, entryMode, focusTarget } = viewState
+  const { clearRecentHighlights, syncOwnerKeys } = bulkSessions
 
   const nextFocusToken = React.useCallback(() => {
     focusTokenRef.current += 1
@@ -68,7 +69,7 @@ export function useTechnicalConfigurationInlineEditor({
       ]) ?? []
     const previousOwnerKeys = previousOwnerKeysRef.current
     previousOwnerKeysRef.current = ownerKeys
-    bulkSessions.syncOwnerKeys(ownerKeys)
+    syncOwnerKeys(ownerKeys)
     setViewState((current) => {
       if (ownerKeys.includes(current.activeValue)) return current
       const previousIndex = previousOwnerKeys.indexOf(current.activeValue)
@@ -78,11 +79,11 @@ export function useTechnicalConfigurationInlineEditor({
         focusTarget: current.activeValue ? null : current.focusTarget,
       }
     })
-  }, [draft?.groups, bulkSessions.syncOwnerKeys])
+  }, [draft?.groups, syncOwnerKeys])
 
   React.useEffect(() => {
-    if (saveStatus === "saved") bulkSessions.clearRecentHighlights()
-  }, [saveStatus, bulkSessions.clearRecentHighlights])
+    if (saveStatus === "saved") clearRecentHighlights()
+  }, [clearRecentHighlights, saveStatus])
 
   const updateDraft = React.useCallback(
     (nextDraft: TechnicalConfigurationBaselineEditorDraft) => {

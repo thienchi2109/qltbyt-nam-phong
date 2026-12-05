@@ -93,7 +93,8 @@ export function EquipmentToolbar({
   onShowEquipmentDetails,
 }: EquipmentToolbarProps) {
   const qr = useQRScanner()
-  const statusCatalog = useEquipmentStatusCatalog()
+  const { canWrite: canWriteEquipmentStatus, refetch: refetchEquipmentStatus } =
+    useEquipmentStatusCatalog()
   const compactFilters = filterMode === "sheet"
   const { isFiltered } = filterState
   const { canCreateEquipment, isExporting = false } = actionState
@@ -135,16 +136,16 @@ export function EquipmentToolbar({
         label: "Tải Excel mẫu",
         textValue: "Tải Excel mẫu",
         onAction: onDownloadTemplate,
-        isDisabled: !statusCatalog.canWrite,
+        isDisabled: !canWriteEquipmentStatus,
       },
-      ...(!statusCatalog.canWrite
+      ...(!canWriteEquipmentStatus
         ? [
             {
               id: "status-retry",
               label: "Thử lại",
               textValue: "Thử lại",
               onAction: () => {
-                void statusCatalog.refetch()
+                void refetchEquipmentStatus()
               },
             },
           ]
@@ -158,12 +159,12 @@ export function EquipmentToolbar({
       },
     ],
     [
+      canWriteEquipmentStatus,
       isExporting,
       onDownloadTemplate,
       onExportData,
       onOpenColumnsDialog,
-      statusCatalog.canWrite,
-      statusCatalog.refetch,
+      refetchEquipmentStatus,
     ]
   )
 
