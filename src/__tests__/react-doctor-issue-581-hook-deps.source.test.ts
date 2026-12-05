@@ -28,10 +28,7 @@ describe("React Doctor Issue #581 hook dependency source guards", () => {
         "src/components/add-tasks-dialog.tsx",
         /const departments = React\.useMemo\(\(\) => getUniqueTrimmedValues/,
       ],
-      [
-        "src/components/tenants-management.tsx",
-        /const collator = new Intl\.Collator/,
-      ],
+      ["src/components/tenants-management.tsx", /const collator = new Intl\.Collator/],
       [
         "src/components/qr-scanner-camera.tsx",
         /React\.useEffect\(\(\) => \{\s*return \(\) => \{[\s\S]*?scanIntervalRef\.current[\s\S]*?streamRef\.current[\s\S]*?\}\s*\}, \[\]\)/,
@@ -44,18 +41,9 @@ describe("React Doctor Issue #581 hook dependency source guards", () => {
         "src/components/qr-scanner-camera.tsx",
         /const initializeCamera = React\.useCallback\(async \(\) =>/,
       ],
-      [
-        "src/contexts/realtime-context.tsx",
-        /new: newRecord, old: oldRecord/,
-      ],
-      [
-        "src/components/ui/calendar-widget.tsx",
-        /const events = data\?\.events ?? \[\]/,
-      ],
-      [
-        "src/components/interactive-equipment-chart.tsx",
-        /}, \[chartData\]\)/,
-      ],
+      ["src/contexts/realtime-context.tsx", /new: newRecord, old: oldRecord/],
+      ["src/components/ui/calendar-widget.tsx", /const events = data\?\.events ?? \[\]/],
+      ["src/components/interactive-equipment-chart.tsx", /}, \[chartData\]\)/],
       [
         "src/contexts/realtime-context.tsx",
         /setupRealtimeSubscription\(\)[\s\S]*?return cleanup\s*\n\s*}, \[\]\)/,
@@ -77,7 +65,10 @@ describe("React Doctor Issue #581 hook dependency source guards", () => {
     expect(qrCamera).toContain("selectedCameraIdRef.current = deviceId")
     expect(qrCamera).toContain("const stopIfStale = (lateStream: MediaStream)")
     expect(qrCamera).toContain("if (stopIfStale(stream)) return")
-    expect(qrCamera).toMatch(/catch \(constraintError\) \{\s*if \(!isCurrentSession\(\)\) return/)
+    // Anchor to the preferred camera attempt so a later fallback cannot satisfy the guard.
+    expect(qrCamera).toMatch(
+      /facingMode: \{ ideal: "environment" \},\s*\},\s*audio: false,\s*\}\)\s*\} catch(?: \(\w+\))? \{\s*if \(!isCurrentSession\(\)\) return/
+    )
     expect(realtimeContext).toContain("clearReconnectTimeout")
     expect(realtimeContext).toContain("if (reconnectTimeoutRef.current) {")
   })
