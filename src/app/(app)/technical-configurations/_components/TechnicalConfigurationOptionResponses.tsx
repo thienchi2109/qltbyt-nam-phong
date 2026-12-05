@@ -49,6 +49,7 @@ export function TechnicalConfigurationOptionResponses({
     versionOptions,
     versionState,
   } = selection
+  const { loadMoreVersions } = versionState
   const [isResponseDirty, setIsResponseDirty] = React.useState(false)
   const [isResponseNavigationBlocked, setIsResponseNavigationBlocked] = React.useState(false)
   const { discardConfirmationDialog, requestDiscardConfirmation } =
@@ -106,12 +107,12 @@ export function TechnicalConfigurationOptionResponses({
   const handleVersionSelect = React.useCallback(
     (value: string) => {
       if (value === LOAD_MORE_BASELINE_VERSIONS_VALUE) {
-        void versionState.loadMoreVersions()
+        void loadMoreVersions()
         return
       }
       handleVersionChange(value)
     },
-    [handleVersionChange, versionState.loadMoreVersions]
+    [handleVersionChange, loadMoreVersions]
   )
 
   React.useEffect(

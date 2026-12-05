@@ -36,6 +36,7 @@ export function TechnicalConfigurationReferenceProducts({
     versionOptions,
     versionState,
   } = selection
+  const { loadMoreVersions } = versionState
   const [isEvidenceDirty, setIsEvidenceDirty] = React.useState(false)
   const [isEvidenceNavigationBlocked, setIsEvidenceNavigationBlocked] = React.useState(false)
   const [isReferenceNavigationBlocked, setIsReferenceNavigationBlocked] = React.useState(false)
@@ -70,6 +71,8 @@ export function TechnicalConfigurationReferenceProducts({
     scopeKey: selectedVersion?.id ?? "",
     products: referenceState.products,
   })
+  const { addProduct } = referenceState
+  const { selectAddedProduct } = productSelection
   const isDirty = referenceState.isDirty || isEvidenceDirty
   const isNavigationBlocked =
     isReferenceNavigationBlocked ||
@@ -114,12 +117,12 @@ export function TechnicalConfigurationReferenceProducts({
   const handleVersionSelect = React.useCallback(
     (nextValue: string) => {
       if (nextValue === LOAD_MORE_BASELINE_VERSIONS_VALUE) {
-        void versionState.loadMoreVersions()
+        void loadMoreVersions()
         return
       }
       handleVersionChange(nextValue)
     },
-    [handleVersionChange, versionState.loadMoreVersions]
+    [handleVersionChange, loadMoreVersions]
   )
 
   const reloadReferenceProducts = React.useCallback(async () => {
@@ -145,11 +148,11 @@ export function TechnicalConfigurationReferenceProducts({
   }, [isDirty, reloadReferenceProducts, requestDiscardConfirmation, selectedVersion])
 
   const handleAddProduct = React.useCallback(() => {
-    const addedProductId = referenceState.addProduct()
+    const addedProductId = addProduct()
     if (!addedProductId) return
-    productSelection.selectAddedProduct(addedProductId)
+    selectAddedProduct(addedProductId)
     setReferenceProductSearchRevision((revision) => revision + 1)
-  }, [productSelection.selectAddedProduct, referenceState.addProduct])
+  }, [addProduct, selectAddedProduct])
 
   if (versionState.versionsQuery.isLoading) {
     return (

@@ -412,7 +412,7 @@ export function registerReferenceProductWorkspaceTests({
         await user.click(screen.getByRole("tab", { name: "Sản phẩm tham chiếu" }))
         await user.click(await screen.findByRole("button", { name: "Thêm sản phẩm tham chiếu" }))
         await user.type(screen.getByLabelText("Model"), "Model chưa lưu")
-        await user.click(screen.getByRole("button", { name: "Danh sách hồ sơ" }))
+        await user.click(screen.getByRole("button", { name: "Quay lại danh sách hồ sơ" }))
 
         expect(nativeConfirm).not.toHaveBeenCalled()
         await user.click(

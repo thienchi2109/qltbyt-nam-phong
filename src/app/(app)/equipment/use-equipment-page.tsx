@@ -35,6 +35,7 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
   // Compose extracted hooks
   const auth = useEquipmentAuth()
   const filters = useEquipmentFilters()
+  const { setColumnFilters, setSearchTerm } = filters
 
   // Create pagination state for data hook coordination
   // Note: This is the source of truth for pagination. The table hook syncs to this.
@@ -43,7 +44,7 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
   const handleDatasetChange = React.useCallback(
     (nextDataset: EquipmentDataset) => {
       setPagination((current) => (current.pageIndex === 0 ? current : { ...current, pageIndex: 0 }))
-      filters.setColumnFilters((current) => {
+      setColumnFilters((current) => {
         const withoutFunding = current.filter((filter) => filter.id !== "nguon_kinh_phi")
         const fundingFilter = current.find((filter) => filter.id === "nguon_kinh_phi")
         if (nextDataset === "placed") {
@@ -58,9 +59,10 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
           : withoutFunding
       })
     },
-    [filters.setColumnFilters]
+    [setColumnFilters]
   )
   const datasetTab = useEquipmentDatasetTab({ onDatasetChange: handleDatasetChange })
+  const { setDataset: setEquipmentDataset } = datasetTab
 
   // Data hook needs params from auth and filters
   // Use explicit property dependencies instead of entire objects for better memoization
@@ -121,6 +123,7 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
     ...dataParams,
     pagination,
   })
+  const { invalidateEquipmentForCurrentTenant } = data
 
   const renderActions = useEquipmentRowActions({
     activeUsageLogs: data.activeUsageLogs,
@@ -153,9 +156,9 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
     sorting: filters.sorting,
     setSorting: filters.setSorting,
     columnFilters: filters.columnFilters,
-    setColumnFilters: filters.setColumnFilters,
+    setColumnFilters,
     debouncedSearch: filters.debouncedSearch,
-    setSearchTerm: filters.setSearchTerm,
+    setSearchTerm,
     pagination,
     setPagination,
     isFetching: data.isFetching,
@@ -163,19 +166,20 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
     selectedFacilityId: data.selectedFacilityId,
     columnVisibilityUserId: auth.user?.id ? String(auth.user.id) : undefined,
   })
+  const { setPagination: setTablePagination, setPreservePageState, table: tableInstance } = table
 
   const resetPaginationForFilterChange = React.useCallback(() => {
-    table.setPagination((current) =>
+    setTablePagination((current) =>
       current.pageIndex === 0 ? current : { ...current, pageIndex: 0 }
     )
-  }, [table.setPagination])
+  }, [setTablePagination])
 
   const setSearchTermAndReset = React.useCallback<React.Dispatch<React.SetStateAction<string>>>(
     (value) => {
       resetPaginationForFilterChange()
-      filters.setSearchTerm(value)
+      setSearchTerm(value)
     },
-    [filters.setSearchTerm, resetPaginationForFilterChange]
+    [setSearchTerm, resetPaginationForFilterChange]
   )
 
   const routeSync = useEquipmentRouteSync({
@@ -191,9 +195,9 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
   >(
     (value) => {
       resetPaginationForFilterChange()
-      filters.setColumnFilters(value)
+      setColumnFilters(value)
     },
-    [filters.setColumnFilters, resetPaginationForFilterChange]
+    [setColumnFilters, resetPaginationForFilterChange]
   )
 
   // Effective don_vi for export (same logic as useEquipmentData)
@@ -287,9 +291,9 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
   // Mutation success handlers
   const onDataMutationSuccess = React.useCallback(
     (datasets?: EquipmentDataset | EquipmentDataset[]) => {
-      data.invalidateEquipmentForCurrentTenant(datasets)
+      invalidateEquipmentForCurrentTenant(datasets)
     },
-    [data.invalidateEquipmentForCurrentTenant]
+    [invalidateEquipmentForCurrentTenant]
   )
 
   const onImportSuccess = React.useCallback(
@@ -307,20 +311,20 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
         queryClient.invalidateQueries({ queryKey })
       }
       if (datasets === "placed" || (Array.isArray(datasets) && datasets.includes("placed"))) {
-        datasetTab.setDataset("placed")
+        setEquipmentDataset("placed")
       }
     },
-    [datasetTab.setDataset, onDataMutationSuccess, queryClient]
+    [setEquipmentDataset, onDataMutationSuccess, queryClient]
   )
 
   const onDataMutationSuccessWithStatePreservation = React.useCallback(() => {
-    const currentState = table.table.getState()
-    table.setPreservePageState({
+    const currentState = tableInstance.getState()
+    setPreservePageState({
       pageIndex: currentState.pagination.pageIndex,
       pageSize: currentState.pagination.pageSize,
     })
     onDataMutationSuccess()
-  }, [table.table, table.setPreservePageState, onDataMutationSuccess])
+  }, [tableInstance, setPreservePageState, onDataMutationSuccess])
 
   // Computed values
   const hasFacilityFilter =
@@ -338,7 +342,7 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
       isRegionalLeader: auth.isRegionalLeader,
       effectiveTenantKey: auth.effectiveTenantKey,
       equipmentDataset: datasetTab.dataset,
-      setEquipmentDataset: datasetTab.setDataset,
+      setEquipmentDataset,
 
       // Router & Route sync
       router: routeSync.router,
@@ -436,7 +440,7 @@ export function useEquipmentPage(): UseEquipmentPageReturn {
       canBulkSelect,
       tenantBranding,
       datasetTab.dataset,
-      datasetTab.setDataset,
+      setEquipmentDataset,
     ]
   )
 }

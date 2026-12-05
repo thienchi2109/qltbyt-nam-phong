@@ -68,6 +68,7 @@ export function TechnicalConfigurationOptionResponseEditor({
     onNavigationBlockedChange: setIsResponseNavigationBlocked,
     isMutationBlocked: isExternalMutationBlocked || isEvidenceNavigationBlocked,
   })
+  const { draft, save, selectCriterion, selectedCriterion, updateDraft } = state
   const [isCopyConfirmationOpen, setIsCopyConfirmationOpen] = React.useState(false)
   const isDirty = state.isDirty || isEvidenceDirty
   const isNavigationBlocked = isResponseNavigationBlocked || isEvidenceNavigationBlocked
@@ -94,23 +95,23 @@ export function TechnicalConfigurationOptionResponseEditor({
     (criterionId: string) => {
       if (isDirty) {
         requestDiscardConfirmation("Chuyển tiêu chí sẽ bỏ phản hồi chưa lưu. Tiếp tục?", () =>
-          state.selectCriterion(criterionId)
+          selectCriterion(criterionId)
         )
         return
       }
-      state.selectCriterion(criterionId)
+      selectCriterion(criterionId)
     },
-    [isDirty, requestDiscardConfirmation, state.selectCriterion]
+    [isDirty, requestDiscardConfirmation, selectCriterion]
   )
   const applyRequirementCopy = React.useCallback(() => {
-    if (!state.selectedCriterion) return
-    state.updateDraft(
+    if (!selectedCriterion) return
+    updateDraft(
       copyTechnicalConfigurationBaselineRequirementToResponseDraft(
-        state.draft,
-        state.selectedCriterion.requirement_text
+        draft,
+        selectedCriterion.requirement_text
       )
     )
-  }, [state.draft, state.selectedCriterion, state.updateDraft])
+  }, [draft, selectedCriterion, updateDraft])
   const handleCopyRequirement = React.useCallback(() => {
     if (state.draft.responseText.trim()) {
       setIsCopyConfirmationOpen(true)
@@ -128,9 +129,9 @@ export function TechnicalConfigurationOptionResponseEditor({
   )
   const handleSaveNext = React.useCallback(async () => {
     if (!nextCriterionId) return
-    const didSave = await state.save()
-    if (didSave) state.selectCriterion(nextCriterionId)
-  }, [nextCriterionId, state.save, state.selectCriterion])
+    const didSave = await save()
+    if (didSave) selectCriterion(nextCriterionId)
+  }, [nextCriterionId, save, selectCriterion])
   const hasInitialError = state.responseQuery.isError && state.responseQuery.data === undefined
   const isUnavailable = !state.hasAdoptedSnapshot || hasInitialError
   const responseStatusAvailability = state.hasAdoptedSnapshot
