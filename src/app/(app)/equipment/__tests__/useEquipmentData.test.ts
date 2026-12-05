@@ -868,7 +868,7 @@ describe("useEquipmentData", () => {
     })
 
     it("should pass funding sources filter to equipment_list_enhanced", async () => {
-      const { result } = renderHook(
+      renderHook(
         () =>
           useEquipmentData(
             createDefaultParams({

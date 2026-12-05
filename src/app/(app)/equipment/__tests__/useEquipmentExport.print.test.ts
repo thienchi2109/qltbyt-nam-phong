@@ -1,12 +1,11 @@
-import { render, screen, fireEvent, waitFor, renderHook, act } from "@testing-library/react"
-import { describe, it, expect, vi } from "vitest"
+import { renderHook, act } from "@testing-library/react"
+import { describe, it, expect } from "vitest"
 import {
   createDefaultParams,
   mockEquipmentList,
   mockTenantBranding,
   mockGenerateProfileSheet,
   mockGenerateDeviceLabel,
-  mockToast,
 } from "./useEquipmentExport.fixtures"
 import { useEquipmentExport } from "../_hooks/useEquipmentExport"
 

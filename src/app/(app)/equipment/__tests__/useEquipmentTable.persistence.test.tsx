@@ -12,7 +12,7 @@ const MEDIA_QUERIES = {
 
 const mediaQueryState = vi.hoisted(() => ({
   responses: {} as Record<string, boolean>,
-  useMediaQuery: vi.fn((query: string) => false),
+  useMediaQuery: vi.fn<(query: string) => boolean>(() => false),
   useIsMobile: vi.fn(() => false),
 }))
 
