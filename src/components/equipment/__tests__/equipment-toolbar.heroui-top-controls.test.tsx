@@ -1,11 +1,12 @@
 import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
 import "@testing-library/jest-dom"
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { fireEvent, screen, waitFor } from "@testing-library/react"
 import type { Table } from "@tanstack/react-table"
 
 import type { Equipment } from "@/types/database"
 import { EquipmentToolbar } from "../equipment-toolbar"
+import { renderEquipmentToolbar as render } from "./equipment-toolbar-test-support"
 
 vi.mock("next/dynamic", () => ({
   default: () => () => null,

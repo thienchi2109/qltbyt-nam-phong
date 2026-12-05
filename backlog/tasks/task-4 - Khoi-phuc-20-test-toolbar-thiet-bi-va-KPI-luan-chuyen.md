@@ -1,7 +1,7 @@
 ---
 id: TASK-4
 title: Khôi phục 20 test lỗi sẵn của toolbar thiết bị và KPI luân chuyển
-status: To Do
+status: Done
 assignee: []
 created_date: "2026-12-05"
 labels:
@@ -36,8 +36,13 @@ node scripts/npm-run.js run test:run -- --maxWorkers 2 \
 
 <!-- AC:BEGIN -->
 
-- [ ] #1 Cả 19 ca toolbar qua với test harness cung cấp `QueryClient` cô lập và dữ liệu danh mục trạng thái được kiểm soát; giữ nguyên các assertion về bộ lọc và thao tác toolbar.
-- [ ] #2 Ca KPI dùng selector khớp giao diện hiện tại và vẫn xác nhận tiêu đề trang đứng trước dải KPI và nội dung thẻ; không khôi phục dòng mô tả cũ chỉ để test qua.
-- [ ] #3 Cả ba suite qua đủ 34 ca; `equipment-status-catalog-display.test.tsx` cũng qua. Không bỏ qua ca test, giảm độ bao phủ, hoặc thay đổi UI/RPC.
+- [x] #1 Cả 19 ca toolbar qua với test harness cung cấp `QueryClient` cô lập và dữ liệu danh mục trạng thái được kiểm soát; giữ nguyên các assertion về bộ lọc và thao tác toolbar.
+- [x] #2 Ca KPI dùng selector khớp giao diện hiện tại và vẫn xác nhận tiêu đề trang đứng trước dải KPI và nội dung thẻ; không khôi phục dòng mô tả cũ chỉ để test qua.
+- [x] #3 Cả ba suite qua đủ 34 ca; `equipment-status-catalog-display.test.tsx` cũng qua. Không bỏ qua ca test, giảm độ bao phủ, hoặc thay đổi UI/RPC.
 
 <!-- AC:END -->
+
+## Verification
+
+Tái hiện đủ 20 ca lỗi trên `63a70e2a`. Sau khi sửa, cả 38 ca qua:
+19 ca toolbar, 15 ca KPI và 4 ca hiển thị danh mục trạng thái.

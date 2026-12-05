@@ -312,14 +312,16 @@ describe("Transfers KPI", () => {
         >
           Open overdue transfer
         </button>
-      ),
+      )
     )
 
     mocks.TransferDetailDialog.mockImplementation(
       ({ open, transfer }: { open?: boolean; transfer?: { ma_yeu_cau?: string } | null }) =>
         open ? (
-          <div data-testid="transfer-detail-dialog">{transfer?.ma_yeu_cau ?? "missing-transfer"}</div>
-        ) : null,
+          <div data-testid="transfer-detail-dialog">
+            {transfer?.ma_yeu_cau ?? "missing-transfer"}
+          </div>
+        ) : null
     )
 
     mocks.KpiStatusBar.mockImplementation(
@@ -330,24 +332,24 @@ describe("Transfers KPI", () => {
           data-loading={String(Boolean(loading))}
           data-error={String(Boolean(error))}
         />
-      ),
+      )
     )
   })
 
   it("renders page title above KpiStatusBar and card content", () => {
     render(<TransfersPage />)
 
-    const pageTitle = screen.getByText("Luân chuyển thiết bị")
+    const pageTitle = screen.getByRole("heading", { name: "Luân chuyển thiết bị", level: 1 })
     const kpiBar = screen.getByTestId("transfers-kpi-bar")
-    const cardTitle = screen.getByText("Theo dõi và xử lý yêu cầu luân chuyển theo từng loại hình")
+    const cardContent = screen.getByTestId("transfer-type-tabs")
 
     expect(pageTitle).toBeInTheDocument()
     expect(kpiBar).toBeInTheDocument()
     expect(
-      Boolean(pageTitle.compareDocumentPosition(kpiBar) & Node.DOCUMENT_POSITION_FOLLOWING),
+      Boolean(pageTitle.compareDocumentPosition(kpiBar) & Node.DOCUMENT_POSITION_FOLLOWING)
     ).toBe(true)
     expect(
-      Boolean(kpiBar.compareDocumentPosition(cardTitle) & Node.DOCUMENT_POSITION_FOLLOWING),
+      Boolean(kpiBar.compareDocumentPosition(cardContent) & Node.DOCUMENT_POSITION_FOLLOWING)
     ).toBe(true)
   })
 
@@ -355,9 +357,9 @@ describe("Transfers KPI", () => {
     render(<TransfersPage />)
 
     expect(
-      mocks.KpiStatusBar.mock.calls.some(([props]) =>
-        props?.configs === mocks.kpiConfigs && props?.counts === mockColumnCounts,
-      ),
+      mocks.KpiStatusBar.mock.calls.some(
+        ([props]) => props?.configs === mocks.kpiConfigs && props?.counts === mockColumnCounts
+      )
     ).toBe(true)
   })
 
@@ -374,7 +376,7 @@ describe("Transfers KPI", () => {
     expect(mocks.KpiStatusBar.mock.calls[0][0]).toEqual(
       expect.objectContaining({
         loading: true,
-      }),
+      })
     )
   })
 
@@ -400,7 +402,7 @@ describe("Transfers KPI", () => {
     expect(mocks.KpiStatusBar.mock.calls[0][0]).toEqual(
       expect.objectContaining({
         counts: undefined,
-      }),
+      })
     )
   })
 
@@ -417,7 +419,7 @@ describe("Transfers KPI", () => {
     expect(mocks.KpiStatusBar.mock.calls[0][0]).toEqual(
       expect.objectContaining({
         error: true,
-      }),
+      })
     )
   })
 
@@ -461,7 +463,7 @@ describe("Transfers KPI", () => {
         viewMode: "table",
         enabled: true,
         includeCounts: true,
-      }),
+      })
     )
   })
 
@@ -472,7 +474,7 @@ describe("Transfers KPI", () => {
       expect.objectContaining({
         overdueSummary: mockOverdueSummary,
         isLoading: false,
-      }),
+      })
     )
   })
 
@@ -504,7 +506,7 @@ describe("Transfers KPI", () => {
       expect.objectContaining({
         overdueSummary: mockOverdueSummary,
         isLoading: true,
-      }),
+      })
     )
   })
 
@@ -537,12 +539,12 @@ describe("Transfers KPI", () => {
     expect(mocks.useTransferPageData).toHaveBeenNthCalledWith(
       1,
       expect.objectContaining({ page: 1, pageSize: 10 }),
-      expect.objectContaining({ includeCounts: true }),
+      expect.objectContaining({ includeCounts: true })
     )
     expect(mocks.useTransferPageData).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({ page: 2, pageSize: 10 }),
-      expect.objectContaining({ includeCounts: false }),
+      expect.objectContaining({ includeCounts: false })
     )
   })
 
@@ -576,14 +578,14 @@ describe("Transfers KPI", () => {
           totalCount: 20,
           columns: {},
         },
-      }),
+      })
     )
     expect(mocks.useTransferPageData).toHaveBeenCalledWith(
       expect.any(Object),
       expect.objectContaining({
         viewMode: "kanban",
         enabled: true,
-      }),
+      })
     )
   })
 
@@ -613,7 +615,7 @@ describe("Transfers KPI", () => {
     expect(mocks.TransfersKanbanView).toHaveBeenCalledWith(
       expect.objectContaining({
         initialData: null,
-      }),
+      })
     )
   })
 
@@ -647,7 +649,7 @@ describe("Transfers KPI", () => {
       expect.objectContaining({
         viewMode: "table",
         enabled: true,
-      }),
+      })
     )
   })
 

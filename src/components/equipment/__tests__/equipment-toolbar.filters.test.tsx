@@ -8,9 +8,11 @@
 import * as React from "react"
 import { beforeAll, describe, it, expect, vi } from "vitest"
 import "@testing-library/jest-dom"
-import { render, screen, fireEvent, waitFor, within } from "@testing-library/react"
+import { screen, fireEvent, waitFor, within } from "@testing-library/react"
 import type { Table } from "@tanstack/react-table"
 import type { Equipment } from "@/types/database"
+import { EquipmentToolbar } from "../equipment-toolbar"
+import { renderEquipmentToolbar as render } from "./equipment-toolbar-test-support"
 
 type PopoverStateProps = {
   open?: boolean
@@ -132,8 +134,6 @@ vi.mock("@/components/ui/popover", () => {
 vi.mock("@/hooks/use-toast", () => ({
   useToast: () => ({ toast: vi.fn() }),
 }))
-
-import { EquipmentToolbar } from "../equipment-toolbar"
 
 function createMockTable(initialFilterValues: Record<string, string[] | undefined> = {}) {
   const columns = new Map<
