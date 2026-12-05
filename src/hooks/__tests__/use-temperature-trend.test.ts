@@ -169,7 +169,7 @@ describe("temperature trend workspace rows", () => {
     runtime.callRpc.mockResolvedValueOnce(page([slot({})], null))
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client, children })
+      createElement(QueryClientProvider, { client }, children)
 
     const { result } = renderHook(
       () =>
@@ -218,7 +218,7 @@ describe("temperature trend workspace rows", () => {
       .mockResolvedValueOnce(page([slot({ reading_id: "reading-2" })], null))
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client, children })
+      createElement(QueryClientProvider, { client }, children)
 
     const { result } = renderHook(
       () =>
@@ -239,7 +239,7 @@ describe("temperature trend workspace rows", () => {
     runtime.callRpc.mockResolvedValue(page([slot({})], null))
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client, children })
+      createElement(QueryClientProvider, { client }, children)
     const args = {
       p_equipment_id: 42,
       p_from_date: "2026-10-16",
@@ -261,7 +261,7 @@ describe("temperature trend workspace rows", () => {
     runtime.callRpc.mockResolvedValue(page([], null))
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client, children })
+      createElement(QueryClientProvider, { client }, children)
     const { result } = renderHook(
       () => useTemperatureWorkspaceFilters(new URLSearchParams("date=2026-10-18"), 42, vi.fn()),
       { wrapper }
@@ -290,7 +290,7 @@ describe("temperature trend workspace rows", () => {
     })
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(QueryClientProvider, { client, children })
+      createElement(QueryClientProvider, { client }, children)
     const options = { p_from_date: "2026-10-16", p_to_date: "2026-10-18" }
     const { result, rerender } = renderHook(
       ({ equipment }) => useTemperatureTrend({ ...options, p_equipment_id: equipment }),
