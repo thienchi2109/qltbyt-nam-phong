@@ -1,11 +1,6 @@
 {
-  "plugins": [
-    "sonarjs"
-  ],
-  "extends": [
-    "next/core-web-vitals",
-    "next/typescript"
-  ],
+  "plugins": ["sonarjs"],
+  "extends": ["next/core-web-vitals", "next/typescript"],
   "rules": {
     "sonarjs/no-all-duplicated-branches": "warn",
     "sonarjs/no-duplicate-in-composite": "warn",
@@ -13,5 +8,13 @@
     "sonarjs/no-identical-conditions": "warn",
     "sonarjs/no-identical-expressions": "warn",
     "sonarjs/no-identical-functions": "warn"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**/*.cjs", "scripts/**/*.js"],
+      "rules": {
+        "@typescript-eslint/no-require-imports": "off"
+      }
+    }
+  ]
 }
