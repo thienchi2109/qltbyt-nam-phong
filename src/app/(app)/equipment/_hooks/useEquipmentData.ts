@@ -177,8 +177,6 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
     gcTime: 10 * 60_000,
     refetchOnWindowFocus: false,
   })
-  const tenantOptions = (tenantList ?? []) as { id: number; name: string; code: string }[]
-
   // Equipment list query - updated with role/diaBan in query key
   const effectivePageSize = pagination.pageSize
   const effectivePage = pagination.pageIndex + 1
@@ -219,7 +217,7 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
     refetchOnWindowFocus: false,
   })
 
-  const data = (equipmentRes?.data ?? []) as Equipment[]
+  const equipmentRows = equipmentRes?.data
   const total = equipmentRes?.total ?? 0
   const isLoading = isEqLoading
 
@@ -245,8 +243,6 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
     gcTime: 10 * 60_000,
     refetchOnWindowFocus: false,
   })
-
-  const departmentDistribution = departmentDistributionData ?? []
 
   // Map context facilities to FacilityOption format
   const facilities: FacilityOption[] = React.useMemo(() => {
@@ -336,9 +332,9 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
 
   return React.useMemo(
     () => ({
-      data,
+      data: equipmentRows ?? [],
       total,
-      departmentDistribution,
+      departmentDistribution: departmentDistributionData ?? [],
       isLoading,
       isFetching,
       error: equipmentError,
@@ -355,7 +351,7 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
       selectedFacilityId,
       activeFacility,
       isFacilitiesLoading,
-      tenantOptions,
+      tenantOptions: tenantList ?? [],
       isTenantsLoading,
       activeUsageLogs,
       isLoadingActiveUsage,
@@ -364,9 +360,9 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
       invalidateEquipmentForCurrentTenant,
     }),
     [
-      data,
+      equipmentRows,
       total,
-      departmentDistribution,
+      departmentDistributionData,
       isLoading,
       isFetching,
       equipmentError,
@@ -383,7 +379,7 @@ export function useEquipmentData(params: UseEquipmentDataParams): UseEquipmentDa
       selectedFacilityId,
       activeFacility,
       isFacilitiesLoading,
-      tenantOptions,
+      tenantList,
       isTenantsLoading,
       activeUsageLogs,
       isLoadingActiveUsage,

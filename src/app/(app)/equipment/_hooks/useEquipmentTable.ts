@@ -288,8 +288,6 @@ export function useEquipmentTable(params: UseEquipmentTableParams): UseEquipment
 
   const isFiltered = table.getState().columnFilters.length > 0
 
-  // Note: useState setters (setPagination, setPreservePageState) are stable references
-  // and intentionally excluded from the dependency array.
   return React.useMemo(
     () => ({
       table,
@@ -308,6 +306,7 @@ export function useEquipmentTable(params: UseEquipmentTableParams): UseEquipment
     [
       table,
       pagination,
+      setPagination,
       pageCount,
       columnVisibility,
       setColumnVisibility,

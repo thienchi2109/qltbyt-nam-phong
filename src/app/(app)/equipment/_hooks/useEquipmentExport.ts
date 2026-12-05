@@ -293,7 +293,7 @@ export function useEquipmentExport(params: UseEquipmentExportParams): UseEquipme
       abortControllerRef.current = null
       setIsExporting(false)
     }
-  }, [total, filterParams, formatActiveFilters, fetchAllEquipmentForExport, toast])
+  }, [total, formatActiveFilters, fetchAllEquipmentForExport, toast])
 
   return React.useMemo(
     () => ({
