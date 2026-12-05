@@ -12,8 +12,7 @@
  * 8. Integration with useBulkImportState hook
  */
 
-import { render, screen, fireEvent, waitFor } from "@testing-library/react"
-import { describe, it, expect, vi, beforeEach, type Mock } from "vitest"
+import { vi, beforeEach, type Mock } from "vitest"
 import * as React from "react"
 
 // Mock external dependencies

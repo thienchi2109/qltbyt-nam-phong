@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor, renderHook, act } from "@testing-library/react"
+import { render, screen, fireEvent, waitFor } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
 import * as React from "react"
 import {
@@ -6,8 +6,6 @@ import {
   createMockEquipment,
   createMockFile,
   mockCallRpc,
-  mockNormalizeDateForImport,
-  mockNormalizeFullDateForImport,
   mockToast,
 } from "./import-equipment-dialog.fixtures"
 import { ImportEquipmentDialog } from "../import-equipment-dialog"
