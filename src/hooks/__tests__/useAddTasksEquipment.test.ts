@@ -86,8 +86,9 @@ function createTestQueryClient() {
 
 function createWrapper() {
   const queryClient = createTestQueryClient()
-  return ({ children }: { children: React.ReactNode }) =>
-    React.createElement(QueryClientProvider, { client: queryClient }, children)
+  return function AddTasksEquipmentTestProvider({ children }: { children: React.ReactNode }) {
+    return React.createElement(QueryClientProvider, { client: queryClient }, children)
+  }
 }
 
 describe("useAddTasksEquipment", () => {
