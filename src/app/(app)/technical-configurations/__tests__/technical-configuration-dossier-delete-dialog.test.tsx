@@ -53,8 +53,8 @@ async function loadDeleteDialog() {
 }
 
 async function renderDeleteDialog(overrides: Partial<DeleteDialogProps> = {}) {
-  const module = await loadDeleteDialog()
-  if (!module) return null
+  const dialogModule = await loadDeleteDialog()
+  if (!dialogModule) return null
 
   const props: DeleteDialogProps = {
     dossier,
@@ -65,7 +65,7 @@ async function renderDeleteDialog(overrides: Partial<DeleteDialogProps> = {}) {
     ...overrides,
   }
 
-  const view = render(<module.TechnicalConfigurationDossierDeleteDialog {...props} />)
+  const view = render(<dialogModule.TechnicalConfigurationDossierDeleteDialog {...props} />)
 
   return { ...view, props }
 }

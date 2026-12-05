@@ -42,7 +42,13 @@ interface EditTransferDialogProps {
   transfer: TransferRequest | null
 }
 
-export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: EditTransferDialogProps) {
+/** Shows an existing transfer and enables editing only while pending or approved. */
+export function EditTransferDialog({
+  open,
+  onOpenChange,
+  onSuccess,
+  transfer,
+}: EditTransferDialogProps) {
   const { toast } = useToast()
   const { data: session } = useSession()
   const currentUserId = normalizeSessionUserId(session?.user)
@@ -50,7 +56,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
   const [state, dispatch] = React.useReducer(
     transferDialogStateReducer,
     undefined,
-    createEmptyTransferDialogState,
+    createEmptyTransferDialogState
   )
   const { formData, isSubmitting: isLoading, searchTerm, selectedEquipment } = state
 
@@ -62,7 +68,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
 
   // Check if editing is allowed based on status
   const canEdit = Boolean(
-    transfer && (transfer.trang_thai === 'cho_duyet' || transfer.trang_thai === 'da_duyet')
+    transfer && (transfer.trang_thai === "cho_duyet" || transfer.trang_thai === "da_duyet")
   )
 
   // Load transfer data when dialog opens
@@ -78,15 +84,11 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
     ? `${selectedEquipment.ten_thiet_bi} (${selectedEquipment.ma_thiet_bi})`
     : ""
   const isSelectedValueActive = Boolean(
-    selectedEquipment && searchTerm.trim() === selectedValueLabel,
+    selectedEquipment && searchTerm.trim() === selectedValueLabel
   )
 
   const canSearchEquipment = Boolean(canEdit && !isRegionalLeader)
-  const {
-    equipmentResults,
-    isEquipmentLoading,
-    trimmedSearch,
-  } = useTransferEquipmentSearch({
+  const { equipmentResults, isEquipmentLoading, trimmedSearch } = useTransferEquipmentSearch({
     open,
     canSearch: canSearchEquipment,
     searchTerm,
@@ -117,9 +119,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
     filteredEquipment.length === 0 &&
     !isSelectedValueActive
   const showMinCharsHint =
-    canSearchEquipment &&
-    trimmedSearch.length > 0 &&
-    trimmedSearch.length < 2
+    canSearchEquipment && trimmedSearch.length > 0 && trimmedSearch.length < 2
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!canSearchEquipment) {
@@ -145,45 +145,48 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
       toast({
         variant: "destructive",
         title: "Không thể thực hiện",
-        description: "Vai trò Trưởng vùng chỉ được xem yêu cầu luân chuyển."
+        description: "Vai trò Trưởng vùng chỉ được xem yêu cầu luân chuyển.",
       })
       return
     }
-    
+
     if (!transfer || !canEdit) {
       toast({
         variant: "destructive",
         title: "Lỗi",
-        description: "Không thể chỉnh sửa yêu cầu này."
+        description: "Không thể chỉnh sửa yêu cầu này.",
       })
       return
     }
-    
+
     if (!formData.thiet_bi_id || !formData.loai_hinh || !formData.ly_do_luan_chuyen) {
       toast({
         variant: "destructive",
         title: "Lỗi",
-        description: "Vui lòng điền đầy đủ thông tin bắt buộc."
+        description: "Vui lòng điền đầy đủ thông tin bắt buộc.",
       })
       return
     }
 
     // Validate internal transfer fields
-    if (formData.loai_hinh === 'noi_bo' && (!formData.khoa_phong_hien_tai || !formData.khoa_phong_nhan)) {
+    if (
+      formData.loai_hinh === "noi_bo" &&
+      (!formData.khoa_phong_hien_tai || !formData.khoa_phong_nhan)
+    ) {
       toast({
         variant: "destructive",
         title: "Lỗi",
-        description: "Vui lòng điền đầy đủ thông tin khoa/phòng cho luân chuyển nội bộ."
+        description: "Vui lòng điền đầy đủ thông tin khoa/phòng cho luân chuyển nội bộ.",
       })
       return
     }
 
     // Validate external transfer fields
-    if (formData.loai_hinh === 'ben_ngoai' && (!formData.muc_dich || !formData.don_vi_nhan)) {
+    if (formData.loai_hinh === "ben_ngoai" && (!formData.muc_dich || !formData.don_vi_nhan)) {
       toast({
         variant: "destructive",
         title: "Lỗi",
-        description: "Vui lòng điền đầy đủ thông tin đơn vị nhận cho luân chuyển bên ngoài."
+        description: "Vui lòng điền đầy đủ thông tin đơn vị nhận cho luân chuyển bên ngoài.",
       })
       return
     }
@@ -192,11 +195,11 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
 
     try {
       const payload = buildUpdateTransferPayload({ formData, currentUserId })
-      await callRpc({ fn: 'transfer_request_update', args: { p_id: transfer.id, p_data: payload } })
+      await callRpc({ fn: "transfer_request_update", args: { p_id: transfer.id, p_data: payload } })
 
       toast({
         title: "Thành công",
-        description: "Đã cập nhật yêu cầu luân chuyển."
+        description: "Đã cập nhật yêu cầu luân chuyển.",
       })
 
       onSuccess()
@@ -205,10 +208,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
       toast({
         variant: "destructive",
         title: "Lỗi",
-        description: getTransferDialogErrorMessage(
-          error,
-          "Có lỗi xảy ra khi cập nhật yêu cầu.",
-        ),
+        description: getTransferDialogErrorMessage(error, "Có lỗi xảy ra khi cập nhật yêu cầu."),
       })
     } finally {
       dispatch({ type: "SUBMIT_FINISHED" })
@@ -228,7 +228,8 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
             Cập nhật thông tin yêu cầu luân chuyển thiết bị - {transfer.ma_yeu_cau}
             {!canEdit && (
               <span className="text-destructive block mt-1">
-                ⚠️ Chỉ có thể chỉnh sửa yêu cầu ở trạng thái "Chờ duyệt" hoặc "Đã duyệt"
+                ⚠️ Chỉ có thể chỉnh sửa yêu cầu ở trạng thái &quot;Chờ duyệt&quot; hoặc &quot;Đã
+                duyệt&quot;
               </span>
             )}
           </DialogDescription>
@@ -257,7 +258,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
               setFormData={setFormData}
             />
 
-            {formData.loai_hinh === 'noi_bo' && (
+            {formData.loai_hinh === "noi_bo" && (
               <TransferInternalInputFields
                 disabled={isLoading || !canEdit}
                 formData={formData}
@@ -265,7 +266,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
               />
             )}
 
-            {formData.loai_hinh === 'ben_ngoai' && (
+            {formData.loai_hinh === "ben_ngoai" && (
               <TransferExternalFields
                 disabled={isLoading || !canEdit}
                 formData={formData}
@@ -279,7 +280,7 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
               setFormData={setFormData}
             />
           </div>
-          
+
           <DialogFooter>
             <Button
               type="button"
@@ -298,4 +299,4 @@ export function EditTransferDialog({ open, onOpenChange, onSuccess, transfer }: 
       </DialogContent>
     </Dialog>
   )
-} 
+}

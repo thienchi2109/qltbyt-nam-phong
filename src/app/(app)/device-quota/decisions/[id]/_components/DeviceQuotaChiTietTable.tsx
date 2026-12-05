@@ -25,7 +25,11 @@ interface ComplianceStatusProps {
   soLuongToiThieu: number | null
 }
 
-function ComplianceStatus({ soLuongHienCo, soLuongDinhMuc, soLuongToiThieu }: ComplianceStatusProps) {
+function ComplianceStatus({
+  soLuongHienCo,
+  soLuongDinhMuc,
+  soLuongToiThieu,
+}: ComplianceStatusProps) {
   // Check if over quota (exceeds maximum allowed)
   const isOverQuota = soLuongHienCo > soLuongDinhMuc
 
@@ -69,14 +73,30 @@ function TableLoadingSkeleton() {
     <>
       {Array.from({ length: 5 }).map((_, idx) => (
         <TableRow key={idx}>
-          <TableCell><Skeleton className="h-4 w-8" /></TableCell>
-          <TableCell><Skeleton className="h-4 w-20" /></TableCell>
-          <TableCell><Skeleton className="h-4 w-48" /></TableCell>
-          <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-          <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-          <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-          <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-          <TableCell><Skeleton className="h-6 w-24" /></TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-8" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-20" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-48" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-16" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-16" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-16" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-16" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-6 w-24" />
+          </TableCell>
         </TableRow>
       ))}
     </>
@@ -94,7 +114,9 @@ function EmptyState({ canEdit }: { canEdit: boolean }) {
         <div className="flex flex-col items-center justify-center gap-2">
           <span className="text-lg font-medium">Chưa có định mức nào</span>
           {canEdit && (
-            <span className="text-sm">Nhấn "Nhập từ Excel" để thêm định mức hàng loạt</span>
+            <span className="text-sm">
+              Nhấn &quot;Nhập từ Excel&quot; để thêm định mức hàng loạt
+            </span>
           )}
         </div>
       </TableCell>
@@ -160,14 +182,11 @@ function MobileQuotaCard({ detail, index }: MobileQuotaCardProps) {
 // Main Table Component
 // ============================================
 
+/** Renders decision quota details as a desktop table or mobile cards. */
 export function DeviceQuotaChiTietTable() {
-  const {
-    quotaDetails,
-    isDetailsLoading,
-    decision,
-  } = useDeviceQuotaChiTietContext()
+  const { quotaDetails, isDetailsLoading, decision } = useDeviceQuotaChiTietContext()
 
-  const canEdit = decision?.trang_thai === 'draft' || decision?.trang_thai === 'active'
+  const canEdit = decision?.trang_thai === "draft" || decision?.trang_thai === "active"
 
   return (
     <>
@@ -210,24 +229,14 @@ export function DeviceQuotaChiTietTable() {
             ) : (
               quotaDetails.map((detail, index) => (
                 <TableRow key={detail.id} className="hover:bg-muted/40">
-                  <TableCell className="text-center text-muted-foreground">
-                    {index + 1}
-                  </TableCell>
-                  <TableCell className="font-mono text-sm">
-                    {detail.ma_nhom}
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {detail.ten_nhom}
-                  </TableCell>
-                  <TableCell>
-                    {detail.don_vi_tinh || "-"}
-                  </TableCell>
+                  <TableCell className="text-center text-muted-foreground">{index + 1}</TableCell>
+                  <TableCell className="font-mono text-sm">{detail.ma_nhom}</TableCell>
+                  <TableCell className="font-medium">{detail.ten_nhom}</TableCell>
+                  <TableCell>{detail.don_vi_tinh || "-"}</TableCell>
                   <TableCell className="text-right font-medium">
                     {detail.so_luong_dinh_muc}
                   </TableCell>
-                  <TableCell className="text-right">
-                    {detail.so_luong_toi_thieu ?? "-"}
-                  </TableCell>
+                  <TableCell className="text-right">{detail.so_luong_toi_thieu ?? "-"}</TableCell>
                   <TableCell className="text-right font-medium">
                     {detail.so_luong_hien_co}
                   </TableCell>
@@ -257,16 +266,12 @@ export function DeviceQuotaChiTietTable() {
           <div className="border rounded-lg p-8 text-center text-muted-foreground">
             <p className="font-medium">Chưa có định mức nào</p>
             {canEdit && (
-              <p className="text-sm mt-1">Nhấn "Nhập từ Excel" để thêm định mức</p>
+              <p className="text-sm mt-1">Nhấn &quot;Nhập từ Excel&quot; để thêm định mức</p>
             )}
           </div>
         ) : (
           quotaDetails.map((detail, index) => (
-            <MobileQuotaCard
-              key={detail.id}
-              detail={detail}
-              index={index}
-            />
+            <MobileQuotaCard key={detail.id} detail={detail} index={index} />
           ))
         )}
       </div>

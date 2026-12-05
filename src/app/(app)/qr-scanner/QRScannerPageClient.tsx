@@ -14,18 +14,20 @@ import type { Equipment } from "@/lib/data"
 
 // Dynamic imports to avoid SSR issues with camera components
 const QRScannerCamera = dynamic(
-  () => import("@/components/qr-scanner-camera").then(mod => ({ default: mod.QRScannerCamera })),
+  () => import("@/components/qr-scanner-camera").then((mod) => ({ default: mod.QRScannerCamera })),
   {
     ssr: false,
-    loading: () => <div className="flex items-center justify-center h-screen">Đang tải camera…</div>
+    loading: () => (
+      <div className="flex items-center justify-center h-screen">Đang tải camera…</div>
+    ),
   }
 )
 
 const QRActionSheet = dynamic(
-  () => import("@/components/qr-action-sheet").then(mod => ({ default: mod.QRActionSheet })),
+  () => import("@/components/qr-action-sheet").then((mod) => ({ default: mod.QRActionSheet })),
   {
     ssr: false,
-    loading: () => <div>Đang tải…</div>
+    loading: () => <div>Đang tải…</div>,
   }
 )
 
@@ -48,7 +50,7 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
       toast({
         variant: "destructive",
         title: "Lỗi",
-        description: "Chức năng này chỉ hoạt động trên trình duyệt."
+        description: "Chức năng này chỉ hoạt động trên trình duyệt.",
       })
       return
     }
@@ -58,7 +60,7 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
       toast({
         variant: "destructive",
         title: "Camera không được hỗ trợ",
-        description: "Trình duyệt của bạn không hỗ trợ chức năng camera."
+        description: "Trình duyệt của bạn không hỗ trợ chức năng camera.",
       })
       return
     }
@@ -87,26 +89,26 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
 
     try {
       switch (action) {
-        case 'usage-log':
+        case "usage-log":
           if (equipment) {
             push(`/equipment?highlight=${equipment.id}&tab=usage`)
           }
           break
 
-        case 'view-details':
-        case 'update-status':
+        case "view-details":
+        case "update-status":
           if (equipment) {
             push(`/equipment?highlight=${equipment.id}`)
           }
           break
 
-        case 'view-history':
+        case "view-history":
           if (equipment) {
             push(`/equipment?highlight=${equipment.id}&tab=history`)
           }
           break
 
-        case 'create-repair':
+        case "create-repair":
           if (equipment) {
             push(buildRepairRequestCreateIntentHref(equipment.id))
           }
@@ -116,7 +118,7 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
           toast({
             variant: "destructive",
             title: "Hành động không hợp lệ",
-            description: "Vui lòng thử lại."
+            description: "Vui lòng thử lại.",
           })
       }
     } catch (error) {
@@ -124,7 +126,7 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
       toast({
         variant: "destructive",
         title: "Lỗi điều hướng",
-        description: "Không thể chuyển đến trang yêu cầu."
+        description: "Không thể chuyển đến trang yêu cầu.",
       })
     }
   }
@@ -155,8 +157,6 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
           onAction={handleAction}
         />
       )}
-
-
 
       {/* Main Content */}
       <div className="container mx-auto py-8">
@@ -249,7 +249,7 @@ export default function QRScannerPageClient({ autoStart }: QRScannerPageClientPr
                       Hướng dẫn sử dụng
                     </h4>
                     <ul className="text-sm text-blue-800 dark:text-blue-200 mt-2 space-y-1">
-                      <li>• Nhấn "Bắt đầu quét" để mở camera</li>
+                      <li>• Nhấn &quot;Bắt đầu quét&quot; để mở camera</li>
                       <li>• Đưa mã QR vào khung quét trên màn hình</li>
                       <li>• Chờ hệ thống tự động nhận diện mã</li>
                       <li>• Chọn hành động muốn thực hiện</li>
