@@ -6,6 +6,8 @@ type HasSessionDonVi = AuthUser extends { don_vi?: string | number | null } ? tr
 type HasSessionDiaBanId = AuthUser extends { dia_ban_id?: string | number | null } ? true : false
 type HasLegacyDonViId = AuthUser extends { don_vi_id?: unknown } ? true : false
 
-type _authUserSupportsSessionDonVi = Assert<HasSessionDonVi>
-type _authUserSupportsSessionDiaBanId = Assert<HasSessionDiaBanId>
-type _authUserDoesNotExposeLegacyDonViId = Assert<HasLegacyDonViId extends true ? false : true>
+export type MaintenanceContextAssertions = {
+  authUserSupportsSessionDonVi: Assert<HasSessionDonVi>
+  authUserSupportsSessionDiaBanId: Assert<HasSessionDiaBanId>
+  authUserDoesNotExposeLegacyDonViId: Assert<HasLegacyDonViId extends true ? false : true>
+}
