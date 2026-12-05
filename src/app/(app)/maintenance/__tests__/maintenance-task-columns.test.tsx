@@ -70,9 +70,7 @@ describe("useTaskColumns", () => {
     it("includes 12 month columns", () => {
       const { result } = renderHook(() => useTaskColumns(defaultOptions))
 
-      const monthColumns = result.current.filter(
-        (col) => col.id?.startsWith("thang_")
-      )
+      const monthColumns = result.current.filter((col) => col.id?.startsWith("thang_"))
       expect(monthColumns.length).toBe(12)
     })
 
@@ -128,9 +126,7 @@ describe("useTaskColumns", () => {
     it("month columns have size 40", () => {
       const { result } = renderHook(() => useTaskColumns(defaultOptions))
 
-      const monthColumns = result.current.filter(
-        (col) => col.id?.startsWith("thang_")
-      )
+      const monthColumns = result.current.filter((col) => col.id?.startsWith("thang_"))
       monthColumns.forEach((col) => {
         expect(col.size).toBe(40)
       })

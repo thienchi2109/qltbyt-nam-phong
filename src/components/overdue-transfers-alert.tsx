@@ -19,6 +19,7 @@ interface OverdueTransfersAlertProps {
   onViewTransfer?: (transfer: TransferOverdueSummaryItem) => void
 }
 
+/** Summarizes overdue transfers and lets callers open their details. */
 export function OverdueTransfersAlert({
   overdueSummary,
   isLoading = false,
@@ -53,9 +54,7 @@ export function OverdueTransfersAlert({
                   <Clock className="size-5 text-orange-500" />
                 )}
                 <div>
-                  <CardTitle className="text-base">
-                    Cảnh báo thiết bị cần hoàn trả
-                  </CardTitle>
+                  <CardTitle className="text-base">Cảnh báo thiết bị cần hoàn trả</CardTitle>
                   <p className="text-sm text-muted-foreground">
                     {overdueSummary.overdue > 0 && (
                       <span className="text-destructive font-medium">
@@ -77,7 +76,7 @@ export function OverdueTransfersAlert({
             </div>
           </CardHeader>
         </CollapsibleTrigger>
-        
+
         <CollapsibleContent>
           <CardContent className="space-y-4">
             {/* Overdue transfers */}
@@ -96,8 +95,8 @@ export function OverdueTransfersAlert({
                             {transfer.thiet_bi?.ma_thiet_bi} - {transfer.thiet_bi?.ten_thiet_bi}
                           </p>
                           <p className="text-sm">
-                            Đơn vị: {transfer.don_vi_nhan} • 
-                            Quá hạn {Math.abs(transfer.days_difference)} ngày
+                            Đơn vị: {transfer.don_vi_nhan} • Quá hạn{" "}
+                            {Math.abs(transfer.days_difference)} ngày
                           </p>
                         </div>
                         {onViewTransfer && (
@@ -133,8 +132,7 @@ export function OverdueTransfersAlert({
                             {transfer.thiet_bi?.ma_thiet_bi} - {transfer.thiet_bi?.ten_thiet_bi}
                           </p>
                           <p className="text-sm">
-                            Đơn vị: {transfer.don_vi_nhan} • 
-                            Còn {transfer.days_difference} ngày
+                            Đơn vị: {transfer.don_vi_nhan} • Còn {transfer.days_difference} ngày
                           </p>
                         </div>
                         {onViewTransfer && (

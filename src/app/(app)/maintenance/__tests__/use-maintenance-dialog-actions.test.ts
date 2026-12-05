@@ -12,10 +12,19 @@ import { useMaintenanceDialogActions } from "../_hooks/use-maintenance-dialog-ac
 
 function makePlan(overrides: Partial<MaintenancePlan> = {}): MaintenancePlan {
   return {
-    id: 1, ten_ke_hoach: "Kế hoạch A", nam: 2026, loai_cong_viec: "Bảo trì",
-    khoa_phong: "Khoa A", nguoi_lap_ke_hoach: "Tester", trang_thai: "Đã duyệt",
-    ngay_phe_duyet: null, nguoi_duyet: null, ly_do_khong_duyet: null,
-    created_at: "2026-01-01T00:00:00Z", don_vi: 1, facility_name: "Cơ sở A",
+    id: 1,
+    ten_ke_hoach: "Kế hoạch A",
+    nam: 2026,
+    loai_cong_viec: "Bảo trì",
+    khoa_phong: "Khoa A",
+    nguoi_lap_ke_hoach: "Tester",
+    trang_thai: "Đã duyệt",
+    ngay_phe_duyet: null,
+    nguoi_duyet: null,
+    ly_do_khong_duyet: null,
+    created_at: "2026-01-01T00:00:00Z",
+    don_vi: 1,
+    facility_name: "Cơ sở A",
     ...overrides,
   }
 }
@@ -28,11 +37,24 @@ function makeTask(id: number, overrides: Partial<MaintenanceTask> = {}): Mainten
     loai_cong_viec: "Bảo trì",
     diem_hieu_chuan: null,
     don_vi_thuc_hien: null,
-    thang_1: false, thang_2: false, thang_3: false, thang_4: false,
-    thang_5: false, thang_6: false, thang_7: false, thang_8: false,
-    thang_9: false, thang_10: false, thang_11: false, thang_12: false,
+    thang_1: false,
+    thang_2: false,
+    thang_3: false,
+    thang_4: false,
+    thang_5: false,
+    thang_6: false,
+    thang_7: false,
+    thang_8: false,
+    thang_9: false,
+    thang_10: false,
+    thang_11: false,
+    thang_12: false,
     ghi_chu: null,
-    thiet_bi: { ma_thiet_bi: `TB-${id}`, ten_thiet_bi: `Thiết bị ${id}`, khoa_phong_quan_ly: "Khoa A" },
+    thiet_bi: {
+      ma_thiet_bi: `TB-${id}`,
+      ten_thiet_bi: `Thiết bị ${id}`,
+      khoa_phong_quan_ly: "Khoa A",
+    },
     ...overrides,
   }
 }
@@ -54,7 +76,9 @@ const mocks = vi.hoisted(() => {
   let draftTasks: MaintenanceTask[] = []
   return {
     getDraftTasks: () => draftTasks,
-    setDraftTasksState: (next: MaintenanceTask[]) => { draftTasks = next },
+    setDraftTasksState: (next: MaintenanceTask[]) => {
+      draftTasks = next
+    },
     setDraftTasks: vi.fn((updater: React.SetStateAction<MaintenanceTask[]>) => {
       draftTasks = typeof updater === "function" ? updater(draftTasks) : updater
     }),
@@ -96,7 +120,9 @@ function renderDialogActions(
       draftTasks: mocks.getDraftTasks(),
       setDraftTasks: mocks.setDraftTasks,
       toast: mocks.toast,
-      queryClient: mocks.queryClient as Parameters<typeof useMaintenanceDialogActions>[0]["queryClient"],
+      queryClient: mocks.queryClient as Parameters<
+        typeof useMaintenanceDialogActions
+      >[0]["queryClient"],
     })
   )
 }
@@ -117,10 +143,14 @@ describe("useMaintenanceDialogActions", () => {
     it("setIsAddPlanDialogOpen toggles dialog state", () => {
       const { result } = renderDialogActions()
 
-      act(() => { result.current.setIsAddPlanDialogOpen(true) })
+      act(() => {
+        result.current.setIsAddPlanDialogOpen(true)
+      })
       expect(result.current.dialogState.isAddPlanDialogOpen).toBe(true)
 
-      act(() => { result.current.setIsAddPlanDialogOpen(false) })
+      act(() => {
+        result.current.setIsAddPlanDialogOpen(false)
+      })
       expect(result.current.dialogState.isAddPlanDialogOpen).toBe(false)
     })
 
@@ -128,10 +158,14 @@ describe("useMaintenanceDialogActions", () => {
       const plan = makePlan()
       const { result } = renderDialogActions()
 
-      act(() => { result.current.setEditingPlan(plan) })
+      act(() => {
+        result.current.setEditingPlan(plan)
+      })
       expect(result.current.dialogState.editingPlan).toEqual(plan)
 
-      act(() => { result.current.setEditingPlan(null) })
+      act(() => {
+        result.current.setEditingPlan(null)
+      })
       expect(result.current.dialogState.editingPlan).toBeNull()
     })
 
@@ -140,11 +174,15 @@ describe("useMaintenanceDialogActions", () => {
 
       // Open confirming cancel via handleSelectPlan (sets pendingPlanSelection)
       const newPlan = makePlan({ id: 99 })
-      act(() => { result.current.handleSelectPlan(newPlan) })
+      act(() => {
+        result.current.handleSelectPlan(newPlan)
+      })
       expect(result.current.dialogState.isConfirmingCancel).toBe(true)
 
       // Close confirming cancel → should clear pending
-      act(() => { result.current.setIsConfirmingCancel(false) })
+      act(() => {
+        result.current.setIsConfirmingCancel(false)
+      })
       expect(result.current.dialogState.isConfirmingCancel).toBe(false)
     })
   })
@@ -169,11 +207,15 @@ describe("useMaintenanceDialogActions", () => {
           draftTasks: [],
           setDraftTasks: mocks.setDraftTasks,
           toast: mocks.toast,
-          queryClient: mocks.queryClient as Parameters<typeof useMaintenanceDialogActions>[0]["queryClient"],
+          queryClient: mocks.queryClient as Parameters<
+            typeof useMaintenanceDialogActions
+          >[0]["queryClient"],
         })
       )
 
-      act(() => { result.current.handleSelectPlan(plan) })
+      act(() => {
+        result.current.handleSelectPlan(plan)
+      })
       expect(setSelectedPlan).toHaveBeenCalledWith(plan)
       expect(setActiveTab).toHaveBeenCalledWith("tasks")
     })
@@ -181,7 +223,9 @@ describe("useMaintenanceDialogActions", () => {
     it("opens confirm dialog when there are unsaved changes", () => {
       const { result } = renderDialogActions({ selectedPlan: makePlan(), hasChanges: true })
 
-      act(() => { result.current.handleSelectPlan(makePlan({ id: 99 })) })
+      act(() => {
+        result.current.handleSelectPlan(makePlan({ id: 99 }))
+      })
       expect(result.current.dialogState.isConfirmingCancel).toBe(true)
     })
   })
@@ -192,7 +236,9 @@ describe("useMaintenanceDialogActions", () => {
     it("calls cancelAllChanges and closes confirming dialog", () => {
       const { result } = renderDialogActions()
 
-      act(() => { result.current.handleCancelAllChanges() })
+      act(() => {
+        result.current.handleCancelAllChanges()
+      })
       expect(mocks.cancelAllChanges).toHaveBeenCalled()
       expect(result.current.dialogState.isConfirmingCancel).toBe(false)
     })
@@ -215,15 +261,21 @@ describe("useMaintenanceDialogActions", () => {
           draftTasks: [],
           setDraftTasks: mocks.setDraftTasks,
           toast: mocks.toast,
-          queryClient: mocks.queryClient as Parameters<typeof useMaintenanceDialogActions>[0]["queryClient"],
+          queryClient: mocks.queryClient as Parameters<
+            typeof useMaintenanceDialogActions
+          >[0]["queryClient"],
         })
       )
 
       // Trigger pending plan
-      act(() => { result.current.handleSelectPlan(pendingPlan) })
+      act(() => {
+        result.current.handleSelectPlan(pendingPlan)
+      })
 
       // Cancel all changes → should navigate to pending plan
-      act(() => { result.current.handleCancelAllChanges() })
+      act(() => {
+        result.current.handleCancelAllChanges()
+      })
       expect(mocks.cancelAllChanges).toHaveBeenCalled()
       expect(setSelectedPlan).toHaveBeenCalledWith(pendingPlan)
       expect(setActiveTab).toHaveBeenCalledWith("tasks")
@@ -236,7 +288,9 @@ describe("useMaintenanceDialogActions", () => {
     it("is a no-op when selectedPlan is null", () => {
       const { result } = renderDialogActions({ selectedPlan: null })
 
-      act(() => { result.current.handleAddTasksFromDialog([makeEquipment(100)]) })
+      act(() => {
+        result.current.handleAddTasksFromDialog([makeEquipment(100)])
+      })
 
       expect(mocks.setDraftTasks).not.toHaveBeenCalled()
     })
@@ -245,7 +299,9 @@ describe("useMaintenanceDialogActions", () => {
       const plan = makePlan({ id: 42 })
       const { result } = renderDialogActions({ selectedPlan: plan, draftTasks: [makeTask(10)] })
 
-      act(() => { result.current.handleAddTasksFromDialog([makeEquipment(100), makeEquipment(200)]) })
+      act(() => {
+        result.current.handleAddTasksFromDialog([makeEquipment(100), makeEquipment(200)])
+      })
 
       const updated = mocks.getDraftTasks()
       // Original task still there
@@ -258,7 +314,9 @@ describe("useMaintenanceDialogActions", () => {
 
       // Dialog should close
       expect(result.current.dialogState.isAddTasksDialogOpen).toBe(false)
-      expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Đã thêm vào bản nháp" }))
+      expect(mocks.toast).toHaveBeenCalledWith(
+        expect.objectContaining({ title: "Đã thêm vào bản nháp" })
+      )
     })
   })
 
@@ -281,7 +339,9 @@ describe("useMaintenanceDialogActions", () => {
       const plan = makePlan()
       const { result } = renderDialogActions()
 
-      await act(async () => { await result.current.fetchPlanDetails(plan) })
+      await act(async () => {
+        await result.current.fetchPlanDetails(plan)
+      })
 
       expect(mocks.fetchTasks).toHaveBeenCalledWith(plan)
     })

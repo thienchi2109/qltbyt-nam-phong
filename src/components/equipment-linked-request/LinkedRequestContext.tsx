@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import * as React from 'react'
-import type { LinkedRequestKind, LinkedRequestState } from './types'
+import * as React from "react"
+import type { LinkedRequestKind, LinkedRequestState } from "./types"
 
 export interface LinkedRequestContextValue {
   state: LinkedRequestState
@@ -17,6 +17,7 @@ const CLOSED_STATE: LinkedRequestState = {
   equipmentId: null,
 }
 
+/** Manages which linked request is open for an equipment item. */
 export function LinkedRequestProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = React.useState<LinkedRequestState>(CLOSED_STATE)
 
@@ -25,9 +26,9 @@ export function LinkedRequestProvider({ children }: { children: React.ReactNode 
   // re-render loops (React useState only short-circuits on Object.is identity).
   const openRepair = React.useCallback((equipmentId: number) => {
     setState((prev) =>
-      prev.open && prev.kind === 'repair' && prev.equipmentId === equipmentId
+      prev.open && prev.kind === "repair" && prev.equipmentId === equipmentId
         ? prev
-        : { open: true, kind: 'repair', equipmentId },
+        : { open: true, kind: "repair", equipmentId }
     )
   }, [])
 
@@ -37,16 +38,17 @@ export function LinkedRequestProvider({ children }: { children: React.ReactNode 
 
   const value = React.useMemo<LinkedRequestContextValue>(
     () => ({ state, openRepair, close }),
-    [state, openRepair, close],
+    [state, openRepair, close]
   )
 
   return <Context.Provider value={value}>{children}</Context.Provider>
 }
 
+/** Reads linked request controls from the nearest provider. */
 export function useLinkedRequest(): LinkedRequestContextValue {
   const value = React.useContext(Context)
   if (!value) {
-    throw new Error('useLinkedRequest must be used within a LinkedRequestProvider')
+    throw new Error("useLinkedRequest must be used within a LinkedRequestProvider")
   }
   return value
 }

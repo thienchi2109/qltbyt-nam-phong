@@ -6,7 +6,13 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
@@ -32,9 +38,10 @@ interface RepairResultFormData {
 }
 
 interface RepairResultFormProps {
-  tenantId?: number | null  // New: Tenant ID for form branding context
+  tenantId?: number | null // New: Tenant ID for form branding context
 }
 
+/** Edits repair result details for the selected tenant's form. */
 export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}) {
   const [formData, setFormData] = React.useState<RepairResultFormData>({
     equipmentCode: "TM-BP-001",
@@ -47,30 +54,31 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
     issueDescription: "Màn hình LCD bị mờ, không hiển thị rõ số liệu đo",
     actionTaken: "Thay thế màn hình LCD, kiểm tra và hiệu chỉnh lại bộ cảm biến áp suất",
     partsReplaced: ["Màn hình LCD", "Cáp kết nối màn hình"],
-    testResults: "Sau sửa chữa: Màn hình hoạt động bình thường, độ chính xác đo ±2mmHg (trong phạm vi cho phép)",
+    testResults:
+      "Sau sửa chữa: Màn hình hoạt động bình thường, độ chính xác đo ±2mmHg (trong phạm vi cho phép)",
     repairStatus: "hoàn-thành",
     warrantyCoverage: false,
     cost: "850,000",
     notes: "Thiết bị đã được kiểm tra toàn diện và hoạt động ổn định",
-    nextMaintenanceDate: "2025-03-19"
+    nextMaintenanceDate: "2025-03-19",
   })
 
   const handleInputChange = <Field extends keyof RepairResultFormData>(
     field: Field,
     value: RepairResultFormData[Field]
   ) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }))
   }
 
   const handlePartsChange = (part: string, checked: boolean) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      partsReplaced: checked 
+      partsReplaced: checked
         ? [...prev.partsReplaced, part]
-        : prev.partsReplaced.filter(p => p !== part)
+        : prev.partsReplaced.filter((p) => p !== part),
     }))
   }
 
@@ -79,18 +87,18 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
   }
 
   const handleSave = () => {
-    console.log('Saving repair result form:', formData)
-    alert('✅ Biểu mẫu đã được lưu thành công!')
+    console.log("Saving repair result form:", formData)
+    alert("✅ Biểu mẫu đã được lưu thành công!")
   }
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-gray-50 min-h-screen print:bg-white print:p-0">
       <Card className="bg-white shadow-lg print:shadow-none">
         <CardHeader className="text-center border-b print:border-b-2 print:border-black">
-          <FormBrandingHeader 
-            align="center" 
-            size="lg" 
-            showDivider 
+          <FormBrandingHeader
+            align="center"
+            size="lg"
+            showDivider
             className="mb-4 print:mb-2"
             tenantId={tenantId}
           />
@@ -101,7 +109,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             </div>
           </CardTitle>
         </CardHeader>
-        
+
         <CardContent className="space-y-6 print:space-y-4">
           {/* Equipment Information */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -110,7 +118,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
               <Input
                 id="equipmentCode"
                 value={formData.equipmentCode}
-                onChange={(e) => handleInputChange('equipmentCode', e.target.value)}
+                onChange={(e) => handleInputChange("equipmentCode", e.target.value)}
                 className="mt-1"
               />
             </div>
@@ -119,7 +127,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
               <Input
                 id="repairRequestCode"
                 value={formData.repairRequestCode}
-                onChange={(e) => handleInputChange('repairRequestCode', e.target.value)}
+                onChange={(e) => handleInputChange("repairRequestCode", e.target.value)}
                 className="mt-1"
               />
             </div>
@@ -130,7 +138,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <Input
               id="equipmentName"
               value={formData.equipmentName}
-              onChange={(e) => handleInputChange('equipmentName', e.target.value)}
+              onChange={(e) => handleInputChange("equipmentName", e.target.value)}
               className="mt-1"
             />
           </div>
@@ -144,13 +152,16 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
               <Input
                 id="technician"
                 value={formData.technician}
-                onChange={(e) => handleInputChange('technician', e.target.value)}
+                onChange={(e) => handleInputChange("technician", e.target.value)}
                 className="mt-1"
               />
             </div>
             <div>
               <Label htmlFor="repairType">Loại sửa chữa *</Label>
-              <Select value={formData.repairType} onValueChange={(value) => handleInputChange('repairType', value)}>
+              <Select
+                value={formData.repairType}
+                onValueChange={(value) => handleInputChange("repairType", value)}
+              >
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
@@ -171,7 +182,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
                 id="repairDate"
                 type="date"
                 value={formData.repairDate}
-                onChange={(e) => handleInputChange('repairDate', e.target.value)}
+                onChange={(e) => handleInputChange("repairDate", e.target.value)}
                 className="mt-1"
               />
             </div>
@@ -181,7 +192,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
                 id="completionDate"
                 type="date"
                 value={formData.completionDate}
-                onChange={(e) => handleInputChange('completionDate', e.target.value)}
+                onChange={(e) => handleInputChange("completionDate", e.target.value)}
                 className="mt-1"
               />
             </div>
@@ -192,7 +203,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <Textarea
               id="issueDescription"
               value={formData.issueDescription}
-              onChange={(e) => handleInputChange('issueDescription', e.target.value)}
+              onChange={(e) => handleInputChange("issueDescription", e.target.value)}
               className="mt-1 min-h-[80px]"
               placeholder="Mô tả chi tiết sự cố hoặc vấn đề cần sửa chữa…"
             />
@@ -203,7 +214,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <Textarea
               id="actionTaken"
               value={formData.actionTaken}
-              onChange={(e) => handleInputChange('actionTaken', e.target.value)}
+              onChange={(e) => handleInputChange("actionTaken", e.target.value)}
               className="mt-1 min-h-[80px]"
               placeholder="Mô tả các biện pháp, quy trình sửa chữa đã thực hiện…"
             />
@@ -215,12 +226,12 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <div className="mt-2 space-y-2">
               {[
                 "Màn hình LCD",
-                "Cáp kết nối màn hình", 
+                "Cáp kết nối màn hình",
                 "Board mạch chính",
                 "Cảm biến áp suất",
                 "Pin/Adapter",
                 "Vỏ thiết bị",
-                "Khác"
+                "Khác",
               ].map((part) => (
                 <div key={part} className="flex items-center gap-x-2">
                   <Checkbox
@@ -228,7 +239,9 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
                     checked={formData.partsReplaced.includes(part)}
                     onCheckedChange={(checked) => handlePartsChange(part, !!checked)}
                   />
-                  <Label htmlFor={part} className="text-sm">{part}</Label>
+                  <Label htmlFor={part} className="text-sm">
+                    {part}
+                  </Label>
                 </div>
               ))}
             </div>
@@ -239,7 +252,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <Textarea
               id="testResults"
               value={formData.testResults}
-              onChange={(e) => handleInputChange('testResults', e.target.value)}
+              onChange={(e) => handleInputChange("testResults", e.target.value)}
               className="mt-1 min-h-[80px]"
               placeholder="Mô tả kết quả kiểm tra, thử nghiệm sau khi sửa chữa…"
             />
@@ -251,7 +264,10 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Label htmlFor="repairStatus">Trạng thái sửa chữa *</Label>
-              <Select value={formData.repairStatus} onValueChange={(value) => handleInputChange('repairStatus', value)}>
+              <Select
+                value={formData.repairStatus}
+                onValueChange={(value) => handleInputChange("repairStatus", value)}
+              >
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
@@ -268,7 +284,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
               <Input
                 id="cost"
                 value={formData.cost}
-                onChange={(e) => handleInputChange('cost', e.target.value)}
+                onChange={(e) => handleInputChange("cost", e.target.value)}
                 className="mt-1"
                 placeholder="0"
               />
@@ -279,7 +295,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <Checkbox
               id="warrantyCoverage"
               checked={formData.warrantyCoverage}
-              onCheckedChange={(checked) => handleInputChange('warrantyCoverage', !!checked)}
+              onCheckedChange={(checked) => handleInputChange("warrantyCoverage", !!checked)}
             />
             <Label htmlFor="warrantyCoverage">Sửa chữa trong thời gian bảo hành</Label>
           </div>
@@ -290,7 +306,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
               id="nextMaintenanceDate"
               type="date"
               value={formData.nextMaintenanceDate}
-              onChange={(e) => handleInputChange('nextMaintenanceDate', e.target.value)}
+              onChange={(e) => handleInputChange("nextMaintenanceDate", e.target.value)}
               className="mt-1"
             />
           </div>
@@ -300,7 +316,7 @@ export function RepairResultForm({ tenantId = null }: RepairResultFormProps = {}
             <Textarea
               id="notes"
               value={formData.notes}
-              onChange={(e) => handleInputChange('notes', e.target.value)}
+              onChange={(e) => handleInputChange("notes", e.target.value)}
               className="mt-1 min-h-[60px]"
               placeholder="Ghi chú thêm về quá trình sửa chữa, khuyến nghị sử dụng…"
             />

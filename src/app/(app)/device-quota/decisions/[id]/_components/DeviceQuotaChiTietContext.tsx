@@ -20,7 +20,7 @@ export interface Decision {
   ngay_het_hieu_luc: string | null
   nguoi_ky: string
   chuc_vu_nguoi_ky: string
-  trang_thai: 'draft' | 'active' | 'inactive'
+  trang_thai: "draft" | "active" | "inactive"
   ghi_chu: string | null
   thay_the_cho_id: number | null
   created_at: string
@@ -88,6 +88,7 @@ interface DeviceQuotaChiTietContextValue {
 // Context
 // ============================================
 
+/** Shares quota decision details and actions within the provider. */
 const DeviceQuotaChiTietContext = React.createContext<DeviceQuotaChiTietContextValue | null>(null)
 
 // ============================================
@@ -99,7 +100,11 @@ interface DeviceQuotaChiTietProviderProps {
   quyetDinhId: number
 }
 
-export function DeviceQuotaChiTietProvider({ children, quyetDinhId }: DeviceQuotaChiTietProviderProps) {
+/** Loads and manages the details for the selected quota decision. */
+export function DeviceQuotaChiTietProvider({
+  children,
+  quyetDinhId,
+}: DeviceQuotaChiTietProviderProps) {
   const { toast } = useToast()
   const queryClient = useQueryClient()
   const { data: session } = useSession()
@@ -114,10 +119,10 @@ export function DeviceQuotaChiTietProvider({ children, quyetDinhId }: DeviceQuot
     isLoading: isDecisionLoading,
     isError: isDecisionError,
   } = useQuery({
-    queryKey: ['dinh_muc_quyet_dinh_get', { id: quyetDinhId }],
+    queryKey: ["dinh_muc_quyet_dinh_get", { id: quyetDinhId }],
     queryFn: async () => {
       const result = await callRpc<Decision>({
-        fn: 'dinh_muc_quyet_dinh_get',
+        fn: "dinh_muc_quyet_dinh_get",
         args: { p_id: quyetDinhId },
       })
       return result
@@ -143,10 +148,10 @@ export function DeviceQuotaChiTietProvider({ children, quyetDinhId }: DeviceQuot
     isError: isDetailsError,
     refetch: refetchDetails,
   } = useQuery({
-    queryKey: ['dinh_muc_chi_tiet_list', { quyetDinhId }],
+    queryKey: ["dinh_muc_chi_tiet_list", { quyetDinhId }],
     queryFn: async () => {
       const result = await callRpc<{ data: QuotaDetail[]; total: number }>({
-        fn: 'dinh_muc_chi_tiet_list',
+        fn: "dinh_muc_chi_tiet_list",
         args: { p_quyet_dinh_id: quyetDinhId },
       })
       return result?.data || []
@@ -172,24 +177,21 @@ export function DeviceQuotaChiTietProvider({ children, quyetDinhId }: DeviceQuot
   }
 
   // Fetch categories for import template
-  const {
-    data: categoriesData,
-    isLoading: isCategoriesLoading,
-  } = useQuery({
-    queryKey: ['dinh_muc_nhom_list', { donViId }],
+  const { data: categoriesData, isLoading: isCategoriesLoading } = useQuery({
+    queryKey: ["dinh_muc_nhom_list", { donViId }],
     queryFn: async () => {
       // RPC returns TABLE (array) directly, not { data, total }
       const result = await callRpc<CategoryFromRpc[]>({
-        fn: 'dinh_muc_nhom_list',
+        fn: "dinh_muc_nhom_list",
         args: { p_don_vi: donViId },
       })
       const rows = result ?? []
 
       // Build a set of parent IDs to determine which categories are leaves
-      const parentIds = new Set(rows.map(r => r.parent_id).filter(Boolean))
+      const parentIds = new Set(rows.map((r) => r.parent_id).filter(Boolean))
 
       // Build a lookup map for parent names
-      const idToName = new Map(rows.map(r => [r.id, r.ten_nhom]))
+      const idToName = new Map(rows.map((r) => [r.id, r.ten_nhom]))
 
       // Transform to NhomThietBiForTemplate format
       return rows.map((row): NhomThietBiForTemplate => ({
@@ -209,15 +211,15 @@ export function DeviceQuotaChiTietProvider({ children, quyetDinhId }: DeviceQuot
   // Filter to leaf-only categories (for import)
   const leafCategories = React.useMemo(() => {
     if (!categoriesData) return []
-    return categoriesData.filter(cat => cat.is_leaf)
+    return categoriesData.filter((cat) => cat.is_leaf)
   }, [categoriesData])
 
   // Cache invalidation
   const invalidateAndRefetch = React.useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: ['dinh_muc_chi_tiet_list', { quyetDinhId }] })
-    queryClient.invalidateQueries({ queryKey: ['dinh_muc_quyet_dinh_get', { id: quyetDinhId }] })
+    queryClient.invalidateQueries({ queryKey: ["dinh_muc_chi_tiet_list", { quyetDinhId }] })
+    queryClient.invalidateQueries({ queryKey: ["dinh_muc_quyet_dinh_get", { id: quyetDinhId }] })
     // Also invalidate decisions list since it shows total counts
-    queryClient.invalidateQueries({ queryKey: ['dinh_muc_quyet_dinh_list'] })
+    queryClient.invalidateQueries({ queryKey: ["dinh_muc_quyet_dinh_list"] })
   }, [queryClient, quyetDinhId])
 
   // Dialog actions
@@ -229,43 +231,46 @@ export function DeviceQuotaChiTietProvider({ children, quyetDinhId }: DeviceQuot
     setIsImportDialogOpen(false)
   }, [])
 
-  const value = React.useMemo<DeviceQuotaChiTietContextValue>(() => ({
-    user,
-    donViId,
-    quyetDinhId,
-    decision: decisionData || null,
-    isDecisionLoading,
-    quotaDetails: detailsData || [],
-    isDetailsLoading,
-    categories: categoriesData || [],
-    leafCategories,
-    isCategoriesLoading,
-    isImportDialogOpen,
-    openImportDialog,
-    closeImportDialog,
-    refetchDetails,
-    invalidateAndRefetch,
-    isLoading: isDecisionLoading || isDetailsLoading || isCategoriesLoading,
-    isError: isDecisionError || isDetailsError,
-  }), [
-    user,
-    donViId,
-    quyetDinhId,
-    decisionData,
-    isDecisionLoading,
-    detailsData,
-    isDetailsLoading,
-    categoriesData,
-    leafCategories,
-    isCategoriesLoading,
-    isImportDialogOpen,
-    openImportDialog,
-    closeImportDialog,
-    refetchDetails,
-    invalidateAndRefetch,
-    isDecisionError,
-    isDetailsError,
-  ])
+  const value = React.useMemo<DeviceQuotaChiTietContextValue>(
+    () => ({
+      user,
+      donViId,
+      quyetDinhId,
+      decision: decisionData || null,
+      isDecisionLoading,
+      quotaDetails: detailsData || [],
+      isDetailsLoading,
+      categories: categoriesData || [],
+      leafCategories,
+      isCategoriesLoading,
+      isImportDialogOpen,
+      openImportDialog,
+      closeImportDialog,
+      refetchDetails,
+      invalidateAndRefetch,
+      isLoading: isDecisionLoading || isDetailsLoading || isCategoriesLoading,
+      isError: isDecisionError || isDetailsError,
+    }),
+    [
+      user,
+      donViId,
+      quyetDinhId,
+      decisionData,
+      isDecisionLoading,
+      detailsData,
+      isDetailsLoading,
+      categoriesData,
+      leafCategories,
+      isCategoriesLoading,
+      isImportDialogOpen,
+      openImportDialog,
+      closeImportDialog,
+      refetchDetails,
+      invalidateAndRefetch,
+      isDecisionError,
+      isDetailsError,
+    ]
+  )
 
   return (
     <DeviceQuotaChiTietContext.Provider value={value}>

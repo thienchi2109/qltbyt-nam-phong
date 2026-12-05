@@ -1,15 +1,15 @@
 "use client"
 
 import React from "react"
-import { 
-  Clock, 
-  Users, 
-  Activity, 
-  TrendingUp, 
+import {
+  Clock,
+  Users,
+  Activity,
+  TrendingUp,
   Calendar,
   BarChart3,
   PieChart,
-  Download
+  Download,
 } from "lucide-react"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -31,7 +31,7 @@ import {
   useUsageOverview,
   useEquipmentUsageStats,
   useUserUsageStats,
-  useDailyUsageData
+  useDailyUsageData,
 } from "@/hooks/use-usage-analytics"
 import { buildCsvContent } from "@/lib/csv-utils"
 import { formatVietnamDate } from "@/lib/date-utils"
@@ -47,19 +47,39 @@ const fileDateFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Ho_Chi_Minh",
 })
 
-export function UsageAnalyticsDashboard({ 
+/** Displays equipment usage analytics for the selected tenant scope. */
+export function UsageAnalyticsDashboard({
   className = "",
   tenantFilter,
   selectedDonVi,
-  effectiveTenantKey
+  effectiveTenantKey,
 }: UsageAnalyticsDashboardProps) {
   const isMobile = useIsMobile()
   const [dateRange, setDateRange] = React.useState<{ from: Date; to: Date } | undefined>()
 
-  const { data: overview, isLoading: overviewLoading } = useUsageOverview(tenantFilter, selectedDonVi, effectiveTenantKey)
-  const { data: equipmentStats, isLoading: equipmentLoading } = useEquipmentUsageStats(dateRange, tenantFilter, selectedDonVi, effectiveTenantKey)
-  const { data: userStats, isLoading: userLoading } = useUserUsageStats(dateRange, tenantFilter, selectedDonVi, effectiveTenantKey)
-  const { data: dailyData, isLoading: dailyLoading } = useDailyUsageData(30, tenantFilter, selectedDonVi, effectiveTenantKey)
+  const { data: overview, isLoading: overviewLoading } = useUsageOverview(
+    tenantFilter,
+    selectedDonVi,
+    effectiveTenantKey
+  )
+  const { data: equipmentStats, isLoading: equipmentLoading } = useEquipmentUsageStats(
+    dateRange,
+    tenantFilter,
+    selectedDonVi,
+    effectiveTenantKey
+  )
+  const { data: userStats, isLoading: userLoading } = useUserUsageStats(
+    dateRange,
+    tenantFilter,
+    selectedDonVi,
+    effectiveTenantKey
+  )
+  const { data: dailyData, isLoading: dailyLoading } = useDailyUsageData(
+    30,
+    tenantFilter,
+    selectedDonVi,
+    effectiveTenantKey
+  )
 
   const formatDuration = (minutes: number) => {
     const hours = Math.floor(minutes / 60)
@@ -85,15 +105,15 @@ export function UsageAnalyticsDashboard({
   const exportToCSV = <T extends object>(data: T[], filename: string, headers: string[]) => {
     const csvContent = buildCsvContent(data, headers)
 
-    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' })
-    const link = document.createElement('a')
-    
+    const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" })
+    const link = document.createElement("a")
+
     if (link.download !== undefined) {
       const url = URL.createObjectURL(blob)
       const fileDate = fileDateFormatter.format()
-      link.setAttribute('href', url)
-      link.setAttribute('download', `${filename}-${fileDate}.csv`)
-      link.style.visibility = 'hidden'
+      link.setAttribute("href", url)
+      link.setAttribute("download", `${filename}-${fileDate}.csv`)
+      link.style.visibility = "hidden"
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -130,9 +150,7 @@ export function UsageAnalyticsDashboard({
             {overviewLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : (
-              <div className="text-2xl font-bold">
-                {formatTime(overview?.totalUsageTime || 0)}
-              </div>
+              <div className="text-2xl font-bold">{formatTime(overview?.totalUsageTime || 0)}</div>
             )}
             <p className="text-xs text-muted-foreground">
               TB: {formatDuration(overview?.averageSessionTime || 0)}/phiên
@@ -173,9 +191,7 @@ export function UsageAnalyticsDashboard({
               <Skeleton className="h-8 w-24" />
             ) : overview?.topUser ? (
               <>
-                <div className="text-lg font-bold truncate">
-                  {overview.topUser.full_name}
-                </div>
+                <div className="text-lg font-bold truncate">{overview.topUser.full_name}</div>
                 <p className="text-xs text-muted-foreground">
                   {overview.topUser.sessionCount} phiên
                 </p>
@@ -199,18 +215,22 @@ export function UsageAnalyticsDashboard({
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
                 <CardTitle>Thống kê sử dụng thiết bị</CardTitle>
-                <CardDescription>
-                  Danh sách thiết bị và mức độ sử dụng
-                </CardDescription>
+                <CardDescription>Danh sách thiết bị và mức độ sử dụng</CardDescription>
               </div>
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => equipmentStats && exportToCSV(
-                  equipmentStats,
-                  'thong-ke-thiet-bi',
-                  ['ma_thiet_bi', 'ten_thiet_bi', 'khoa_phong_quan_ly', 'sessionCount', 'totalUsageTime', 'averageSessionTime']
-                )}
+                onClick={() =>
+                  equipmentStats &&
+                  exportToCSV(equipmentStats, "thong-ke-thiet-bi", [
+                    "ma_thiet_bi",
+                    "ten_thiet_bi",
+                    "khoa_phong_quan_ly",
+                    "sessionCount",
+                    "totalUsageTime",
+                    "averageSessionTime",
+                  ])
+                }
                 className="gap-2"
               >
                 <Download className="size-4" />
@@ -255,11 +275,15 @@ export function UsageAnalyticsDashboard({
                           </div>
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Tổng thời gian:</span>
-                            <span className="font-medium">{formatTime(equipment.totalUsageTime)}</span>
+                            <span className="font-medium">
+                              {formatTime(equipment.totalUsageTime)}
+                            </span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">TB/phiên:</span>
-                            <span className="font-medium">{formatDuration(equipment.averageSessionTime)}</span>
+                            <span className="font-medium">
+                              {formatDuration(equipment.averageSessionTime)}
+                            </span>
                           </div>
                           {equipment.khoa_phong_quan_ly && (
                             <div className="flex justify-between">
@@ -291,10 +315,14 @@ export function UsageAnalyticsDashboard({
                         <TableRow key={equipment.id}>
                           <TableCell className="font-mono">{equipment.ma_thiet_bi}</TableCell>
                           <TableCell className="font-medium">{equipment.ten_thiet_bi}</TableCell>
-                          <TableCell>{equipment.khoa_phong_quan_ly || '-'}</TableCell>
+                          <TableCell>{equipment.khoa_phong_quan_ly || "-"}</TableCell>
                           <TableCell className="text-right">{equipment.sessionCount}</TableCell>
-                          <TableCell className="text-right">{formatTime(equipment.totalUsageTime)}</TableCell>
-                          <TableCell className="text-right">{formatDuration(equipment.averageSessionTime)}</TableCell>
+                          <TableCell className="text-right">
+                            {formatTime(equipment.totalUsageTime)}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            {formatDuration(equipment.averageSessionTime)}
+                          </TableCell>
                           <TableCell>
                             {equipment.currentlyInUse ? (
                               <Badge variant="default" className="gap-1">
@@ -327,11 +355,17 @@ export function UsageAnalyticsDashboard({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => userStats && exportToCSV(
-                  userStats,
-                  'thong-ke-nguoi-dung',
-                  ['full_name', 'khoa_phong', 'sessionCount', 'totalUsageTime', 'equipmentUsed', 'averageSessionTime']
-                )}
+                onClick={() =>
+                  userStats &&
+                  exportToCSV(userStats, "thong-ke-nguoi-dung", [
+                    "full_name",
+                    "khoa_phong",
+                    "sessionCount",
+                    "totalUsageTime",
+                    "equipmentUsed",
+                    "averageSessionTime",
+                  ])
+                }
                 className="gap-2"
               >
                 <Download className="size-4" />
@@ -357,9 +391,7 @@ export function UsageAnalyticsDashboard({
                       <Card key={user.id} className="mobile-card-spacing">
                         <CardHeader className="pb-3">
                           <CardTitle className="text-base">{user.full_name}</CardTitle>
-                          {user.khoa_phong && (
-                            <CardDescription>{user.khoa_phong}</CardDescription>
-                          )}
+                          {user.khoa_phong && <CardDescription>{user.khoa_phong}</CardDescription>}
                         </CardHeader>
                         <CardContent className="pt-0 space-y-2 text-sm">
                           <div className="flex justify-between">
@@ -372,7 +404,9 @@ export function UsageAnalyticsDashboard({
                           </div>
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">TB/phiên:</span>
-                            <span className="font-medium">{formatDuration(user.averageSessionTime)}</span>
+                            <span className="font-medium">
+                              {formatDuration(user.averageSessionTime)}
+                            </span>
                           </div>
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Thiết bị đã dùng:</span>
@@ -401,16 +435,17 @@ export function UsageAnalyticsDashboard({
                       {userStats.map((user) => (
                         <TableRow key={user.id}>
                           <TableCell className="font-medium">{user.full_name}</TableCell>
-                          <TableCell>{user.khoa_phong || '-'}</TableCell>
+                          <TableCell>{user.khoa_phong || "-"}</TableCell>
                           <TableCell className="text-right">{user.sessionCount}</TableCell>
-                          <TableCell className="text-right">{formatTime(user.totalUsageTime)}</TableCell>
-                          <TableCell className="text-right">{formatDuration(user.averageSessionTime)}</TableCell>
+                          <TableCell className="text-right">
+                            {formatTime(user.totalUsageTime)}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            {formatDuration(user.averageSessionTime)}
+                          </TableCell>
                           <TableCell className="text-right">{user.equipmentUsed}</TableCell>
                           <TableCell>
-                            {user.lastActivity 
-                              ? formatVietnamDate(user.lastActivity)
-                              : '-'
-                            }
+                            {user.lastActivity ? formatVietnamDate(user.lastActivity) : "-"}
                           </TableCell>
                         </TableRow>
                       ))}
