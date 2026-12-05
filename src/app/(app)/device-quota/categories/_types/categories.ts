@@ -13,11 +13,6 @@ export interface CategoryListItem {
   mo_ta?: string | null
 }
 
-interface CategoryFull extends CategoryListItem {
-  created_at?: string
-  updated_at?: string
-}
-
 export interface CategoryFormInput {
   ma_nhom: string
   ten_nhom: string

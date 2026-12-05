@@ -155,53 +155,6 @@ const DEFAULT_CHART_CONFIG = {
 } as const
 
 /**
- * Format number for chart display
- */
-function formatChartNumber(value: number): string {
-  if (value >= 1000000) {
-    return `${(value / 1000000).toFixed(1)}M`
-  }
-  if (value >= 1000) {
-    return `${(value / 1000).toFixed(1)}K`
-  }
-  return value.toString()
-}
-
-/**
- * Format percentage for chart display
- */
-function formatChartPercentage(value: number, total: number): string {
-  if (total === 0) return "0%"
-  return `${((value / total) * 100).toFixed(1)}%`
-}
-
-/**
- * Generate chart data with proper formatting
- */
-function processChartData<T extends Record<string, unknown>>(
-  data: T[],
-  keyField: keyof T,
-  valueField: keyof T,
-  labelFormatter?: (key: string) => string
-): ChartData[] {
-  const grouped = data.reduce(
-    (acc, item) => {
-      const key = String(item[keyField])
-      const value = Number(item[valueField]) || 0
-      acc[key] = (acc[key] || 0) + value
-      return acc
-    },
-    {} as Record<string, number>
-  )
-
-  return Object.entries(grouped).map(([key, value]) => ({
-    name: labelFormatter ? labelFormatter(key) : key,
-    value,
-    originalKey: key,
-  }))
-}
-
-/**
  * Common responsive container props
  */
 const RESPONSIVE_CONTAINER_PROPS = {

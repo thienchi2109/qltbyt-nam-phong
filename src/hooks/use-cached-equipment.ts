@@ -84,23 +84,6 @@ export function useEquipment(filters?: {
   })
 }
 
-// Fetch single equipment details
-function useEquipmentDetail(id: string | null) {
-  return useQuery({
-    queryKey: equipmentKeys.detail(id || ""),
-    queryFn: async () => {
-      if (!id) return null
-      const data = await callRpc<Equipment | null>({
-        fn: "equipment_get",
-        args: { p_id: Number(id) },
-      })
-      return data
-    },
-    enabled: !!id,
-    staleTime: 2 * 60 * 1000, // 2 minutes
-  })
-}
-
 // Update equipment mutation with cache invalidation
 /** Updates equipment records and invalidates dependent equipment caches. */
 export function useUpdateEquipment() {
@@ -138,47 +121,6 @@ export function useUpdateEquipment() {
       toast({
         title: "Lỗi",
         description: getUnknownErrorMessage(error, "Không thể cập nhật thiết bị"),
-        variant: "destructive",
-      })
-    },
-  })
-}
-
-// Create equipment mutation
-function useCreateEquipment() {
-  const queryClient = useQueryClient()
-
-  return useMutation({
-    mutationFn: async (data: EquipmentPayload) => {
-      const newEquipment = await callRpc<Equipment>({
-        fn: "equipment_create",
-        args: { p_payload: data },
-      })
-      return newEquipment
-    },
-    onSuccess: () => {
-      // Invalidate all equipment queries to refetch data
-      queryClient.invalidateQueries({
-        queryKey: ["equipment_list_enhanced"],
-        refetchType: "active",
-      })
-      queryClient.invalidateQueries({
-        queryKey: ["equipment_department_distribution"],
-        refetchType: "active",
-      })
-      queryClient.invalidateQueries({ queryKey: ["equipment"] })
-      // Invalidate dashboard stats to update KPI cards
-      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] })
-
-      toast({
-        title: "Thành công",
-        description: "Thêm thiết bị thành công",
-      })
-    },
-    onError: (error: unknown) => {
-      toast({
-        title: "Lỗi",
-        description: getUnknownErrorMessage(error, "Không thể thêm thiết bị"),
         variant: "destructive",
       })
     },

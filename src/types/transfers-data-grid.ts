@@ -224,7 +224,6 @@ export const TransferPageDataResponseSchema = z.object({
 })
 
 // TypeScript types inferred from Zod schemas
-type TransferKanbanColumnData = z.infer<typeof TransferKanbanColumnDataSchema>
 export type TransferKanbanResponse = z.infer<typeof TransferKanbanResponseSchema>
 
 export type ViewMode = "table" | "kanban"

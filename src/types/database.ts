@@ -131,8 +131,6 @@ export const USAGE_STATUS = {
   hoan_thanh: "Hoàn thành",
 } as const
 
-type UsageStatus = keyof typeof USAGE_STATUS
-
 // Transfer Request interfaces
 export interface TransferRequest {
   id: number
@@ -230,54 +228,4 @@ export const TRANSFER_PURPOSES = {
 } as const
 
 export type TransferType = keyof typeof TRANSFER_TYPES
-type TransferStatus = keyof typeof TRANSFER_STATUSES
 export type TransferPurpose = keyof typeof TRANSFER_PURPOSES
-
-interface MaintenanceTask {
-  id: number
-  ke_hoach_id: number
-  thiet_bi_id: number
-  thang_1: boolean
-  thang_2: boolean
-  thang_3: boolean
-  thang_4: boolean
-  thang_5: boolean
-  thang_6: boolean
-  thang_7: boolean
-  thang_8: boolean
-  thang_9: boolean
-  thang_10: boolean
-  thang_11: boolean
-  thang_12: boolean
-  // Completion tracking fields
-  thang_1_hoan_thanh: boolean
-  thang_2_hoan_thanh: boolean
-  thang_3_hoan_thanh: boolean
-  thang_4_hoan_thanh: boolean
-  thang_5_hoan_thanh: boolean
-  thang_6_hoan_thanh: boolean
-  thang_7_hoan_thanh: boolean
-  thang_8_hoan_thanh: boolean
-  thang_9_hoan_thanh: boolean
-  thang_10_hoan_thanh: boolean
-  thang_11_hoan_thanh: boolean
-  thang_12_hoan_thanh: boolean
-  // Completion date fields
-  ngay_hoan_thanh_1?: string
-  ngay_hoan_thanh_2?: string
-  ngay_hoan_thanh_3?: string
-  ngay_hoan_thanh_4?: string
-  ngay_hoan_thanh_5?: string
-  ngay_hoan_thanh_6?: string
-  ngay_hoan_thanh_7?: string
-  ngay_hoan_thanh_8?: string
-  ngay_hoan_thanh_9?: string
-  ngay_hoan_thanh_10?: string
-  ngay_hoan_thanh_11?: string
-  ngay_hoan_thanh_12?: string
-  don_vi_thuc_hien: string | null
-  ghi_chu: string | null
-  created_at: string
-  updated_at: string
-  thiet_bi?: Equipment
-}

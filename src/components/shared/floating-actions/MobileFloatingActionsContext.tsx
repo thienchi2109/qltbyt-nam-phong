@@ -12,11 +12,6 @@ export interface MobileFloatingActionDescriptor {
 type MobileFloatingActionRegistration =
   MobileFloatingActionDescriptor | readonly MobileFloatingActionDescriptor[] | null
 
-interface MobileFloatingActionsContextValue {
-  pageActions: readonly MobileFloatingActionDescriptor[]
-  setPageActions: React.Dispatch<React.SetStateAction<readonly MobileFloatingActionDescriptor[]>>
-}
-
 const MobileFloatingActionsStateContext = React.createContext<
   readonly MobileFloatingActionDescriptor[]
 >([])

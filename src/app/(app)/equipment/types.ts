@@ -15,9 +15,6 @@ import type { EquipmentDataset } from "./_hooks/equipmentDataset"
 // Re-export commonly used types
 export type { Equipment, UsageLog, SessionUser }
 
-type EquipmentDateField =
-  "ngay_nhap" | "ngay_dua_vao_su_dung" | "han_bao_hanh" | "ngay_ngung_su_dung"
-
 // Re-export FacilityOption from canonical location
 export type { FacilityOption } from "@/types/tenant"
 

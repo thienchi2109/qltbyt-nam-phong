@@ -182,7 +182,7 @@ Hiện tại bạn đang truy cập qua: ${location.origin}
             },
             audio: false,
           })
-        } catch (constraintError) {
+        } catch {
           if (!isCurrentSession()) return
           try {
             stream = await navigator.mediaDevices.getUserMedia({
@@ -193,7 +193,7 @@ Hiện tại bạn đang truy cập qua: ${location.origin}
               },
               audio: false,
             })
-          } catch (basicError) {
+          } catch {
             if (!isCurrentSession()) return
             stream = await navigator.mediaDevices.getUserMedia({
               video: true,
@@ -221,7 +221,7 @@ Hiện tại bạn đang truy cập qua: ${location.origin}
 
             // Start QR detection
             startQRDetection()
-          } catch (playError) {
+          } catch {
             if (stopIfStale(stream)) return
             // Continue anyway, video might still work
             setIsScanning(true)
@@ -307,7 +307,7 @@ Hiện tại bạn đang truy cập qua: ${location.origin}
       toast({
         title: isFlashOn ? "Đã tắt đèn flash" : "Đã bật đèn flash",
       })
-    } catch (error) {
+    } catch {
       toast({
         variant: "destructive",
         title: "Không thể điều khiển đèn flash",

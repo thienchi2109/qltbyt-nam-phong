@@ -161,7 +161,7 @@ export function UsageHistoryTab({ equipment, equipmentDataset = "regular" }: Usa
           [equipment.id]: nextEquipmentPages,
         }
       })
-    } catch (error) {
+    } catch {
       // Error handling is done in the mutation
     }
   }

@@ -65,48 +65,6 @@ export function usePageTransitions() {
   }
 }
 
-// Hook for manual transitions (modals, dialogs, etc.)
-function useManualTransition(type: "modal" | "loading" | "page" = "page") {
-  const [isVisible, setIsVisible] = useState(false)
-  const [transitionClass, setTransitionClass] = useState("")
-
-  const startTransition = () => {
-    setIsVisible(true)
-
-    const baseClass =
-      type === "modal" ? "modal-content" : type === "loading" ? "loading-fade" : "page-transition"
-
-    setTransitionClass(`${baseClass}-enter`)
-
-    setTimeout(() => {
-      setTransitionClass(`${baseClass}-enter-active`)
-    }, 10)
-  }
-
-  const endTransition = () => {
-    const baseClass =
-      type === "modal" ? "modal-content" : type === "loading" ? "loading-fade" : "page-transition"
-
-    setTransitionClass(`${baseClass}-exit`)
-
-    setTimeout(() => {
-      setTransitionClass(`${baseClass}-exit-active`)
-    }, 10)
-
-    setTimeout(() => {
-      setIsVisible(false)
-      setTransitionClass("")
-    }, 200)
-  }
-
-  return {
-    isVisible,
-    transitionClass,
-    startTransition,
-    endTransition,
-  }
-}
-
 /** Applies temporary rendering hints to an element before a transition. */
 export function optimizeForTransitions(element: HTMLElement) {
   // Enable GPU acceleration

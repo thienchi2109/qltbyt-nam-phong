@@ -272,7 +272,7 @@ export function useTemperatureLogbook() {
           : "Đã lưu."
       )
       return result
-    } catch (error) {
+    } catch {
       setMessage("Không lưu được. Kiểm tra quyền và dữ liệu rồi thử lại; dữ liệu nhập vẫn còn.")
       return null
     } finally {

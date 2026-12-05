@@ -168,17 +168,3 @@ export function RealtimeStatus({
     </TooltipProvider>
   )
 }
-
-// Hook to get realtime status for use in other components
-function useRealtimeStatus() {
-  const { isConnected, connectionStatus, lastUpdate } = useRealtime()
-
-  return {
-    isConnected,
-    connectionStatus,
-    lastUpdate,
-    isHealthy: connectionStatus === "connected",
-    hasError: connectionStatus === "error",
-    isConnecting: connectionStatus === "connecting",
-  }
-}

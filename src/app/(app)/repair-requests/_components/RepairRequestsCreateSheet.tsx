@@ -209,7 +209,7 @@ export function RepairRequestsCreateSheet() {
             },
           })
         }
-      } catch (e) {
+      } catch {
         if (!ctrl.signal.aborted) {
           dispatchForm({
             type: "patch",

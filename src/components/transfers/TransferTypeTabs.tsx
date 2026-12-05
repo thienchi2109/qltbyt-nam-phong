@@ -164,10 +164,3 @@ export function useTransferTypeTab(
 
   return [activeTab, handleSetTab]
 }
-
-/**
- * Get transfer type config by value
- */
-function getTransferTypeConfig(type: TransferType) {
-  return TRANSFER_TYPE_CONFIGS.find((config) => config.value === type)
-}

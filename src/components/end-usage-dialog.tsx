@@ -91,7 +91,7 @@ export function EndUsageDialog({ open, onOpenChange, usageLog, onSuccess }: EndU
       onSuccess?.()
       onOpenChange(false)
       form.reset()
-    } catch (error) {
+    } catch {
       // Error handling is done in the mutation
     }
   }

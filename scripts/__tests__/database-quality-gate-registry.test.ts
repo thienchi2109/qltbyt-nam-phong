@@ -25,33 +25,6 @@ type RegistryModule = {
   }) => RegistryValidation
 }
 
-function validWaiver(overrides: Record<string, string> = {}) {
-  return {
-    approvedAt: "2026-08-16T15:00:00Z",
-    approver: "database maintainer",
-    approvalUrl: "https://example.test/approvals/1",
-    candidateCommit: "b".repeat(40),
-    candidateReportDigest: "c".repeat(64),
-    classification: "DANGEROUS",
-    compensatingControls: "Run the disposable validation lane.",
-    findingFingerprint: "d".repeat(64),
-    id: "approval-1",
-    migrationPath: "supabase/migrations/20270101000000_candidate.sql",
-    migrationSha256: "e".repeat(64),
-    objectScope: "public.deprecated_table",
-    rationale: "The destructive migration was reviewed.",
-    recoveryPlan: "Restore the prior backup.",
-    rejectedAlternatives: "Keeping the table preserves unused schema.",
-    reviewEvidence: "Maintainer review evidence.",
-    riskAndImpact: "The operation is destructive.",
-    ruleId: "migration.dangerous-statement",
-    statementScope: "DROP TABLE public.deprecated_table",
-    status: "active",
-    validation: "Verify the replacement after validation.",
-    ...overrides,
-  }
-}
-
 describe("database quality gate registry schemas", () => {
   it("requires waiver history to preserve the exact prior prefix", async () => {
     const registry = await loadDatabaseQualityGateModule<RegistryModule>("registries")

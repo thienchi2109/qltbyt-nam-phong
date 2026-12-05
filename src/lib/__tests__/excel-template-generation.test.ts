@@ -54,25 +54,6 @@ const EXPECTED_HEADERS = [
 ]
 
 /**
- * Helper to convert Blob to ArrayBuffer in Node.js environment
- */
-async function blobToArrayBuffer(blob: Blob): Promise<ArrayBuffer> {
-  // In Node.js, Blob may not have arrayBuffer() method
-  // Use text() and convert, or use stream
-  if (typeof blob.arrayBuffer === "function") {
-    return blob.arrayBuffer()
-  }
-
-  // Fallback: convert via Uint8Array
-  const reader = new FileReader()
-  return new Promise((resolve, reject) => {
-    reader.onload = () => resolve(reader.result as ArrayBuffer)
-    reader.onerror = reject
-    reader.readAsArrayBuffer(blob)
-  })
-}
-
-/**
  * Helper to convert Blob to Buffer for ExcelJS in Node environment
  */
 describe("Excel Template Generation", () => {

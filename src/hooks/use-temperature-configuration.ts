@@ -114,7 +114,7 @@ export function useTemperatureConfiguration(equipmentId: number, isEditing: bool
         },
       })
       setMessage("Đã lưu phiên bản cấu hình.")
-    } catch (error) {
+    } catch {
       setMessage("Không lưu được cấu hình. Kiểm tra khoảng hiệu lực, quyền và dữ liệu rồi thử lại.")
     }
   }

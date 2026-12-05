@@ -11,7 +11,6 @@ import { dashboardStatsKeys } from "@/hooks/use-dashboard-stats"
 import type { RealtimeChannel, RealtimePostgresChangesPayload } from "@supabase/supabase-js"
 
 // Types for realtime events
-type DatabaseEvent = "INSERT" | "UPDATE" | "DELETE"
 type TableName =
   | "thiet_bi"
   | "yeu_cau_sua_chua"
