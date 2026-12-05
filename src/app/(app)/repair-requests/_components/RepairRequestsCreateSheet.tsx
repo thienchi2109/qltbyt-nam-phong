@@ -28,8 +28,7 @@ interface RepairRequestsCreateFormState {
 }
 
 type RepairRequestsCreateFormAction =
-  | { type: "patch"; updates: Partial<RepairRequestsCreateFormState> }
-  | { type: "reset" }
+  { type: "patch"; updates: Partial<RepairRequestsCreateFormState> } | { type: "reset" }
 
 const initialCreateFormState: RepairRequestsCreateFormState = {
   allEquipment: [],
@@ -48,7 +47,7 @@ const initialCreateFormState: RepairRequestsCreateFormState = {
 
 function repairRequestsCreateFormReducer(
   state: RepairRequestsCreateFormState,
-  action: RepairRequestsCreateFormAction,
+  action: RepairRequestsCreateFormAction
 ): RepairRequestsCreateFormState {
   switch (action.type) {
     case "patch":
@@ -78,7 +77,7 @@ export function RepairRequestsCreateSheet() {
 
   const [formState, dispatchForm] = React.useReducer(
     repairRequestsCreateFormReducer,
-    initialCreateFormState,
+    initialCreateFormState
   )
 
   const draftEquipmentLabel = React.useMemo(() => {
@@ -120,7 +119,7 @@ export function RepairRequestsCreateSheet() {
 
       if (!hasPrefilledRef.current && assistantDraft.equipment?.thiet_bi_id) {
         const resolved = formState.allEquipment.find(
-          eq => eq.id === assistantDraft.equipment?.thiet_bi_id,
+          (eq) => eq.id === assistantDraft.equipment?.thiet_bi_id
         )
         if (resolved) {
           dispatchForm({
@@ -198,7 +197,7 @@ export function RepairRequestsCreateSheet() {
       try {
         const eq = await fetchRepairRequestEquipmentList(q, 20, ctrl.signal)
         const completedDraftEquipmentLookup = Boolean(
-          assistantDraft?.equipment?.thiet_bi_id && q === draftEquipmentLabel,
+          assistantDraft?.equipment?.thiet_bi_id && q === draftEquipmentLabel
         )
         if (!ctrl.signal.aborted) {
           dispatchForm({
@@ -224,30 +223,41 @@ export function RepairRequestsCreateSheet() {
       ctrl.abort()
       window.clearTimeout(timeoutId)
     }
-  }, [
-    assistantDraft,
-    draftEquipmentLabel,
-    formState.searchQuery,
-    formState.selectedEquipment,
-  ])
+  }, [assistantDraft, draftEquipmentLabel, formState.searchQuery, formState.selectedEquipment])
 
   const filteredEquipment = React.useMemo(() => {
     if (!formState.searchQuery) return []
     if (formState.isSearchPending) return []
-    if (formState.selectedEquipment && formState.searchQuery === formatEquipmentLabel(formState.selectedEquipment)) {
+    if (
+      formState.selectedEquipment &&
+      formState.searchQuery === formatEquipmentLabel(formState.selectedEquipment)
+    ) {
       return []
     }
     return formState.allEquipment
-  }, [formState.searchQuery, formState.isSearchPending, formState.allEquipment, formState.selectedEquipment])
+  }, [
+    formState.searchQuery,
+    formState.isSearchPending,
+    formState.allEquipment,
+    formState.selectedEquipment,
+  ])
 
   const shouldShowNoResults = React.useMemo(() => {
     if (!formState.searchQuery) return false
     if (formState.isSearchPending) return false
-    if (formState.selectedEquipment && formState.searchQuery === formatEquipmentLabel(formState.selectedEquipment)) {
+    if (
+      formState.selectedEquipment &&
+      formState.searchQuery === formatEquipmentLabel(formState.selectedEquipment)
+    ) {
       return false
     }
     return filteredEquipment.length === 0
-  }, [formState.searchQuery, formState.isSearchPending, formState.selectedEquipment, filteredEquipment])
+  }, [
+    formState.searchQuery,
+    formState.isSearchPending,
+    formState.selectedEquipment,
+    filteredEquipment,
+  ])
 
   const handleSelectEquipment = (equipment: EquipmentSelectItem) => {
     dispatchForm({
@@ -288,12 +298,15 @@ export function RepairRequestsCreateSheet() {
         thiet_bi_id: formState.selectedEquipment.id,
         mo_ta_su_co: formState.issueDescription,
         hang_muc_sua_chua: formState.repairItems.trim() || null,
-        ngay_mong_muon_hoan_thanh: formState.desiredDate ? format(formState.desiredDate, "yyyy-MM-dd") : null,
+        ngay_mong_muon_hoan_thanh: formState.desiredDate
+          ? format(formState.desiredDate, "yyyy-MM-dd")
+          : null,
         nguoi_yeu_cau: user.full_name || user.username,
         don_vi_thuc_hien: canSetRepairUnit ? formState.repairUnit : null,
-        ten_don_vi_thue: canSetRepairUnit && formState.repairUnit === "thue_ngoai"
-          ? formState.externalCompanyName.trim()
-          : null,
+        ten_don_vi_thue:
+          canSetRepairUnit && formState.repairUnit === "thue_ngoai"
+            ? formState.externalCompanyName.trim()
+            : null,
       },
       { onSuccess: closeAllDialogs }
     )
@@ -322,11 +335,21 @@ export function RepairRequestsCreateSheet() {
         handleSubmit={handleSubmit}
         isSubmitting={createMutation.isPending}
         issueDescription={formState.issueDescription}
-        onDesiredDateChange={(desiredDate) => dispatchForm({ type: "patch", updates: { desiredDate } })}
-        onExternalCompanyNameChange={(externalCompanyName) => dispatchForm({ type: "patch", updates: { externalCompanyName } })}
-        onIssueDescriptionChange={(issueDescription) => dispatchForm({ type: "patch", updates: { issueDescription } })}
-        onRepairItemsChange={(repairItems) => dispatchForm({ type: "patch", updates: { repairItems } })}
-        onRepairUnitChange={(repairUnit) => dispatchForm({ type: "patch", updates: { repairUnit } })}
+        onDesiredDateChange={(desiredDate) =>
+          dispatchForm({ type: "patch", updates: { desiredDate } })
+        }
+        onExternalCompanyNameChange={(externalCompanyName) =>
+          dispatchForm({ type: "patch", updates: { externalCompanyName } })
+        }
+        onIssueDescriptionChange={(issueDescription) =>
+          dispatchForm({ type: "patch", updates: { issueDescription } })
+        }
+        onRepairItemsChange={(repairItems) =>
+          dispatchForm({ type: "patch", updates: { repairItems } })
+        }
+        onRepairUnitChange={(repairUnit) =>
+          dispatchForm({ type: "patch", updates: { repairUnit } })
+        }
         onCancel={closeAllDialogs}
         repairItems={formState.repairItems}
         repairUnit={formState.repairUnit}

@@ -1,13 +1,9 @@
-import { z } from 'zod'
+import { z } from "zod"
 
-export type TransferType = 'noi_bo' | 'ben_ngoai' | 'thanh_ly'
+export type TransferType = "noi_bo" | "ben_ngoai" | "thanh_ly"
 
 export type TransferStatus =
-  | 'cho_duyet'
-  | 'da_duyet'
-  | 'dang_luan_chuyen'
-  | 'da_ban_giao'
-  | 'hoan_thanh'
+  "cho_duyet" | "da_duyet" | "dang_luan_chuyen" | "da_ban_giao" | "hoan_thanh"
 
 export interface TransferListFilters {
   /** Search text applied to transfer code, equipment name, or reason */
@@ -56,7 +52,7 @@ export interface TransferListItem {
   ly_do_luan_chuyen: string
   khoa_phong_hien_tai: string | null
   khoa_phong_nhan: string | null
-  muc_dich: 'sua_chua' | 'cho_muon' | 'thanh_ly' | 'khac' | null
+  muc_dich: "sua_chua" | "cho_muon" | "thanh_ly" | "khac" | null
   don_vi_nhan: string | null
   dia_chi_don_vi: string | null
   nguoi_lien_he: string | null
@@ -133,13 +129,13 @@ const TransferListItemSchema = z.object({
   id: z.number(),
   ma_yeu_cau: z.string(),
   thiet_bi_id: z.number(),
-  loai_hinh: z.enum(['noi_bo', 'ben_ngoai', 'thanh_ly']),
-  trang_thai: z.enum(['cho_duyet', 'da_duyet', 'dang_luan_chuyen', 'da_ban_giao', 'hoan_thanh']),
+  loai_hinh: z.enum(["noi_bo", "ben_ngoai", "thanh_ly"]),
+  trang_thai: z.enum(["cho_duyet", "da_duyet", "dang_luan_chuyen", "da_ban_giao", "hoan_thanh"]),
   nguoi_yeu_cau_id: z.number().nullable(),
   ly_do_luan_chuyen: z.string(),
   khoa_phong_hien_tai: z.string().nullable(),
   khoa_phong_nhan: z.string().nullable(),
-  muc_dich: z.enum(['sua_chua', 'cho_muon', 'thanh_ly', 'khac']).nullable(),
+  muc_dich: z.enum(["sua_chua", "cho_muon", "thanh_ly", "khac"]).nullable(),
   don_vi_nhan: z.string().nullable(),
   dia_chi_don_vi: z.string().nullable(),
   nguoi_lien_he: z.string().nullable(),
@@ -158,7 +154,7 @@ const TransferListItemSchema = z.object({
   thiet_bi: TransferEquipmentInfoSchema.nullable(),
 })
 
-// Zod schema for table mode response validation (infinite scroll uses table mode)
+/** Validates paginated transfer rows for table-mode infinite scrolling. */
 export const TransferTableModeResponseSchema = z.object({
   data: z.array(TransferListItemSchema),
   total: z.number().int().nonnegative(),
@@ -172,9 +168,10 @@ const TransferKanbanColumnDataSchema = z.object({
   hasMore: z.boolean(),
 })
 
+/** Validates the transfer cards and totals grouped by Kanban status. */
 export const TransferKanbanResponseSchema = z.object({
   columns: z.record(
-    z.enum(['cho_duyet', 'da_duyet', 'dang_luan_chuyen', 'da_ban_giao', 'hoan_thanh']),
+    z.enum(["cho_duyet", "da_duyet", "dang_luan_chuyen", "da_ban_giao", "hoan_thanh"]),
     TransferKanbanColumnDataSchema
   ),
   totalCount: z.number().int().nonnegative(),
@@ -217,8 +214,9 @@ const EmptyTransferOverdueSummary = {
   items: [],
 }
 
+/** Validates the data returned for either transfer view mode. */
 export const TransferPageDataResponseSchema = z.object({
-  viewMode: z.enum(['table', 'kanban']),
+  viewMode: z.enum(["table", "kanban"]),
   list: TransferTableModeResponseSchema.nullable(),
   counts: TransferCountsResponseSchema.nullable(),
   kanban: TransferKanbanResponseSchema.nullable(),
@@ -229,19 +227,21 @@ export const TransferPageDataResponseSchema = z.object({
 type TransferKanbanColumnData = z.infer<typeof TransferKanbanColumnDataSchema>
 export type TransferKanbanResponse = z.infer<typeof TransferKanbanResponseSchema>
 
-export type ViewMode = 'table' | 'kanban'
+export type ViewMode = "table" | "kanban"
 
+/** Maps each transfer status to its Vietnamese display label. */
 export const TRANSFER_STATUS_LABELS: Record<TransferStatus, string> = {
-  cho_duyet: 'Chờ duyệt',
-  da_duyet: 'Đã duyệt',
-  dang_luan_chuyen: 'Đang luân chuyển',
-  da_ban_giao: 'Đã bàn giao',
-  hoan_thanh: 'Hoàn thành',
+  cho_duyet: "Chờ duyệt",
+  da_duyet: "Đã duyệt",
+  dang_luan_chuyen: "Đang luân chuyển",
+  da_ban_giao: "Đã bàn giao",
+  hoan_thanh: "Hoàn thành",
 }
 
+/** Lists transfer statuses that have not yet reached completion. */
 export const ACTIVE_TRANSFER_STATUSES: TransferStatus[] = [
-  'cho_duyet',
-  'da_duyet',
-  'dang_luan_chuyen',
-  'da_ban_giao',
+  "cho_duyet",
+  "da_duyet",
+  "dang_luan_chuyen",
+  "da_ban_giao",
 ]

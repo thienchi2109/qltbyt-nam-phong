@@ -23,19 +23,19 @@ export interface TransferTypeTabsProps {
 
 const TRANSFER_TYPE_CONFIGS = [
   {
-    value: 'noi_bo' as const,
-    label: 'Nội bộ',
-    description: 'Luân chuyển giữa các khoa phòng',
+    value: "noi_bo" as const,
+    label: "Nội bộ",
+    description: "Luân chuyển giữa các khoa phòng",
   },
   {
-    value: 'ben_ngoai' as const,
-    label: 'Bên ngoài',
-    description: 'Cho mượn đơn vị bên ngoài',
+    value: "ben_ngoai" as const,
+    label: "Bên ngoài",
+    description: "Cho mượn đơn vị bên ngoài",
   },
   {
-    value: 'thanh_ly' as const,
-    label: 'Thanh lý',
-    description: 'Thanh lý thiết bị',
+    value: "thanh_ly" as const,
+    label: "Thanh lý",
+    description: "Thanh lý thiết bị",
   },
 ] as const
 
@@ -69,27 +69,23 @@ export function TransferTypeTabs({
 }: TransferTypeTabsProps) {
   // Note: URL synchronization is handled by the useTransferTypeTab hook
   // The onTabChange callback (from the hook) already handles router.push
-  const handleTabChange = React.useCallback((value: string) => {
-    const newTab = value as TransferType
-    onTabChange(newTab)
-  }, [onTabChange])
+  const handleTabChange = React.useCallback(
+    (value: string) => {
+      const newTab = value as TransferType
+      onTabChange(newTab)
+    },
+    [onTabChange]
+  )
 
   return (
     <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
       <TabsList className="grid w-full grid-cols-3">
         {TRANSFER_TYPE_CONFIGS.map((config) => (
-          <TabsTrigger
-            key={config.value}
-            value={config.value}
-            className="relative"
-          >
+          <TabsTrigger key={config.value} value={config.value} className="relative">
             <span className="flex items-center gap-2">
               {config.label}
               {counts?.[config.value] !== undefined && (
-                <Badge
-                  variant="secondary"
-                  className="ml-1 h-5 min-w-[20px] px-1 text-xs"
-                >
+                <Badge variant="secondary" className="ml-1 h-5 min-w-[20px] px-1 text-xs">
                   {counts[config.value]}
                 </Badge>
               )}
@@ -118,7 +114,7 @@ export function TransferTypeTabs({
  * ```
  */
 export function useTransferTypeTab(
-  defaultTab: TransferType = 'noi_bo'
+  defaultTab: TransferType = "noi_bo"
 ): [TransferType, (tab: TransferType) => void] {
   const router = useRouter()
   const readTabFromLocation = React.useCallback(() => {
@@ -153,15 +149,18 @@ export function useTransferTypeTab(
     }
   }, [readTabFromLocation])
 
-  const handleSetTab = React.useCallback((tab: TransferType) => {
-    setActiveTab(tab)
+  const handleSetTab = React.useCallback(
+    (tab: TransferType) => {
+      setActiveTab(tab)
 
-    const params = new URLSearchParams(
-      typeof window === "undefined" ? "" : window.location.search,
-    )
-    params.set('tab', tab)
-    router.push(`?${params.toString()}`, { scroll: false })
-  }, [router])
+      const params = new URLSearchParams(
+        typeof window === "undefined" ? "" : window.location.search
+      )
+      params.set("tab", tab)
+      router.push(`?${params.toString()}`, { scroll: false })
+    },
+    [router]
+  )
 
   return [activeTab, handleSetTab]
 }
@@ -170,5 +169,5 @@ export function useTransferTypeTab(
  * Get transfer type config by value
  */
 function getTransferTypeConfig(type: TransferType) {
-  return TRANSFER_TYPE_CONFIGS.find(config => config.value === type)
+  return TRANSFER_TYPE_CONFIGS.find((config) => config.value === type)
 }
